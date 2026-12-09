@@ -89,6 +89,25 @@ python3.11 -m pip install UnityPy pillow scipy requests
 python3.11 tools/import_official_assets.py --meta /path/to/meta-plain.db --kind all
 ```
 
+## 离线版（推荐，无需服务器）
+
+引擎已移植为 TypeScript，网页即游戏，直接用浏览器打开 `web/index.html` 就能玩：
+
+```bash
+python3 tools/build_web.py    # 打包 TS 引擎 + 游戏数据（产出 web/engine.js、web/data.bundle.js）
+```
+
+打开 `web/index.html`（全程无网络请求；`web/assets/` 需先按上面第 4 步导入美术）。
+
+### 安卓 APK
+
+```bash
+python3 tools/build_apk.py    # 产出 /workspace/uma-ps-v0.5-offline.apk（约 55MB）
+```
+
+Kotlin WebView 壳 + 本地资源，装到手机即可离线游玩，存档走 localStorage。
+技术选型对比见 [docs/技术选型.md](docs/技术选型.md)。
+
 没有数据文件也能跑（内置极小样例），但完整玩法需要 `data/` 下的数值表
 （仓库已附带一份从社区资料库生成的数据；重新生成见 [docs/数据导入.md](docs/数据导入.md)）。
 

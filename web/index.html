@@ -365,13 +365,25 @@
   </div>
 </div>
 
+<script src="data.bundle.js"></script>
+<script src="engine.js"></script>
 <script>
 const $ = (s) => document.querySelector(s);
 const api = async (path, opts) => {
-  const res = await fetch(path, opts && {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(opts.body)});
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) throw new Error(data.message || res.statusText);
-  return data;
+  // 离线版：直接调用 TS 引擎，不需要服务器
+  const body = opts && opts.body;
+  if (path === '/api/meta') return UmaEngine.meta();
+  if (path === '/api/runs') return body ? UmaEngine.createRun(body) : UmaEngine.listRunsView();
+  const m = path.match(/^\/api\/runs\/([^/]+)(\/.*)?$/);
+  if (m) {
+    const id = m[1], sub = m[2] || '';
+    if (sub === '') return UmaEngine.getRunView(id);
+    if (sub === '/actions') return UmaEngine.act(id, body || {});
+    if (sub === '/choose') return UmaEngine.choose(id, body || {});
+    if (sub === '/skills') return UmaEngine.learn(id, body || {});
+    if (sub === '/gm') return UmaEngine.gm(id, body || {});
+  }
+  throw new Error('未知接口：' + path);
 };
 let META = null, RUN_ID = null, VIEW = null;
 
@@ -443,7 +455,7 @@ function fillStart(){
     $('#selSkin').innerHTML = u.skins.map(s => `<option value="${s.id}">${s.title || s.id}</option>`).join('');
     $('#pvName').textContent = u.name;
     $('#pvSkin').textContent = '';
-    $('#pvArt').src = `/assets/uma/${u.id}`;
+    $('#pvArt').src = `assets/uma/${u.id}.webp`;
   };
   $('#selUma').onchange = syncSkin;
   $('#selSkin').onchange = () => {
@@ -469,7 +481,7 @@ function fillStart(){
 function syncDeckImgs(){
   document.querySelectorAll('.deck').forEach(sel => {
     const img = document.querySelector(`[data-slot-img="${sel.dataset.slot}"]`);
-    if (img) img.src = `/assets/card/${sel.value}`;
+    if (img) img.src = `assets/card/${sel.value}.webp`;
   });
 }
 
@@ -500,7 +512,7 @@ function show(v){
   document.documentElement.style.setProperty('--pink', '#' + accent);
 
   const art = $('#chara');
-  art.src = `/assets/uma/${v.uma.id}`;
+  art.src = `assets/uma/${v.uma.id}.webp`;
   art.classList.toggle('happy', v.motivation >= 4);
 
   $('#dateText').textContent = `${v.date}`;
@@ -564,8 +576,8 @@ function showEvent(p){
   $('#evProgress').textContent = p.total > 1 ? `连续事件 ${p.progress}/${p.total}` : '事件';
   const face = $('#evFace');
   face.style.display = '';
-  if (p.character_id) face.src = `/assets/uma/${p.character_id}`;
-  else if (p.card_id) face.src = `/assets/card/${p.card_id}`;
+  if (p.character_id) face.src = `assets/uma/${p.character_id}.webp`;
+  else if (p.card_id) face.src = `assets/card/${p.card_id}.webp`;
   else face.style.display = 'none';
   $('#evChoices').innerHTML = p.choices.map((c, i) =>
     `<button class="choice" onclick="doChoose(${i})">${c.text}</button>`).join('');

@@ -5,3 +5,12 @@ data/saves.sqlite-*
 data/assets/
 .pytest_cache/
 .venv/
+
+# 构建产物（用 tools/build_web.py 重新生成）
+web/engine.js
+web/data.bundle.js
+web/assets/
+android/.gradle/
+android/local.properties
+android/app/build/
+android/build/

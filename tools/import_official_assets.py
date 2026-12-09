@@ -150,10 +150,21 @@ def plan_card(db):
     return rows
 
 
+def plan_course(db):
+    """官方赛道图：race/racetrack/race_track_courseimage_{course_id}。"""
+    rows = []
+    for r in db.execute(
+        "SELECT n,h,e FROM a WHERE n LIKE 'race/racetrack/race_track_courseimage_%'"
+    ).fetchall():
+        cid = int(r[0].rsplit("_", 1)[-1])
+        rows.append((r, cid))
+    return rows
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--meta", required=True, help="meta-plain.db 路径")
-    ap.add_argument("--kind", choices=["uma", "card", "all"], default="all")
+    ap.add_argument("--kind", choices=["uma", "card", "course", "all"], default="all")
     ap.add_argument("--platform", default="iOS")
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--limit", type=int, default=0, help="只导前 N 个（调试用）")
@@ -169,6 +180,10 @@ def main():
         out_dir = ROOT / "data" / "assets" / "card"
         for row, cid in plan_card(db):
             jobs.append((row, out_dir / f"{cid}.webp", 512))
+    if args.kind == "course":
+        out_dir = ROOT / "data" / "assets" / "course"
+        for row, cid in plan_course(db):
+            jobs.append((row, out_dir / f"{cid}.webp", 1024))
     if args.limit:
         jobs = jobs[: args.limit]
     print(f"planned {len(jobs)} assets")

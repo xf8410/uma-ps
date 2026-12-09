@@ -34,6 +34,8 @@
   .big{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font-size:34px;font-weight:800;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.8);opacity:0;transition:opacity .2s;pointer-events:none}
   .tag{display:inline-block;padding:1px 6px;border-radius:6px;background:#21262d;color:var(--dim);font-size:11px}
   .right{margin-left:auto}
+  .coursemap{position:absolute;right:14px;top:104px;padding:6px}
+  .coursemap img{display:block;width:150px;border-radius:6px}
   .notice{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:12px;color:var(--dim)}
 </style>
 </head>
@@ -60,27 +62,31 @@
       <div class="sub" id="clock">0.0 s</div>
       <div class="sub" id="speedRead">—</div>
     </div>
+    <div class="card coursemap" id="courseMapCard" style="display:none">
+      <div class="sub">官方赛道图</div>
+      <img id="courseMap" alt="course">
+    </div>
   </div>
 </div>
 <div class="big" id="big"></div>
 <div class="progress"><i id="bar"></i></div>
 <div class="notice" id="notice"></div>
 
-<script type="importmap">
-{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}
-</script>
+<script src="lib/three.min.js"></script>
+<script src="data.bundle.js"></script>
+<script src="engine.js"></script>
 <script>
 window.addEventListener('error', (e) => {
   const n = document.getElementById('notice');
-  if (n) { n.textContent = '错误: ' + (e.message || e.error); n.style.color = '#e5534b'; }
+  if (n) { n.textContent = '错误: ' + (e.message || e.error) + ' @' + (e.filename||'').split('/').pop() + ':' + e.lineno  n.style.color = '#e5534b'; }
 });
 window.addEventListener('unhandledrejection', (e) => {
   const n = document.getElementById('notice');
   if (n) { n.textContent = '错误: ' + (e.reason && e.reason.message || e.reason); n.style.color = '#e5534b'; }
 });
 </script>
-<script type="module">
-import * as THREE from 'three';
+<script>
+/* three.js 由本地 lib/three.min.js 提供（离线，不走 CDN） */
 
 const $ = (id) => document.getElementById(id);
 const app = $('app');
@@ -419,6 +425,12 @@ function setTimeline(tl) {
   sel.innerHTML = '<option value="-1">领先马</option>' + tl.horses.map((h,i)=>`<option value="${i}">${h.name}</option>`).join('');
   sel.onchange = () => { state.focus = Number(sel.value); };
 
+  const cm = $('courseMap');
+  if (tl.race.course_id) {
+    cm.onerror = () => { $('courseMapCard').style.display = 'none'; };
+    cm.onload = () => { $('courseMapCard').style.display = ''; };
+    cm.src = `assets/course/${tl.race.course_id}.webp`;
+  }
   $('raceName').textContent = tl.race.name;
   $('raceMeta').textContent = `${tl.race.distance}m · ${tl.race.ground === 'dirt' ? '泥地' : '草地'} · ${tl.horses.length} 头`;
   $('notice').textContent = '';
@@ -569,9 +581,9 @@ async function boot() {
     const url = runId
       ? `/api/runs/${encodeURIComponent(runId)}/race_timeline?race=${encodeURIComponent(raceId)}`
       : `/api/race/simulate?race=${encodeURIComponent(raceId)}&seed=${params.get('seed')||'1'}`;
-    const res = await fetch(url);
-    if (!res.ok) throw new Error('bad status');
-    const tl = await res.json();
+    const tl = runId
+      ? UmaEngine.raceTimeline(runId, raceId)
+      : UmaEngine.simulateRace(raceId, params.get('seed') || '1');
     setTimeline(tl);
   } catch (e) {
     $('notice').textContent = '未能连接服务端，正在播放本地演示';
@@ -579,7 +591,7 @@ async function boot() {
   }
   let prev = performance.now();
   const loop = (now) => {
-    const dt = Math.min(0.05, (now - prev)/1000);
+    const dt = Math.max(0, Math.min(0.05, (now - prev)/1000));
     prev = now;
     update(dt);
     requestAnimationFrame(loop);
