@@ -273,6 +273,34 @@ def create_app(server: Optional[GameServer] = None) -> FastAPI:
     def race_simulate(race: int = 0, seed: int = 1):
         return srv.race_timeline(race_id=race, seed=seed)
 
+    @app.get("/api/runs/{run_id}/race_timeline")
+    def run_race_timeline(run_id: str, race: int = 0):
+        """用这一局的真实五维/适性/技能生成比赛时间线（给 3D 回放用）。"""
+        run = srv.get_run(run_id)
+        race_def = next((r for r in srv.data.races if r.id == race), None) or srv.data.races[0]
+        course = srv.data.courses.get(race_def.course_id)
+        from .gamedata import STATS
+        specs = [HorseSpec(
+            name=run.uma.name, color="#" + run.uma.ui_colors.get("main", "ffffff"),
+            stats={"speed": run.stats[0], "stamina": run.stats[1], "power": run.stats[2],
+                   "guts": run.stats[3], "wisdom": run.stats[4]},
+            aptitudes=dict(run.skin.aptitudes), style=run._best_style(),
+            skills=run._race_skills(), is_player=True,
+        )]
+        for i in range(11):
+            specs.append(HorseSpec(
+                name=f"对手{i+1}", color="#8b949e",
+                stats={"speed": 100, "stamina": 100, "power": 100, "guts": 100, "wisdom": 100},
+                aptitudes=dict.fromkeys(("turf", "dirt", "short", "mile", "middle", "long",
+                                         "runner", "leader", "betweener", "chaser"), 5),
+                style=("leader", "betweener", "chaser")[i % 3], skills=[]))
+        spec = RaceSpec(name=race_def.name, distance=race_def.distance, ground=race_def.ground,
+                        turn=race_def.turn_dir, corners=course.corners if course else [],
+                        slopes=course.slopes if course else [], field_size=12,
+                        seed=run.seed ^ race_def.id, course_id=race_def.course_id,
+                        track_id=race_def.track_id)
+        return simulate(specs, spec, seed=run.seed ^ race_def.id)
+
     @app.get("/assets/{kind}/{item_id}")
     def asset(kind: str, item_id: int):
         path = srv.assets.path(kind, item_id)

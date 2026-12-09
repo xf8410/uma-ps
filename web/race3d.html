@@ -565,7 +565,11 @@ async function boot() {
   const params = new URLSearchParams(location.search);
   const raceId = params.get('race') || 'demo';
   try {
-    const res = await fetch(`/api/race/simulate?race=${encodeURIComponent(raceId)}&seed=${params.get('seed')||'1'}`);
+    const runId = params.get('run');
+    const url = runId
+      ? `/api/runs/${encodeURIComponent(runId)}/race_timeline?race=${encodeURIComponent(raceId)}`
+      : `/api/race/simulate?race=${encodeURIComponent(raceId)}&seed=${params.get('seed')||'1'}`;
+    const res = await fetch(url);
     if (!res.ok) throw new Error('bad status');
     const tl = await res.json();
     setTimeline(tl);
