@@ -207,7 +207,13 @@ class Rig:
         tr = head.transforms[head_neck]
         assert np.abs(np.array(v3(tr["m_LocalPosition"]))).max() < 1e-6, "头部 Neck 不是原点"
         neck_path = self.nodes[neck_index]["path"]
-        self.tpid[("head", head_neck)] = neck_index
+        # 头部 prefab 的 Neck 单独建一个节点（挂在身体 Neck 下，局部变换为单位阵）。
+        # 不能与身体 Neck 复用同一节点：同一节点会被身体和头部两个 SMR 同时引用，
+        # 而两者的顶点源坐标系不同（头部顶点在头部 prefab 空间），逆绑定矩阵就无法判定归属。
+        head_neck_path = neck_path + "/" + head.name(head_neck)
+        head_neck_idx = self._add(head.name(head_neck), neck_index, v3(tr["m_LocalPosition"]),
+                                  v4(tr["m_LocalRotation"]), v3(tr["m_LocalScale"]),
+                                  head_neck_path, ("head", head_neck))
 
         def rec(pid: int, parent: int, path: str):
             tr = head.transforms[pid]
@@ -217,7 +223,7 @@ class Rig:
                 rec(c, idx, path + "/" + head.name(c))
 
         for c in head.children(head_neck):
-            rec(c, neck_index, neck_path + "/" + head.name(c))
+            rec(c, head_neck_idx, head_neck_path + "/" + head.name(c))
 
     def world_matrices(self) -> list[np.ndarray]:
         W: list[np.ndarray] = []
@@ -362,6 +368,8 @@ class GLB:
     def accessor(self, array: np.ndarray, kind: str, target: int | None = None) -> int:
         comps = {"SCALAR": 1, "VEC2": 2, "VEC3": 3, "VEC4": 4, "MAT4": 16}[kind]
         flat = np.ascontiguousarray(array.reshape(-1, comps) if comps > 1 else array.reshape(-1))
+        if flat.dtype == np.float64:  # glTF 只支持 float32
+            flat = flat.astype(np.float32)
         if flat.dtype == np.uint16:
             ctype = "UNSIGNED_SHORT"
         elif flat.dtype == np.uint8:
@@ -462,9 +470,9 @@ def export(meta, chara_id: int, outfit: str, motion_type: str, out: Path, animat
         "body": f"3d/chara/body/{body_id}_{outfit}/pfb_{body_id}_{outfit}",
         "head": f"3d/chara/head/{head_id}_{outfit}/pfb_{head_id}_{outfit}",
         "body_mat": f"sourceresources/3d/chara/body/{body_id}_{outfit}/materials/mtl_{body_id}_{outfit}",
-        "hair_mat": f"sourceresources/3d/chara/head/{head_id}_{outfit}/materials/mtl_{head_id}_hair",
-        "eye_mat": f"sourceresources/3d/chara/head/{head_id}_{outfit}/materials/mtl_{head_id}_eye",
-        "face_diff": f"3d/chara/head/{head_id}_{outfit}/textures/tex_{head_id}_face_diff_wet",
+        "hair_mat": f"sourceresources/3d/chara/head/{head_id}_{outfit}/materials/mtl_{head_id}_{outfit}_hair",
+        "eye_mat": f"sourceresources/3d/chara/head/{head_id}_{outfit}/materials/mtl_{head_id}_{outfit}_eye",
+        "face_diff": f"3d/chara/head/{head_id}_{outfit}/textures/tex_{head_id}_{outfit}_face_diff_wet",
     }
     paths = {}
     for k, n in names.items():
