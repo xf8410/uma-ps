@@ -5,215 +5,362 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>uma-ps · 育成私服</title>
 <style>
-  :root{--bg:#0d1117;--panel:#161b22;--line:#30363d;--fg:#e6edf3;--dim:#8b949e;--accent:#f2cc60;--red:#e5534b;--green:#57ab5a;--blue:#58a6ff;--purple:#bc8cff}
+  :root{
+    --ink:#3b3340; --sub:#8a8090; --line:#eadfe8;
+    --pink:#e8548f; --pink2:#ff7ab0; --gold:#f2b53c;
+    --red:#e5534b; --green:#3fae6a; --blue:#3b82f6;
+    --panel:rgba(255,255,255,.94);
+  }
   *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans SC",sans-serif;font-size:14px;line-height:1.5}
-  a{color:var(--blue)}
-  button{background:#21262d;border:1px solid var(--line);color:var(--fg);border-radius:8px;padding:8px 12px;font-size:13px;cursor:pointer}
-  button:hover{border-color:#8b949e}
-  button:disabled{opacity:.45;cursor:not-allowed}
-  button.primary{background:#1f6feb;border-color:#1f6feb;color:#fff}
-  button.warn{border-color:var(--red);color:var(--red)}
-  input,select{background:#0d1117;border:1px solid var(--line);color:var(--fg);border-radius:8px;padding:7px 10px;font-size:13px}
-  .wrap{max-width:1180px;margin:0 auto;padding:14px}
-  .top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
-  .top h1{font-size:18px;margin:0}
-  .tag{display:inline-block;padding:1px 8px;border-radius:10px;background:#21262d;color:var(--dim);font-size:11px}
-  .grid{display:grid;grid-template-columns:1fr 360px;gap:12px}
-  @media (max-width:900px){.grid{grid-template-columns:1fr}}
-  .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px}
-  .card h2{font-size:14px;margin:0 0 8px}
-  .stats{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
-  .stat{background:#0d1117;border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}
-  .stat .k{color:var(--dim);font-size:11px}
-  .stat .v{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums}
-  .bar{height:6px;border-radius:4px;background:#21262d;overflow:hidden;margin-top:4px}
-  .bar i{display:block;height:100%;background:var(--green)}
-  .tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:10px}
-  @media (max-width:640px){.tiles{grid-template-columns:repeat(2,1fr)}}
-  .tile{background:#0d1117;border:1px solid var(--line);border-radius:10px;padding:8px;cursor:pointer;position:relative}
-  .tile:hover{border-color:var(--accent)}
-  .tile .name{font-weight:700}
-  .tile .lv{color:var(--dim);font-size:11px}
-  .tile .gain{font-size:12px;margin-top:4px}
-  .tile .gain b{color:var(--accent)}
-  .tile .fail{color:var(--red);font-size:11px}
-  .persons{margin-top:4px;display:flex;flex-wrap:wrap;gap:3px}
-  .person{width:18px;height:18px;border-radius:50%;background:#30363d;font-size:10px;display:flex;align-items:center;justify-content:center}
-  .person.card{background:#1f6feb}
-  .person.npc{background:#484f58}
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
-  @media (max-width:640px){.cards{grid-template-columns:repeat(2,1fr)}}
-  .scard{background:#0d1117;border:1px solid var(--line);border-radius:10px;padding:8px;font-size:12px}
-  .scard .nm{font-weight:700}
-  .scard .meta{color:var(--dim);font-size:11px}
-  .scard .bond{height:4px;background:#21262d;border-radius:3px;margin-top:4px}
-  .scard .bond i{display:block;height:100%;background:var(--purple)}
-  .scard.shine{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
-  .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
-  .log{max-height:220px;overflow:auto;font-size:12px;line-height:1.6}
-  .log .turn{color:var(--dim);margin-right:6px}
-  .log .k-event{color:var(--accent)}
-  .log .k-fail{color:var(--red)}
-  .log .k-hint{color:var(--green)}
-  .log .k-race{color:var(--blue)}
-  .modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:20px;z-index:20}
-  .modal .box{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px;max-width:560px;width:100%}
-  .choices{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-  .choices button{text-align:left;padding:10px 12px}
-  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-  .spacer{flex:1}
-  .muted{color:var(--dim);font-size:12px}
-  .skills{max-height:260px;overflow:auto}
-  .skill{display:flex;gap:8px;align-items:center;padding:6px 4px;border-bottom:1px solid #21262d;font-size:12px}
-  .skill .sc{color:var(--accent);font-variant-numeric:tabular-nums}
-  .skill .hint{color:var(--green)}
-  .skill button{padding:3px 8px;font-size:11px}
-  .race{display:flex;gap:10px;align-items:center;padding:6px 4px;border-bottom:1px solid #21262d;font-size:12px}
-  .gm{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
-  .gm button{font-size:11px;padding:5px 8px}
-  .hero{background:linear-gradient(135deg,#1f6feb22,#bc8cff22);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
-  .hero h1{margin:0 0 6px;font-size:22px}
-  .hero p{margin:0;color:var(--dim);font-size:13px}
-  .selects{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-  @media (max-width:640px){.selects{grid-template-columns:1fr}}
-  .selects label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--dim)}
+  html,body{margin:0;height:100%}
+  body{
+    background:#201a26; color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans SC",sans-serif;
+    font-size:14px; line-height:1.5; overflow:hidden;
+  }
+  button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+  a{color:var(--pink);text-decoration:none}
+  .topbar{
+    display:flex;align-items:center;gap:10px;padding:8px 14px;
+    background:#2a2233;color:#f3eef7;font-size:13px;
+  }
+  .topbar b{font-size:15px;letter-spacing:.5px}
+  .tag{padding:2px 8px;border-radius:999px;background:#3a3045;color:#c9bfd6;font-size:11px}
+  .topbar .grow{flex:1}
+  .topbar button{padding:5px 12px;border-radius:8px;background:#3a3045;color:#f3eef7;font-size:12px}
+  .topbar button:hover{background:#4a3f58}
+
+  /* ---------- 主页 ---------- */
+  #home{max-width:1080px;margin:0 auto;padding:18px 16px;overflow:auto;height:calc(100% - 41px)}
+  .hero{
+    border-radius:18px;padding:22px 24px;color:#fff;
+    background:linear-gradient(120deg,#e8548f,#8b5cf6 55%,#3b82f6);
+  }
+  .hero h1{margin:0 0 6px;font-size:24px}
+  .hero p{margin:0;opacity:.92;font-size:13px}
+  .start{
+    display:grid;grid-template-columns:300px 1fr;gap:14px;margin-top:14px;
+  }
+  @media (max-width:760px){.start{grid-template-columns:1fr}}
+  .paper{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;
+    box-shadow:0 6px 18px rgba(40,20,50,.18)}
+  .paper h2{margin:0 0 10px;font-size:15px;color:var(--ink)}
+  .chara-preview{position:relative;overflow:hidden;border-radius:14px;background:
+    linear-gradient(180deg,#bfe3ff 0%,#eaf7ff 45%,#cdeec4 100%);min-height:340px;
+    display:flex;align-items:flex-end;justify-content:center}
+  .chara-preview img{max-height:330px;max-width:100%;object-fit:contain;filter:drop-shadow(0 8px 14px rgba(30,20,40,.35))}
+  .chara-preview .plate{
+    position:absolute;left:10px;top:10px;right:10px;display:flex;justify-content:space-between;
+    font-size:12px;color:#5a4a5f;font-weight:600
+  }
+  .form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+  @media (max-width:640px){.form-grid{grid-template-columns:1fr}}
+  .field{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--sub)}
+  select,input{
+    background:#fbf7fb;border:1px solid var(--line);border-radius:10px;
+    padding:8px 10px;font-size:13px;color:var(--ink);font-family:inherit
+  }
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;
+    padding:9px 18px;border-radius:999px;font-size:14px;font-weight:700}
+  .btn.primary{background:linear-gradient(120deg,var(--pink),var(--pink2));color:#fff;
+    box-shadow:0 4px 14px rgba(232,84,143,.4)}
+  .btn:hover{filter:brightness(1.05)}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .card-picker{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:6px}
+  @media (max-width:640px){.card-picker{grid-template-columns:repeat(3,1fr)}}
+  .deck-item{display:flex;flex-direction:column;gap:3px;font-size:10px;color:var(--sub)}
+  .deck-item img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;background:#efe6f1}
+  .saves{margin-top:14px}
+  .save-row{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px dashed var(--line);font-size:13px}
+  .save-row:last-child{border-bottom:0}
+  .save-row .grow{flex:1}
+  .muted{color:var(--sub);font-size:12px}
+
+  /* ---------- 游戏舞台 ---------- */
+  #game{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:#17121d}
+  #stage{
+    position:relative;width:1280px;height:720px;border-radius:14px;overflow:hidden;
+    transform-origin:center center;
+    background:
+      radial-gradient(120% 90% at 50% 0%,#dff1ff 0%,#bfe3ff 38%,#a8d79a 62%,#8cc985 100%);
+    box-shadow:0 20px 60px rgba(0,0,0,.5);
+  }
+  #stage::after{
+    content:"";position:absolute;left:-10%;right:-10%;bottom:-46%;height:70%;
+    background:radial-gradient(ellipse at 50% 0%,#9ed48b 0%,#7cbf74 60%,#6bb263 100%);
+    border-radius:50% 50% 0 0/28% 28% 0 0;
+  }
+  #chara{
+    position:absolute;left:50%;bottom:96px;transform:translateX(-50%);
+    height:600px;max-width:46%;object-fit:contain;object-position:bottom;
+    filter:drop-shadow(0 14px 18px rgba(30,20,40,.35));
+    z-index:2;transition:filter .2s
+  }
+  #chara.happy{filter:drop-shadow(0 14px 18px rgba(30,20,40,.35)) brightness(1.06)}
+  .hud{position:absolute;z-index:5}
+  .pill{background:var(--panel);border:1px solid var(--line);border-radius:999px;
+    box-shadow:0 2px 8px rgba(60,30,70,.12);padding:6px 12px;font-size:12px;display:flex;gap:8px;align-items:center}
+  .vital{top:14px;left:14px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+  .vital .bar{width:210px;height:16px;border-radius:999px;background:#f2e3ea;overflow:hidden;position:relative}
+  .vital .bar i{display:block;height:100%;border-radius:999px;
+    background:linear-gradient(90deg,#ff8f6b,#e5534b);transition:width .3s}
+  .vital .bar span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-size:10px;font-weight:700;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)}
+  .dateline{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:5px 10px;font-size:12px}
+  .topright{top:14px;right:14px;display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+  .mood{font-weight:800;font-size:13px;padding:4px 12px;border-radius:999px;color:#fff;
+    background:linear-gradient(120deg,#f6a623,#f2b53c)}
+  .mood.bad{background:linear-gradient(120deg,#5b6ee1,#4a5bd4)}
+  .num{font-variant-numeric:tabular-nums;font-weight:700}
+
+  .goals{left:14px;top:104px;width:236px;background:var(--panel);border:1px solid var(--line);
+    border-radius:14px;padding:10px 12px;box-shadow:0 4px 14px rgba(60,30,70,.12)}
+  .goals h3{margin:0 0 6px;font-size:12px;color:var(--pink);letter-spacing:.5px}
+  .goal{display:flex;gap:6px;align-items:center;padding:4px 0;border-bottom:1px dashed var(--line);font-size:11px}
+  .goal:last-child{border-bottom:0}
+  .goal .gname{flex:1}
+  .goal .badge{font-size:10px;padding:1px 6px;border-radius:6px;background:#f4edf5;color:var(--sub)}
+  .goal .badge.g1{background:#fff1d6;color:#a06b00}
+  .goal .badge.forced{background:#ffe1e0;color:#c0392b}
+
+  .rail{right:14px;top:198px;display:grid;grid-template-columns:repeat(2,58px);gap:8px}
+  .rail .slot{position:relative;width:58px;height:58px;border-radius:50%;
+    background:#efe6f1;border:2px solid #fff;box-shadow:0 3px 8px rgba(60,30,70,.2);overflow:hidden}
+  .rail .slot img{width:100%;height:100%;object-fit:cover}
+  .rail .slot .bond{position:absolute;left:0;right:0;bottom:0;height:5px;background:#0006}
+  .rail .slot .bond i{display:block;height:100%;background:linear-gradient(90deg,#a855f7,#ec4899)}
+  .rail .slot .lv{position:absolute;left:0;top:0;font-size:9px;background:#0007;color:#fff;padding:0 4px;border-radius:0 0 6px 0}
+  .rail .slot.shine{border-color:var(--gold);box-shadow:0 0 12px 2px rgba(242,181,60,.75)}
+  .rail .slot.tile{outline:3px solid #fff;outline-offset:1px}
+
+  .train{left:50%;bottom:104px;transform:translateX(-50%);display:flex;gap:10px;align-items:flex-end}
+  .tbtn{
+    width:118px;padding:8px 8px 7px;border-radius:14px;background:var(--panel);
+    border:1px solid var(--line);box-shadow:0 4px 12px rgba(60,30,70,.16);
+    display:flex;flex-direction:column;gap:3px;align-items:center;transition:transform .08s, box-shadow .08s;
+    position:relative
+  }
+  .tbtn:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(60,30,70,.24)}
+  .tbtn .ico{display:flex;align-items:center;justify-content:center;height:26px}
+  .tbtn .ico svg{width:24px;height:24px}
+  .tbtn .tname{font-size:13px;font-weight:800}
+  .tbtn .tlv{font-size:10px;color:var(--sub)}
+  .tbtn .tfail{font-size:10px;color:var(--red);font-weight:700}
+  .tbtn .tgain{font-size:10px;color:#2f7d4f}
+  .tbtn.speed{border-bottom:4px solid #3b82f6}
+  .tbtn.stamina{border-bottom:4px solid #f59e0b}
+  .tbtn.power{border-bottom:4px solid #ef4444}
+  .tbtn.guts{border-bottom:4px solid #22c55e}
+  .tbtn.wiz{border-bottom:4px solid #a855f7}
+  .tbtn.rest{border-bottom:4px solid #94a3b8;background:#fbf7fb}
+  .tbtn .persons{display:flex;gap:2px}
+  .tbtn .persons i{width:10px;height:10px;border-radius:50%;background:#c9bfd6;display:block}
+  .tbtn .persons i.card{background:var(--pink)}
+  .tbtn .persons i.npc{background:#7f8a99}
+
+  .statsbar{
+    left:14px;right:14px;bottom:14px;background:var(--panel);border:1px solid var(--line);
+    border-radius:14px;padding:8px 14px;display:flex;align-items:center;gap:18px;
+    box-shadow:0 4px 14px rgba(60,30,70,.16)
+  }
+  .stat{display:flex;align-items:baseline;gap:6px}
+  .stat .k{font-size:11px;color:var(--sub)}
+  .stat .v{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}
+  .rank-E{color:#9e9e9e}.rank-D{color:#8d6e63}.rank-C{color:#43a047}
+  .rank-B{color:#1e88e5}.rank-A{color:#f9a825}.rank-S{color:#fb8c00}.rank-SS{color:#e91e63}
+  .statsbar .sp{margin-left:auto;display:flex;gap:16px;font-size:12px;color:var(--sub)}
+  .statsbar .sp b{color:var(--ink);font-variant-numeric:tabular-nums}
+
+  .menucol{right:14px;bottom:104px;display:flex;flex-direction:column;gap:6px}
+  .mbtn{width:96px;padding:7px 10px;border-radius:999px;background:var(--panel);
+    border:1px solid var(--line);font-size:12px;font-weight:700;box-shadow:0 3px 8px rgba(60,30,70,.15)}
+  .mbtn:hover{border-color:var(--pink)}
+
+  .toast{
+    position:absolute;left:50%;top:88px;transform:translateX(-50%);z-index:9;
+    background:#3a3045ee;color:#fff;border-radius:12px;padding:10px 16px;font-size:13px;
+    max-width:520px;display:none;box-shadow:0 8px 20px rgba(0,0,0,.35)
+  }
+  .toast.show{display:block}
+
+  /* ---------- 弹窗 ---------- */
+  .modal{position:fixed;inset:0;background:rgba(20,12,26,.62);display:none;
+    align-items:center;justify-content:center;padding:20px;z-index:40}
+  .modal.open{display:flex}
+  .dialog{background:#fffdf9;border-radius:18px;max-width:600px;width:100%;
+    padding:18px 20px;box-shadow:0 24px 60px rgba(0,0,0,.45);border:1px solid var(--line)}
+  .dialog h2{margin:0 0 4px;font-size:17px}
+  .dialog .sub{color:var(--sub);font-size:12px;margin-bottom:12px}
+  .event-face{display:flex;gap:14px;align-items:flex-start}
+  .event-face img{width:120px;height:160px;object-fit:cover;object-position:top;border-radius:12px;
+    background:linear-gradient(180deg,#dff1ff,#cdeec4)}
+  .choices{display:flex;flex-direction:column;gap:8px;margin-top:14px}
+  .choice{padding:11px 14px;border-radius:12px;background:#faf4fa;border:1px solid var(--line);
+    text-align:left;font-size:13px}
+  .choice:hover{border-color:var(--pink);background:#fff0f7}
+  .list{max-height:330px;overflow:auto;margin-top:8px}
+  .rowline{display:flex;align-items:center;gap:10px;padding:8px 4px;border-bottom:1px dashed var(--line);font-size:13px}
+  .rowline:last-child{border-bottom:0}
+  .rowline .grow{flex:1}
+  .minibtn{padding:4px 10px;border-radius:999px;background:#f4edf5;border:1px solid var(--line);font-size:11px}
+  .minibtn.primary{background:var(--pink);color:#fff;border-color:var(--pink)}
+  .minibtn:hover{filter:brightness(1.04)}
+  .gm-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:8px}
+  .gm-grid button{padding:6px 8px;border-radius:8px;background:#f4edf5;border:1px solid var(--line);font-size:12px}
+  .logbox{max-height:300px;overflow:auto;font-size:12px;line-height:1.7}
+  .logbox .t{color:var(--sub);margin-right:6px}
+  .logbox .k-event{color:var(--pink)}
+  .logbox .k-fail{color:var(--red)}
+  .logbox .k-hint{color:var(--green)}
+  .logbox .k-race{color:var(--blue)}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <div class="top">
-    <h1>uma-ps</h1>
-    <span class="tag" id="verTag">v?</span>
-    <span class="tag" id="dataTag">—</span>
-    <span class="spacer"></span>
-    <a href="/race3d.html">3D 赛事实况 →</a>
-    <button id="btnNew">新开一局</button>
-    <button id="btnGm">GM 后台</button>
-  </div>
 
-  <div id="home">
-    <div class="hero">
-      <h1>赛马娘育成 · 本地私服</h1>
-      <p>全部角色与服装默认解锁，支援卡默认 50 级满破。事件、技能评分、适性、连续事件、大成功/失败、GM 后台都已实装。
-         比赛结果由服务端计算，随机数可审计。</p>
+<header class="topbar">
+  <b>uma-ps</b>
+  <span class="tag" id="verTag">v?</span>
+  <span class="tag" id="dataTag">—</span>
+  <span class="grow"></span>
+  <a href="/race3d.html">3D 赛事实况 →</a>
+  <button id="btnGm">GM 后台</button>
+  <button id="btnHome">新开一局</button>
+</header>
+
+<!-- ================= 主页 ================= -->
+<main id="home">
+  <section class="hero">
+    <h1>赛马娘育成 · 本地私服</h1>
+    <p>全部角色与服装默认解锁，支援卡默认 50 级满破。事件、技能评分、适性、连续事件、大成功/失败、GM 后台都已实装；
+       立绘与卡面在本地 data/assets 目录，仓库不附带官方图片。</p>
+  </section>
+
+  <section class="start">
+    <div class="paper">
+      <h2>角色</h2>
+      <div class="chara-preview">
+        <div class="plate"><span id="pvName">—</span><span id="pvSkin"></span></div>
+        <img id="pvArt" alt="">
+      </div>
     </div>
-    <div class="card">
+    <div class="paper">
       <h2>开一局</h2>
-      <div class="selects">
-        <label>马娘（全部解锁）
+      <div class="form-grid">
+        <label class="field">马娘（全部解锁）
           <select id="selUma"></select>
         </label>
-        <label>服装 / 换皮
+        <label class="field">服装 / 换皮
           <select id="selSkin"></select>
         </label>
-        <label>支援卡 1
-          <select class="deck" data-slot="0"></select>
-        </label>
-        <label>支援卡 2
-          <select class="deck" data-slot="1"></select>
-        </label>
-        <label>支援卡 3
-          <select class="deck" data-slot="2"></select>
-        </label>
-        <label>支援卡 4
-          <select class="deck" data-slot="3"></select>
-        </label>
-        <label>支援卡 5
-          <select class="deck" data-slot="4"></select>
-        </label>
-        <label>支援卡 6
-          <select class="deck" data-slot="5"></select>
-        </label>
-        <label>种子（留空随机）
+        <label class="field">种子（留空随机）
           <input id="inSeed" placeholder="例如 42">
         </label>
+        <label class="field">支援卡（6 张）
+          <span class="muted">点击卡片下方的选择框换卡</span>
+        </label>
       </div>
-      <div class="row" style="margin-top:10px">
-        <button class="primary" id="btnStart">开始育成</button>
+      <div class="card-picker" id="deckPicker"></div>
+      <div style="display:flex;gap:10px;align-items:center;margin-top:14px">
+        <button class="btn primary" id="btnStart">开始育成</button>
         <span class="muted">支援卡等级默认 50、突破默认 4（满破），可在 GM 后台改。</span>
       </div>
     </div>
-    <div class="card" style="margin-top:12px">
-      <h2>已有存档</h2>
-      <div id="runList" class="muted">读取中…</div>
+  </section>
+
+  <section class="paper saves">
+    <h2>已有存档</h2>
+    <div id="runList" class="muted">读取中…</div>
+  </section>
+</main>
+
+<!-- ================= 游戏 ================= -->
+<main id="game">
+  <div id="stage">
+    <img id="chara" alt="">
+
+    <div class="hud vital">
+      <div class="pill">
+        <span style="font-size:14px">❤</span>
+        <div class="bar"><i id="vitalBar" style="width:50%"></i><span id="vitalText">—</span></div>
+      </div>
+      <div class="dateline"><span id="dateText">—</span>　<span class="muted" id="turnText"></span></div>
     </div>
+
+    <div class="hud topright">
+      <div class="mood" id="moodBadge">—</div>
+      <div class="pill"><span class="muted">粉丝</span><b class="num" id="fansText">0</b></div>
+      <div class="pill"><span class="muted">技能点</span><b class="num" id="ptText">0</b></div>
+      <div class="pill"><span class="muted">萝卜</span><b class="num" id="walletText">0</b></div>
+    </div>
+
+    <div class="hud goals">
+      <h3>目标比赛</h3>
+      <div id="goalList"><div class="muted">今天没有比赛</div></div>
+    </div>
+
+    <div class="hud rail" id="cardRail"></div>
+
+    <div class="hud train" id="trainMenu"></div>
+
+    <div class="hud menucol">
+      <button class="mbtn" id="btnSkills">技能</button>
+      <button class="mbtn" id="btnOuting">外出</button>
+      <button class="mbtn" id="btnRace">比赛</button>
+      <button class="mbtn" id="btnRest">休息</button>
+      <button class="mbtn" id="btnLog">日志</button>
+    </div>
+
+    <div class="hud statsbar" id="statsBar"></div>
+    <div class="toast" id="toast"></div>
   </div>
+</main>
 
-  <div id="game" style="display:none">
-    <div class="grid">
-      <div>
-        <div class="card">
-          <div class="row">
-            <div>
-              <div style="font-size:18px;font-weight:700" id="gUma">—</div>
-              <div class="muted" id="gDate">—</div>
-            </div>
-            <span class="spacer"></span>
-            <div class="muted" id="gWallet">—</div>
-          </div>
-          <div class="stats" style="margin-top:10px" id="gStats"></div>
-          <div class="row" style="margin-top:8px">
-            <span class="muted">体力 <b id="gVital">—</b></span>
-            <span class="muted">干劲 <b id="gMood">—</b></span>
-            <span class="muted">技能点 <b id="gPt">—</b></span>
-            <span class="muted">粉丝 <b id="gFans">—</b></span>
-            <span class="muted">羁绊 <b id="gBond">—</b></span>
-          </div>
-        </div>
-
-        <div class="card" style="margin-top:12px">
-          <h2>训练</h2>
-          <div class="tiles" id="gTiles"></div>
-          <div class="actions" id="gActions"></div>
-        </div>
-
-        <div class="card" style="margin-top:12px">
-          <h2>支援卡</h2>
-          <div class="cards" id="gCards"></div>
-        </div>
-
-        <div class="card" style="margin-top:12px">
-          <h2>本回合比赛</h2>
-          <div id="gRaces" class="muted">今天没有比赛</div>
-        </div>
-
-        <div class="card" style="margin-top:12px">
-          <h2>日志</h2>
-          <div class="log" id="gLog"></div>
-        </div>
-      </div>
-
-      <div>
-        <div class="card">
-          <h2>技能</h2>
-          <div class="skills" id="gSkills"></div>
-        </div>
-        <div class="card" style="margin-top:12px">
-          <h2>GM 后台</h2>
-          <div class="gm" id="gGm"></div>
-        </div>
+<!-- ================= 弹窗 ================= -->
+<div class="modal" id="evModal">
+  <div class="dialog">
+    <div class="sub" id="evProgress"></div>
+    <div class="event-face">
+      <img id="evFace" alt="">
+      <div style="flex:1">
+        <h2 id="evTitle">事件</h2>
+        <div class="muted" id="evHint">选择一项继续</div>
       </div>
     </div>
+    <div class="choices" id="evChoices"></div>
   </div>
 </div>
 
-<div class="modal" id="evModal" style="display:none">
-  <div class="box">
-    <div class="muted" id="evProgress"></div>
-    <h2 id="evTitle">事件</h2>
-    <div id="evChoices" class="choices"></div>
+<div class="modal" id="skModal">
+  <div class="dialog">
+    <h2>技能</h2>
+    <div class="sub">分数越高越值得学。灵感可以降低技能点消耗。</div>
+    <div class="list" id="skList"></div>
   </div>
 </div>
 
-<div class="modal" id="gmModal" style="display:none">
-  <div class="box">
+<div class="modal" id="raceModal">
+  <div class="dialog">
+    <h2>比赛</h2>
+    <div class="sub">比赛结果由服务端计算，随机数可审计。</div>
+    <div class="list" id="raceList"></div>
+  </div>
+</div>
+
+<div class="modal" id="logModal">
+  <div class="dialog">
+    <h2>育成日志</h2>
+    <div class="logbox" id="logBox"></div>
+  </div>
+</div>
+
+<div class="modal" id="gmModal">
+  <div class="dialog">
     <h2>GM 后台</h2>
-    <p class="muted">改的是当前这一局。萝卜 / 金币存在钱包里，可以在商店里花。</p>
-    <div class="gm" id="gmPanel"></div>
-    <div class="row" style="margin-top:12px">
-      <input id="gmValue" type="number" value="100" style="width:110px">
-      <button id="gmClose">关闭</button>
+    <div class="sub">改的是当前这一局。萝卜 / 金币存在钱包里，可以在商店里花。</div>
+    <div class="gm-grid" id="gmPanel"></div>
+    <div style="display:flex;gap:10px;align-items:center;margin-top:14px">
+      <input id="gmValue" type="number" value="100" style="width:120px">
+      <button class="minibtn primary" id="gmClose">关闭</button>
     </div>
   </div>
 </div>
@@ -228,9 +375,45 @@ const api = async (path, opts) => {
 };
 let META = null, RUN_ID = null, VIEW = null;
 
-function fmt(n){ return Number(n).toLocaleString('zh-CN'); }
+const fmt = (n) => Number(n).toLocaleString('zh-CN');
+const STAT_NAMES = {speed:'速度', stamina:'耐力', power:'力量', guts:'毅力', wiz:'智力'};
+const ICONS = {
+  speed: '<svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2" stroke-linecap="round"><path d="M3 6h9M3 12h13M3 18h7"/><path d="M17 5l4 7-4 7" stroke-linejoin="round"/></svg>',
+  stamina: '<svg viewBox="0 0 24 24" fill="#f59e0b"><path d="M12 3c2 4 5 5.5 5 9.5A5 5 0 0 1 7 13c0-2.2 1.2-3.4 2.2-4.6.2 1.8 1 2.8 1.9 3.1C10 8.5 10.8 5.5 12 3z"/></svg>',
+  power: '<svg viewBox="0 0 24 24" fill="#ef4444"><path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/></svg>',
+  guts: '<svg viewBox="0 0 24 24" fill="#22c55e"><path d="M3 20 9 9l4 6 3-4 5 9H3z"/></svg>',
+  wiz: '<svg viewBox="0 0 24 24" fill="#a855f7"><path d="M12 3l2.2 4.8L19 10l-4.8 2.2L12 17l-2.2-4.8L5 10l4.8-2.2z"/></svg>',
+  rest: '<svg viewBox="0 0 24 24" fill="#94a3b8"><path d="M20 14A8 8 0 1 1 10 4a7 7 0 0 0 10 10z"/></svg>',
+};
+
+function rankOf(v, cap){
+  const t = v / Math.max(1, cap);
+  if (t >= 0.90) return 'SS';
+  if (t >= 0.78) return 'S';
+  if (t >= 0.66) return 'A';
+  if (t >= 0.54) return 'B';
+  if (t >= 0.42) return 'C';
+  if (t >= 0.30) return 'D';
+  return 'E';
+}
+
+function toast(text, ms = 3200){
+  const t = $('#toast');
+  t.textContent = text;
+  t.classList.add('show');
+  clearTimeout(t._h);
+  t._h = setTimeout(() => t.classList.remove('show'), ms);
+}
+
+function fitStage(){
+  const stage = $('#stage');
+  const s = Math.min(innerWidth / 1280, (innerHeight - 41) / 720);
+  stage.style.transform = `scale(${s})`;
+}
+addEventListener('resize', fitStage);
 
 async function boot(){
+  fitStage();
   try {
     META = await api('/api/meta');
     $('#verTag').textContent = 'v' + META.version;
@@ -238,12 +421,16 @@ async function boot(){
     $('#dataTag').textContent = `${c.umas} 角色 · ${c.skins} 服装 · ${c.skills} 技能 · ${c.support_cards} 支援卡 · ${c.events} 事件 · ${c.races} 赛事`;
     fillStart();
     const runs = await api('/api/runs');
-    $('#runList').innerHTML = runs.runs.length ? runs.runs.map(r =>
-      `<div class="row" style="padding:6px 0;border-bottom:1px solid #21262d">
-        <span>${r.uma_id}</span><span class="muted">${new Date(r.updated_at).toLocaleString()}</span>
+    $('#runList').innerHTML = runs.runs.length ? runs.runs.map(r => `
+      <div class="save-row">
+        <span>${r.uma_id}</span>
+        <span class="muted">${new Date(r.updated_at).toLocaleString()}</span>
         <span class="tag">${r.finished ? '已结束 ' + r.grade : '进行中'}</span>
-        <button onclick="loadRun('${r.id}')">继续</button>
-      </div>`).join('') : '还没有存档';
+        <span class="grow"></span>
+        <button class="minibtn" onclick="loadRun('${r.id}')">继续</button>
+      </div>`).join('') : '<div class="muted">还没有存档</div>';
+    const runParam = new URLSearchParams(location.search).get('run');
+    if (runParam) await loadRun(runParam);
   } catch (e) {
     $('#dataTag').textContent = '无法连接服务端';
   }
@@ -251,22 +438,44 @@ async function boot(){
 
 function fillStart(){
   $('#selUma').innerHTML = META.umas.map(u => `<option value="${u.id}">${u.name}（${u.skins.length} 套服装）</option>`).join('');
-  const skins = () => {
+  const syncSkin = () => {
     const u = META.umas.find(x => x.id === Number($('#selUma').value));
     $('#selSkin').innerHTML = u.skins.map(s => `<option value="${s.id}">${s.title || s.id}</option>`).join('');
+    $('#pvName').textContent = u.name;
+    $('#pvSkin').textContent = '';
+    $('#pvArt').src = `/assets/uma/${u.id}`;
   };
-  $('#selUma').onchange = skins;
-  skins();
+  $('#selUma').onchange = syncSkin;
+  $('#selSkin').onchange = () => {
+    const s = $('#selSkin');
+    $('#pvSkin').textContent = s.options[s.selectedIndex].text;
+  };
+  syncSkin();
+
+  const picker = $('#deckPicker');
+  picker.innerHTML = META.support_cards.slice(0, 6).map((c, i) => `
+    <div class="deck-item">
+      <select class="deck" data-slot="${i}"></select>
+      <img data-slot-img="${i}" alt="">
+    </div>`).join('');
   document.querySelectorAll('.deck').forEach(sel => {
     sel.innerHTML = META.support_cards.map(c =>
-      `<option value="${c.id}">[${c.rarity === 3 ? 'SSR' : c.rarity === 2 ? 'SR' : 'R'}] ${c.title}${c.name}（事件 ${c.events}）</option>`).join('');
+      `<option value="${c.id}">[${c.rarity === 3 ? 'SSR' : c.rarity === 2 ? 'SR' : 'R'}] ${c.title}${c.name}</option>`).join('');
     sel.value = META.support_cards[Number(sel.dataset.slot) % META.support_cards.length].id;
+    sel.onchange = () => syncDeckImgs();
+  });
+  syncDeckImgs();
+}
+function syncDeckImgs(){
+  document.querySelectorAll('.deck').forEach(sel => {
+    const img = document.querySelector(`[data-slot-img="${sel.dataset.slot}"]`);
+    if (img) img.src = `/assets/card/${sel.value}`;
   });
 }
 
 $('#btnStart').onclick = async () => {
   const cards = [...document.querySelectorAll('.deck')].map(s => Number(s.value));
-  if (new Set(cards).size !== 6) return alert('请选择 6 张不同的支援卡');
+  if (new Set(cards).size !== 6) return toast('请选择 6 张不同的支援卡');
   const out = await api('/api/runs', {body:{
     uma_id: Number($('#selUma').value), skin_id: $('#selSkin').value,
     card_ids: cards, seed: $('#inSeed').value || null,
@@ -284,86 +493,145 @@ async function loadRun(id){
 function show(v){
   VIEW = v;
   $('#home').style.display = 'none';
-  $('#game').style.display = 'block';
-  $('#gUma').textContent = `${v.uma.name}　${v.uma.skin_title}`;
-  $('#gDate').textContent = `${v.date}　第 ${v.turn + 1} / ${v.max_turn} 回合${v.camp ? '（夏合宿）' : ''}`;
-  $('#gWallet').textContent = `萝卜 ${fmt(v.wallet.carrots)} · 金币 ${fmt(v.wallet.coins)}`;
-  $('#gStats').innerHTML = Object.entries(v.stats).map(([k, val]) => `
-    <div class="stat"><div class="k">${({speed:'速度',stamina:'持久力',power:'力量',guts:'根性',wiz:'智力'})[k]}</div>
-      <div class="v">${val}</div>
-      <div class="bar"><i style="width:${Math.min(100, val / v.stats_cap * 100)}%"></i></div></div>`).join('');
-  $('#gVital').textContent = `${v.vital}/${v.max_vital}`;
-  $('#gMood').textContent = v.motivation_name;
-  $('#gPt').textContent = fmt(v.skill_pt);
-  $('#gFans').textContent = fmt(v.fans);
-  $('#gBond').textContent = v.friendship.join(' / ');
-  $('#gTiles').innerHTML = v.tiles.map(t => `
-    <div class="tile" onclick="doTrain(${t.type})">
-      <div class="name">${t.name}</div>
-      <div class="lv">Lv.${t.level} · 失败率 ${t.fail}%</div>
-      <div class="gain">${Object.entries(t.gain).filter(([,n]) => n > 0).map(([k,n]) => `<b>+${n}</b> ${({speed:'速',stamina:'耐',power:'力',guts:'根',wiz:'智'})[k]}`).join(' ') || '—'}
-        <span class="muted">· 技能点 +${t.skill_pt}</span></div>
-      <div class="gain muted">体力 ${t.vital_cost >= 0 ? '-' + t.vital_cost : '+' + (-t.vital_cost)}</div>
-      <div class="persons">${t.persons.map(p => `<span class="person ${p.kind}">${p.kind === 'card' ? '卡' : '路'}</span>`).join('')}</div>
+  $('#game').style.display = 'flex';
+  fitStage();
+
+  const accent = (v.uma.ui && v.uma.ui.uiColorMain) || 'e8548f';
+  document.documentElement.style.setProperty('--pink', '#' + accent);
+
+  const art = $('#chara');
+  art.src = `/assets/uma/${v.uma.id}`;
+  art.classList.toggle('happy', v.motivation >= 4);
+
+  $('#dateText').textContent = `${v.date}`;
+  $('#turnText').textContent = `第 ${v.turn + 1} / ${v.max_turn} 回合${v.camp ? '（夏合宿）' : ''}`;
+  $('#vitalBar').style.width = `${Math.max(0, Math.min(100, v.vital / v.max_vital * 100))}%`;
+  $('#vitalText').textContent = `${v.vital}/${v.max_vital}`;
+  $('#moodBadge').textContent = v.motivation_name;
+  $('#moodBadge').className = 'mood' + (v.motivation <= 3 ? ' bad' : '');
+  $('#fansText').textContent = fmt(v.fans);
+  $('#ptText').textContent = fmt(v.skill_pt);
+  $('#walletText').textContent = fmt(v.wallet.carrots);
+
+  $('#goalList').innerHTML = v.races.length ? v.races.map(r => `
+    <div class="goal">
+      <span class="badge ${String(r.grade_name).includes('G1') ? 'g1' : ''}">${r.grade_name}</span>
+      <span class="gname">${r.name}</span>
+      ${r.forced ? '<span class="badge forced">必须</span>' : ''}
+    </div>`).join('') : '<div class="muted">今天没有比赛</div>';
+
+  $('#cardRail').innerHTML = v.cards.map(c => `
+    <div class="slot ${c.shining ? 'shine' : ''} ${c.tile !== null ? 'tile' : ''}" title="${c.name} ${c.title}">
+      <img src="/assets/card/${c.id}" alt="">
+      <span class="lv">Lv${c.level}</span>
+      <span class="bond"><i style="width:${c.friendship}%"></i></span>
     </div>`).join('');
-  const acts = v.actions;
-  $('#gActions').innerHTML = acts.filter(a => a !== 'train').map(a => {
-    if (a === 'rest') return `<button onclick="doAct('rest')">休息</button>`;
-    if (a === 'outing') return `<button onclick="doAct('outing')">外出（剩 ${v.outings_left}）</button>`;
-    if (a === 'skill') return `<button onclick="$('#gSkills').scrollIntoView({behavior:'smooth'})">学习技能</button>`;
-    if (a === 'race') return `<button class="primary" onclick="doRace()">参加比赛</button>`;
-    return '';
-  }).join('');
-  $('#gCards').innerHTML = v.cards.map(c => `
-    <div class="scard ${c.shining ? 'shine' : ''}">
-      <div class="nm">${c.name}</div>
-      <div class="meta">${c.title} · ${c.type_name} · Lv.${c.level} 突破${c.limit_break}</div>
-      <div class="bond"><i style="width:${c.friendship}%"></i></div>
-      <div class="meta">羁绊 ${c.friendship}${c.shining ? ' · 彩圈' : ''}${c.tile !== null ? ' · 在' + v.tiles[c.tile].name + '位' : ''}</div>
-    </div>`).join('');
-  $('#gRaces').innerHTML = v.races.length ? v.races.map(r => `
-    <div class="race"><span class="tag">${r.grade_name}</span><span>${r.name}</span>
-      <span class="muted">${r.distance}m · ${r.ground === 'turf' ? '草地' : '泥地'}</span>
-      ${r.forced ? '<span class="tag">必须出场</span>' : ''}
-      <button onclick="doRace(${r.id})">出场</button></div>`).join('') : '今天没有比赛';
-  $('#gLog').innerHTML = v.log.slice().reverse().map(e =>
-    `<div><span class="turn">T${e.turn + 1}</span><span class="k-${e.kind}">${e.text}</span></div>`).join('');
-  $('#gSkills').innerHTML = v.skills.map(s => `
-    <div class="skill">
-      <span class="sc">${s.score}</span>
-      <span style="flex:1">${s.name}${s.hint ? ` <span class="hint">灵感×${s.hint}</span>` : ''}</span>
-      <span class="muted">${s.cost}pt</span>
-      ${s.learned ? '<span class="tag">已学</span>' : `<button onclick="doSkill(${s.id})">学习</button>`}
-    </div>`).join('');
+
+  $('#trainMenu').innerHTML = v.tiles.map(t => {
+    const key = ['speed','stamina','power','guts','wiz'][t.type] || 'wiz';
+    return `
+    <button class="tbtn ${key}" onclick="doTrain(${t.type})">
+      <span class="ico">${ICONS[key]}</span>
+      <span class="tname">${t.name}</span>
+      <span class="tlv">Lv.${t.level}</span>
+      <span class="tfail">失败率 ${t.fail}%</span>
+      <span class="tgain">${Object.entries(t.gain).filter(([,n]) => n > 0).map(([k,n]) => `+${n}`).join(' ') || '—'}</span>
+      <span class="persons">${t.persons.map(p => `<i class="${p.kind}"></i>`).join('')}</span>
+    </button>`; }).join('') + `
+    <button class="tbtn rest" onclick="doAct('rest')">
+      <span class="ico">${ICONS.rest}</span><span class="tname">休息</span>
+      <span class="tlv">体力回复</span><span class="tfail" style="color:#2f7d4f">安全</span>
+    </button>`;
+
+  $('#statsBar').innerHTML = Object.entries(v.stats).map(([k, val]) => {
+    const r = rankOf(val, v.stats_cap);
+    return `<div class="stat"><span class="k">${STAT_NAMES[k]}</span>
+      <span class="v rank-${r}">${val}</span><span class="k rank-${r}">${r}</span></div>`;
+  }).join('') + `
+    <div class="sp"><span>技能点 <b>${fmt(v.skill_pt)}</b></span>
+    <span>粉丝 <b>${fmt(v.fans)}</b></span>
+    <span>羁绊 <b>${v.friendship.join(' / ')}</b></span>
+    <span>外出剩余 <b>${v.outings_left}</b></span></div>`;
+
   renderGm();
-  if (v.pending) showEvent(v.pending);
-  else $('#evModal').style.display = 'none';
-  if (v.finished) alert(`育成结束：${v.grade}（评分 ${Math.round(v.rating)}）\n粉丝 ${fmt(v.fans)}`);
+  if (v.pending) showEvent(v.pending); else $('#evModal').classList.remove('open');
+  if (v.finished) toast(`育成结束：${v.grade}（评分 ${Math.round(v.rating)}）· 粉丝 ${fmt(v.fans)}`, 8000);
 }
 
 function showEvent(p){
-  $('#evModal').style.display = 'flex';
+  $('#evModal').classList.add('open');
   $('#evTitle').textContent = p.title;
   $('#evProgress').textContent = p.total > 1 ? `连续事件 ${p.progress}/${p.total}` : '事件';
+  const face = $('#evFace');
+  face.style.display = '';
+  if (p.character_id) face.src = `/assets/uma/${p.character_id}`;
+  else if (p.card_id) face.src = `/assets/card/${p.card_id}`;
+  else face.style.display = 'none';
   $('#evChoices').innerHTML = p.choices.map((c, i) =>
-    `<button onclick="doChoose(${i})">${c.text}</button>`).join('');
+    `<button class="choice" onclick="doChoose(${i})">${c.text}</button>`).join('');
 }
 
 async function refresh(){ const out = await api('/api/runs/' + RUN_ID); show(out.view); }
-async function doTrain(t){ await api(`/api/runs/${RUN_ID}/actions`, {body:{kind:'train', type:t}}); refresh(); }
-async function doAct(kind){ await api(`/api/runs/${RUN_ID}/actions`, {body:{kind}}); refresh(); }
-async function doRace(id){
-  const v = VIEW;
-  const race = id ? v.races.find(r => r.id === id) : v.races[0];
-  if (!race) return alert('今天没有比赛');
-  const out = await api(`/api/runs/${RUN_ID}/actions`, {body:{kind:'race', race_id: race.id}});
-  show(out.view);
-  if (out.race) alert(`${out.race.name}\n第 ${out.race.rank} 名　粉丝 +${out.race.fans}　技能点 +${out.race.skill_pt}`);
+async function doTrain(t){
+  try { await api(`/api/runs/${RUN_ID}/actions`, {body:{kind:'train', type:t}}); refresh(); }
+  catch (e) { toast(e.message); }
 }
-async function doChoose(i){ await api(`/api/runs/${RUN_ID}/choose`, {body:{choice:i}}); refresh(); }
-async function doSkill(id){ await api(`/api/runs/${RUN_ID}/skills`, {body:{skill_id:id}}); refresh(); }
+async function doAct(kind){
+  try { await api(`/api/runs/${RUN_ID}/actions`, {body:{kind}}); refresh(); }
+  catch (e) { toast(e.message); }
+}
+async function doRace(id){
+  try {
+    const out = await api(`/api/runs/${RUN_ID}/actions`, {body:{kind:'race', race_id:id}});
+    show(out.view);
+    if (out.race) toast(`${out.race.name}：第 ${out.race.rank} 名 · 粉丝 +${fmt(out.race.fans)} · 技能点 +${fmt(out.race.skill_pt)}`, 6000);
+  } catch (e) { toast(e.message); }
+}
+async function doChoose(i){
+  try { await api(`/api/runs/${RUN_ID}/choose`, {body:{choice:i}}); refresh(); }
+  catch (e) { toast(e.message); }
+}
+async function doSkill(id){
+  try { await api(`/api/runs/${RUN_ID}/skills`, {body:{skill_id:id}}); refresh(); }
+  catch (e) { toast(e.message); }
+}
 
-// ---- GM ----
+function openModal(id){ $(id).classList.add('open'); }
+function closeModals(){ document.querySelectorAll('.modal').forEach(m => m.classList.remove('open')); }
+document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', (e) => {
+  if (e.target === m) m.classList.remove('open');
+}));
+
+$('#btnSkills').onclick = () => {
+  $('#skList').innerHTML = VIEW.skills.map(s => `
+    <div class="rowline">
+      <b style="min-width:44px;color:var(--pink)">${s.score}</b>
+      <span class="grow">${s.name}${s.hint ? ` <span class="muted">灵感×${s.hint}</span>` : ''}</span>
+      <span class="muted">${s.cost}pt</span>
+      ${s.learned ? '<span class="tag">已学</span>' : `<button class="minibtn primary" onclick="doSkill(${s.id})">学习</button>`}
+    </div>`).join('');
+  openModal('#skModal');
+};
+$('#btnRace').onclick = () => {
+  $('#raceList').innerHTML = VIEW.races.length ? VIEW.races.map(r => `
+    <div class="rowline">
+      <span class="tag">${r.grade_name}</span>
+      <span class="grow">${r.name}</span>
+      <span class="muted">${r.distance}m · ${r.ground === 'turf' ? '草地' : '泥地'}</span>
+      ${r.forced ? '<span class="tag">必须出场</span>' : ''}
+      <button class="minibtn primary" onclick="doRace(${r.id});closeModals()">出场</button>
+    </div>`).join('') : '<div class="muted">今天没有比赛</div>';
+  openModal('#raceModal');
+};
+$('#btnOuting').onclick = () => doAct('outing');
+$('#btnRest').onclick = () => doAct('rest');
+$('#btnLog').onclick = () => {
+  $('#logBox').innerHTML = VIEW.log.slice().reverse().map(e =>
+    `<div><span class="t">T${e.turn + 1}</span><span class="k-${e.kind}">${e.text}</span></div>`).join('');
+  openModal('#logModal');
+};
+$('#btnHome').onclick = () => { $('#game').style.display = 'none'; $('#home').style.display = 'block'; };
+
 const GM_KEYS = [
   ['carrots','萝卜'],['coins','金币'],['skill_pt','技能点'],['fans','粉丝'],
   ['vital','体力'],['speed','速度'],['stamina','持久力'],['power','力量'],['guts','根性'],['wiz','智力'],
@@ -379,12 +647,13 @@ function renderGm(){
 }
 async function gmOp(op, key, value){
   const v = value !== undefined ? value : Number($('#gmValue').value || 0);
-  const out = await api(`/api/runs/${RUN_ID}/gm`, {body:{op, key, value: v}});
-  show(out.view);
+  try {
+    const out = await api(`/api/runs/${RUN_ID}/gm`, {body:{op, key, value: v}});
+    show(out.view);
+  } catch (e) { toast(e.message); }
 }
-$('#btnGm').onclick = () => { if (!RUN_ID) return alert('先开一局'); $('#gmModal').style.display = 'flex'; };
-$('#gmClose').onclick = () => { $('#gmModal').style.display = 'none'; };
-$('#btnNew').onclick = () => { $('#home').style.display = 'block'; $('#game').style.display = 'none'; };
+$('#btnGm').onclick = () => { if (!RUN_ID) return toast('先开一局'); openModal('#gmModal'); };
+$('#gmClose').onclick = () => $('#gmModal').classList.remove('open');
 
 boot();
 </script>

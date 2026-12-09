@@ -499,6 +499,7 @@ class Run:
             return None
         ev = self.pending
         return {"id": ev.id, "title": ev.title, "card_id": ev.card_id,
+                "character_id": getattr(ev, "character_id", 0),
                 "progress": ev.progress, "total": ev.total,
                 "choices": [{"text": c.text, "index": i} for i, c in enumerate(ev.choices)]}
 

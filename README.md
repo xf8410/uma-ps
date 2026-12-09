@@ -83,6 +83,10 @@ python3.11 -m uvicorn umaps.server:app --host 127.0.0.1 --port 8000
 # 3) 打开
 #    育成：     http://127.0.0.1:8000/
 #    3D 比赛：  http://127.0.0.1:8000/race3d.html
+
+# 4)（可选）导入本地美术资源：立绘 + 卡面
+python3.11 -m pip install UnityPy pillow scipy requests
+python3.11 tools/import_official_assets.py --meta /path/to/meta-plain.db --kind all
 ```
 
 没有数据文件也能跑（内置极小样例），但完整玩法需要 `data/` 下的数值表
@@ -257,19 +261,28 @@ curl -X POST localhost:8000/api/runs/{id}/gm \
 
 ## 资源与模型
 
-本仓库**不附带**官方图片/模型/音频。原因见 [docs/资源映射.md](docs/资源映射.md)：
+本仓库**不附带**官方图片/模型/音频（`data/assets/` 已被 `.gitignore` 排除），
+但提供一条**本地导入管线**：把你自己的游戏客户端资源导入成网页可用的立绘/卡面。
 
-- 官方资源是 Unity AssetBundle，受版权保护，不能抓取、解包、再分发
-- 「扒模型」这件事在技术上可行（AssetStudio/AssetRipper/UnityPy），
-  但本项目不做，也不提供教程
+```bash
+# 需要先拿到 meta 库（游戏资源清单），依赖：requests UnityPy pillow scipy
+python3.11 tools/import_official_assets.py --meta /path/to/meta-plain.db --kind all
+```
 
-替代方案（已实装）：
+导入后的目录约定（见 [docs/资源映射.md](docs/资源映射.md)）：
 
-- 立绘/卡面：`data/assets/uma/{id}.png`、`data/assets/card/{id}.png`，
-  没有文件时返回程序化占位图
-- 3D 赛事实况：**程序化马娘模型**（身体/头/四肢/鬃毛/尾巴 + 奔跑动画）+
-  由赛道数据生成的弯道/直道/坡度 + 镜头跟随
-- 想用自己的模型：把 glTF 放到 `data/assets/models/`，在 `web/race3d.html` 里替换即可
+- 立绘：`data/assets/uma/{角色ID}.webp`（角色 ID 对应 `chara/chr{id}/chara_stand_{id}_000001`）
+- 卡面：`data/assets/card/{支援卡ID}.webp`（对应 `supportcard/support{id}/tex_support_card_{id}`）
+- 没有文件时接口返回程序化占位图，游戏照常运行
+
+网页育成界面按官方布局复刻：官方立绘站中、体力条 / 目标比赛 / 支援卡图标列 /
+底部训练按钮 / 五维状态栏。
+
+3D 赛事实况仍是**程序化马娘模型**（身体/头/四肢/鬃毛/尾巴 + 奔跑动画）+
+由赛道数据生成的弯道/直道/坡度 + 镜头跟随；想用自己的模型，把 glTF 放到
+`data/assets/models/` 并在 `web/race3d.html` 里替换即可。
+
+> 注意：导入的官方素材仅限个人本地使用，请勿提交到公开仓库或再分发。
 
 ---
 
