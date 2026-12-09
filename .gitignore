@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+data/saves.sqlite
+data/saves.sqlite-*
+data/assets/
+.pytest_cache/
+.venv/

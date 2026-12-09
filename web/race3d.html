@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>uma-ps · 3D 赛事实况</title>
+<style>
+  :root{--bg:#0d1117;--panel:rgba(13,17,23,.82);--line:#30363d;--fg:#e6edf3;--dim:#8b949e;--accent:#f2cc60;--red:#e5534b;--green:#57ab5a}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans SC",sans-serif;overflow:hidden}
+  #app{position:fixed;inset:0}
+  canvas{display:block}
+  .hud{position:absolute;inset:0;pointer-events:none;display:flex;flex-direction:column;justify-content:space-between;padding:14px}
+  .row{display:flex;gap:12px;align-items:flex-start}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 12px;backdrop-filter:blur(6px);pointer-events:auto}
+  .title{font-weight:700;font-size:16px;letter-spacing:.5px}
+  .sub{color:var(--dim);font-size:12px;margin-top:2px}
+  .standings{min-width:210px;font-size:13px}
+  .standings .row-line{display:flex;justify-content:space-between;gap:14px;padding:3px 2px;border-bottom:1px dashed #21262d}
+  .standings .row-line:last-child{border-bottom:0}
+  .standings .me{color:var(--accent);font-weight:700}
+  .standings .gap{color:var(--dim);font-variant-numeric:tabular-nums}
+  .feed{max-width:420px;font-size:12px;line-height:1.5}
+  .feed .item{opacity:.9}
+  .feed .t{color:var(--dim);font-variant-numeric:tabular-nums}
+  .feed .n{color:var(--accent)}
+  .controls{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  button,select{background:#161b22;border:1px solid var(--line);color:var(--fg);border-radius:8px;padding:6px 10px;font-size:12px;cursor:pointer}
+  button:hover{border-color:#8b949e}
+  button.on{border-color:var(--accent);color:var(--accent)}
+  input[type=range]{accent-color:var(--accent)}
+  .progress{position:absolute;left:0;right:0;bottom:0;height:4px;background:#161b22}
+  .progress > i{display:block;height:100%;width:0;background:linear-gradient(90deg,#2f81f7,var(--accent))}
+  .big{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);font-size:34px;font-weight:800;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.8);opacity:0;transition:opacity .2s;pointer-events:none}
+  .tag{display:inline-block;padding:1px 6px;border-radius:6px;background:#21262d;color:var(--dim);font-size:11px}
+  .right{margin-left:auto}
+  .notice{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:12px;color:var(--dim)}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="hud">
+  <div class="row">
+    <div class="card">
+      <div class="title" id="raceName">加载中…</div>
+      <div class="sub" id="raceMeta">—</div>
+    </div>
+    <div class="card standings" id="standings"></div>
+    <div class="card right controls">
+      <button id="btnPlay">暂停</button>
+      <button id="btnCam">镜头：跟随</button>
+      <button id="btnCine">电影</button>
+      <select id="selHorse"><option value="-1">领先马</option></select>
+      <label class="tag">速度 <input id="speed" type="range" min="0.25" max="3" step="0.25" value="1"></label>
+    </div>
+  </div>
+  <div class="row">
+    <div class="card feed" id="feed"></div>
+    <div class="card right" style="min-width:220px">
+      <div class="sub" id="clock">0.0 s</div>
+      <div class="sub" id="speedRead">—</div>
+    </div>
+  </div>
+</div>
+<div class="big" id="big"></div>
+<div class="progress"><i id="bar"></i></div>
+<div class="notice" id="notice"></div>
+
+<script type="importmap">
+{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}
+</script>
+<script>
+window.addEventListener('error', (e) => {
+  const n = document.getElementById('notice');
+  if (n) { n.textContent = '错误: ' + (e.message || e.error); n.style.color = '#e5534b'; }
+});
+window.addEventListener('unhandledrejection', (e) => {
+  const n = document.getElementById('notice');
+  if (n) { n.textContent = '错误: ' + (e.reason && e.reason.message || e.reason); n.style.color = '#e5534b'; }
+});
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+const $ = (id) => document.getElementById(id);
+const app = $('app');
+
+// ---------------------------------------------------------------------------
+// 场景
+// ---------------------------------------------------------------------------
+let renderer = null;
+let ctx2d = null;
+let canvas2d = null;
+try {
+  renderer = new THREE.WebGLRenderer({antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.shadowMap.enabled = true;
+  app.appendChild(renderer.domElement);
+} catch (e) {
+  // 没有 WebGL（旧设备/无头环境）：降级为 2D 俯视实况
+  canvas2d = document.createElement('canvas');
+  canvas2d.width = innerWidth; canvas2d.height = innerHeight;
+  canvas2d.style.width = '100%'; canvas2d.style.height = '100%';
+  app.appendChild(canvas2d);
+  ctx2d = canvas2d.getContext('2d');
+  const n = document.getElementById('notice');
+  if (n) n.textContent = '当前环境不支持 WebGL，已切换为 2D 俯视实况';
+}
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x9fd3ff);
+scene.fog = new THREE.Fog(0x9fd3ff, 120, 420);
+
+const camera = new THREE.PerspectiveCamera(52, innerWidth/innerHeight, 0.1, 1200);
+camera.position.set(0, 12, -30);
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x4a5a3a, 1.15));
+const sun = new THREE.DirectionalLight(0xfff2cc, 2.0);
+sun.position.set(60, 90, 40);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left = -120; sun.shadow.camera.right = 120;
+sun.shadow.camera.top = 120; sun.shadow.camera.bottom = -120;
+scene.add(sun);
+
+// ---------------------------------------------------------------------------
+// 赛道：由 race.corners（[start,end]）和 distance 生成一条可回放的路径
+// ---------------------------------------------------------------------------
+const state = {
+  timeline: null, race: null, dt: 0.1,
+  t: 0, playing: true, rate: 1,
+  camMode: 'chase', // chase | rail | cine
+  focus: -1,        // -1 = 领先马
+  path: null, total: 2000,
+};
+
+function buildPath(race) {
+  // 依据弯道位置生成折线：直道走直线，弯道按 90° 圆弧转
+  const corners = (race.corners || []).map(c => c.slice()).sort((a,b)=>a[0]-b[0]);
+  const pts = [];
+  let x = 0, z = 0, heading = 0;      // heading 绕 Y 轴
+  const step = 2;
+  const turnSign = race.turn === 'left' ? -1 : 1;
+  const total = race.distance;
+  for (let d = 0; d <= total; d += step) {
+    pts.push({x, z, heading, d});
+    // 是否在弯道里
+    const c = corners.find(cc => d >= cc[0] && d <= cc[1]);
+    if (c) {
+      const len = Math.max(1, c[1] - c[0]);
+      const da = (Math.PI / 2) * turnSign * (step / len);
+      heading += da;
+    }
+    x += Math.sin(heading) * step;
+    z += Math.cos(heading) * step;
+  }
+  return pts;
+}
+
+function samplePath(pts, d) {
+  const i = Math.max(0, Math.min(pts.length - 2, Math.floor(d / 2)));
+  const a = pts[i], b = pts[i + 1];
+  const k = Math.max(0, Math.min(1, (d - a.d) / Math.max(1e-6, b.d - a.d)));
+  return {
+    x: a.x + (b.x - a.x) * k,
+    z: a.z + (b.z - a.z) * k,
+    heading: a.heading + (b.heading - a.heading) * k,
+  };
+}
+
+// 赛道网格（缎带）
+function buildTrackMesh(race) {
+  const pts = buildPath(race);
+  state.path = pts;
+  state.total = race.distance;
+  const width = 16;
+  const positions = [], colors = [], indices = [];
+  const turf = new THREE.Color(0x4f9d4f);
+  const dirt = new THREE.Color(0x8a6b4a);
+  const col = race.ground === 'dirt' ? dirt : turf;
+  for (let i = 0; i < pts.length; i++) {
+    const p = pts[i];
+    const nx = Math.cos(p.heading), nz = -Math.sin(p.heading);
+    positions.push(p.x + nx*width/2, 0, p.z + nz*width/2);
+    positions.push(p.x - nx*width/2, 0, p.z - nz*width/2);
+    colors.push(col.r, col.g, col.b, col.r, col.g, col.b);
+    if (i > 0) {
+      const a = (i-1)*2, b = i*2;
+      indices.push(a, a+1, b, a+1, b+1, b);
+    }
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(positions, 3));
+  geo.setAttribute('color', new THREE.Float32BufferAttribute(colors, 3));
+  geo.setIndex(indices);
+  geo.computeVertexNormals();
+  const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({vertexColors:true, roughness:.95, side:THREE.DoubleSide}));
+  mesh.receiveShadow = true;
+  scene.add(mesh);
+
+  // 内外护栏
+  for (const side of [-1, 1]) {
+    const railPts = pts.map(p => {
+      const nx = Math.cos(p.heading), nz = -Math.sin(p.heading);
+      return new THREE.Vector3(p.x + nx*(width/2 + 0.6)*side, 1.1, p.z + nz*(width/2 + 0.6)*side);
+    });
+    const curve = new THREE.CatmullRomCurve3(railPts);
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 200, 0.12, 4, false),
+      new THREE.MeshStandardMaterial({color:0xffffff, roughness:.6}));
+    scene.add(tube);
+  }
+
+  // 起点与终点拱门
+  const start = samplePath(pts, 0), finish = samplePath(pts, race.distance);
+  for (const [sp, label] of [[start,'START'],[finish,'GOAL']]) {
+    const arch = new THREE.Group();
+    const mat = new THREE.MeshStandardMaterial({color: label==='START'?0x2f81f7:0xe5534b});
+    for (const side of [-1,1]) {
+      const post = new THREE.Mesh(new THREE.CylinderGeometry(.25,.25,7,8), mat);
+      post.position.set(sp.x + Math.cos(sp.heading)*(width/2+1)*side, 3.5, sp.z - Math.sin(sp.heading)*(width/2+1)*side);
+      arch.add(post);
+    }
+    const bar = new THREE.Mesh(new THREE.BoxGeometry(width+2,.5,.5), mat);
+    bar.position.set(sp.x, 7, sp.z);
+    bar.rotation.y = -sp.heading;
+    arch.add(bar);
+    scene.add(arch);
+  }
+
+  // 距离标牌
+  for (let d = 200; d < race.distance; d += 200) {
+    const p = samplePath(pts, d);
+    const mat = new THREE.MeshStandardMaterial({color:0x30363d});
+    const board = new THREE.Mesh(new THREE.BoxGeometry(2.4,1.1,.15), mat);
+    board.position.set(p.x + Math.cos(p.heading)*9.5, 1.6, p.z - Math.sin(p.heading)*9.5);
+    board.rotation.y = -p.heading;
+    scene.add(board);
+  }
+
+  // 地面
+  const ground = new THREE.Mesh(new THREE.CircleGeometry(600, 48),
+    new THREE.MeshStandardMaterial({color: race.ground === 'dirt' ? 0x7d6a4e : 0x6fae5c, roughness:1}));
+  ground.rotation.x = -Math.PI/2; ground.position.y = -0.05;
+  ground.receiveShadow = true;
+  scene.add(ground);
+}
+
+// ---------------------------------------------------------------------------
+// 马娘模型（程序化：身体/头/四肢/尾巴/鬃毛 + 名牌）
+// ---------------------------------------------------------------------------
+function makeHorse(colorHex, name) {
+  const g = new THREE.Group();
+  const color = new THREE.Color(colorHex || '#ffffff');
+  const bodyMat = new THREE.MeshStandardMaterial({color, roughness:.55, metalness:.05});
+  const darkMat = new THREE.MeshStandardMaterial({color: color.clone().multiplyScalar(.55), roughness:.6});
+
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(.45, 1.15, 6, 12), bodyMat);
+  body.rotation.z = Math.PI/2;
+  body.position.y = 1.15;
+  body.castShadow = true;
+  g.add(body);
+
+  const neck = new THREE.Mesh(new THREE.CylinderGeometry(.18,.26,.75,10), bodyMat);
+  neck.position.set(.75, 1.5, 0); neck.rotation.z = -0.5; neck.castShadow = true;
+  g.add(neck);
+
+  const head = new THREE.Mesh(new THREE.BoxGeometry(.5,.42,.38), bodyMat);
+  head.position.set(1.08, 1.86, 0); head.castShadow = true;
+  g.add(head);
+
+  const earL = new THREE.Mesh(new THREE.ConeGeometry(.09,.3,6), darkMat);
+  earL.position.set(1.1, 2.14, .14); earL.rotation.z = .2; g.add(earL);
+  const earR = earL.clone(); earR.position.z = -.14; earR.rotation.z = .2; g.add(earR);
+
+  // 鬃毛
+  const mane = new THREE.Mesh(new THREE.BoxGeometry(.7,.22,.16), darkMat);
+  mane.position.set(.55, 1.86, 0); mane.rotation.z = -.25; g.add(mane);
+  // 尾巴
+  const tail = new THREE.Mesh(new THREE.ConeGeometry(.16,.8,8), darkMat);
+  tail.position.set(-.95, 1.5, 0); tail.rotation.z = 1.1; g.add(tail);
+
+  const legs = [];
+  const legMat = bodyMat;
+  for (const [dx, dz] of [[.55,.28],[.55,-.28],[-.55,.28],[-.55,-.28]]) {
+    const leg = new THREE.Group();
+    const upper = new THREE.Mesh(new THREE.CylinderGeometry(.11,.09,.62,8), legMat);
+    upper.position.y = -.31; upper.castShadow = true; leg.add(upper);
+    const lower = new THREE.Mesh(new THREE.CylinderGeometry(.08,.07,.55,8), darkMat);
+    lower.position.y = -.9; lower.castShadow = true; leg.add(lower);
+    leg.position.set(dx, .95, dz);
+    g.add(leg); legs.push(leg);
+  }
+
+  // 名牌
+  const canvas = document.createElement('canvas');
+  canvas.width = 256; canvas.height = 64;
+  const ctx = canvas.getContext('2d');
+  ctx.fillStyle = 'rgba(13,17,23,.78)';
+  ctx.fillRect(0,0,256,64);
+  ctx.font = 'bold 30px sans-serif'; ctx.fillStyle = '#fff'; ctx.textAlign='center'; ctx.textBaseline='middle';
+  ctx.fillText(name, 128, 34);
+  const tex = new THREE.CanvasTexture(canvas);
+  const sprite = new THREE.Sprite(new THREE.SpriteMaterial({map:tex, transparent:true, depthWrite:false}));
+  sprite.scale.set(2.6, .65, 1);
+  sprite.position.set(0, 2.7, 0);
+  g.add(sprite);
+
+  g.userData = {legs, body, name, color, sprite};
+  return g;
+}
+
+// ---------------------------------------------------------------------------
+// 2D 俯视实况（WebGL 不可用时的降级方案）
+// ---------------------------------------------------------------------------
+function draw2d(f) {
+  const w = canvas2d.width, h = canvas2d.height;
+  ctx2d.fillStyle = '#9fd3ff';
+  ctx2d.fillRect(0, 0, w, h);
+  // 全场视角：把整条赛道缩放进画布
+  let minX = 1e9, maxX = -1e9, minZ = 1e9, maxZ = -1e9;
+  state.path.forEach(p => {
+    minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x);
+    minZ = Math.min(minZ, p.z); maxZ = Math.max(maxZ, p.z);
+  });
+  const pad = 80;
+  const sx = (w - pad * 2) / Math.max(1, maxX - minX);
+  const sz = (h - pad * 2) / Math.max(1, maxZ - minZ);
+  const scale = Math.min(sx, sz);
+  const project = (p) => [pad + (p.x - minX) * scale + (w - pad * 2 - (maxX - minX) * scale) / 2,
+                         pad + (p.z - minZ) * scale + (h - pad * 2 - (maxZ - minZ) * scale) / 2];
+  // 赛道
+  ctx2d.beginPath();
+  state.path.forEach((p, idx) => {
+    const [x, y] = project(p);
+    if (idx === 0) ctx2d.moveTo(x, y); else ctx2d.lineTo(x, y);
+  });
+  ctx2d.strokeStyle = '#4f9d4f';
+  ctx2d.lineWidth = Math.max(8, 22 * scale * 2);
+  ctx2d.lineJoin = 'round';
+  ctx2d.stroke();
+  ctx2d.strokeStyle = '#ffffff';
+  ctx2d.lineWidth = 2;
+  ctx2d.stroke();
+  // 起终点
+  for (const [d, label, color] of [[0, 'START', '#2f81f7'], [raceDist(), 'GOAL', '#e5534b']]) {
+    const p = samplePath(state.path, d);
+    const [x, y] = project(p);
+    ctx2d.fillStyle = color;
+    ctx2d.beginPath(); ctx2d.arc(x, y, 7, 0, Math.PI * 2); ctx2d.fill();
+    ctx2d.fillStyle = '#0d1117';
+    ctx2d.font = 'bold 12px sans-serif';
+    ctx2d.textAlign = 'center';
+    ctx2d.fillText(label, x, y - 12);
+  }
+  // 距离牌
+  for (let d = 200; d < raceDist(); d += 200) {
+    const p = samplePath(state.path, d);
+    const [x, y] = project(p);
+    ctx2d.fillStyle = 'rgba(13,17,23,.85)';
+    ctx2d.fillRect(x - 18, y - 9, 36, 18);
+    ctx2d.fillStyle = '#e6edf3';
+    ctx2d.font = '10px sans-serif';
+    ctx2d.textAlign = 'center';
+    ctx2d.fillText(d + 'm', x, y + 4);
+  }
+  // 马（按车道横向错开）
+  horses.forEach((hh, i) => {
+    const p = samplePath(state.path, f.h[i][0]);
+    const nx = Math.cos(p.heading), nz = -Math.sin(p.heading);
+    const lane = (i % 6 - 2.5) * 3;
+    const [x, y] = project({x: p.x + nx * lane, z: p.z + nz * lane});
+    const r = Math.max(5, Math.min(10, 7 * scale * 3));
+    ctx2d.beginPath();
+    ctx2d.arc(x, y, r, 0, Math.PI * 2);
+    ctx2d.fillStyle = hh.color;
+    ctx2d.fill();
+    ctx2d.strokeStyle = hh.is_player ? '#f2cc60' : '#ffffff';
+    ctx2d.lineWidth = hh.is_player ? 3 : 1;
+    ctx2d.stroke();
+    ctx2d.fillStyle = '#0d1117';
+    ctx2d.font = 'bold 11px sans-serif';
+    ctx2d.textAlign = 'center';
+    ctx2d.fillText(hh.name, x, y - r - 4);
+  });
+}
+
+function raceDist(){ return state.race ? state.race.distance : 2000; }
+
+// ---------------------------------------------------------------------------
+// 时间线播放
+// ---------------------------------------------------------------------------
+let horses = [];
+let frameIndex = 0;
+let lastSkillShown = 0;
+
+function setTimeline(tl) {
+  state.timeline = tl;
+  state.race = tl.race;
+  state.dt = tl.dt;
+  state.t = 0;
+  frameIndex = 0;
+  lastSkillShown = 0;
+
+  buildTrackMesh(tl.race);
+
+  // 清空旧马
+  for (const h of horses) scene.remove(h.mesh);
+  horses = [];
+
+  const laneOffsets = [-5, -3, -1, 1, 3, 5, -4, 4, -2, 2, 0, -6];
+  tl.horses.forEach((h, i) => {
+    const mesh = makeHorse(h.color, h.name);
+    scene.add(mesh);
+    horses.push({...h, mesh, lane: laneOffsets[i % laneOffsets.length]});
+  });
+
+  const sel = $('selHorse');
+  sel.innerHTML = '<option value="-1">领先马</option>' + tl.horses.map((h,i)=>`<option value="${i}">${h.name}</option>`).join('');
+  sel.onchange = () => { state.focus = Number(sel.value); };
+
+  $('raceName').textContent = tl.race.name;
+  $('raceMeta').textContent = `${tl.race.distance}m · ${tl.race.ground === 'dirt' ? '泥地' : '草地'} · ${tl.horses.length} 头`;
+  $('notice').textContent = '';
+}
+
+function frameAt(t) {
+  const idx = Math.min(state.timeline.frames.length - 1, Math.round(t / state.dt));
+  return state.timeline.frames[idx];
+}
+
+function update(dtReal) {
+  if (!state.timeline) return;
+  const tl = state.timeline;
+  if (state.playing) state.t = Math.min(state.t + dtReal * state.rate, (tl.frames.length - 1) * state.dt);
+  const f = frameAt(state.t);
+  frameIndex = Math.round(state.t / state.dt);
+
+  // 名次表
+  const ranked = f.h.map((hh, i) => ({i, pos: hh[0], rank: hh[3]})).sort((a,b)=>b.pos-a.pos);
+  $('standings').innerHTML = ranked.map((r, k) => {
+    const h = horses[r.i];
+    return `<div class="row-line ${h.is_player?'me':''}">
+      <span>${k+1}. ${h.name}</span>
+      <span class="gap">${r.pos.toFixed(0)}m</span></div>`;
+  }).join('');
+
+  // 技能播报
+  const feed = $('feed');
+  const items = tl.skills.filter(s => s.t <= state.t).slice(-6);
+  feed.innerHTML = items.map(s => `<div class="item"><span class="t">${s.t.toFixed(1)}s</span> <span class="n">${s.horse}</span> 发动「${s.name}」</div>`).join('');
+
+  // 大字幕
+  const big = $('big');
+  const lastSkill = tl.skills.filter(s => s.t <= state.t).slice(-1)[0];
+  if (lastSkill && lastSkill.t > state.t - 1.2) {
+    big.textContent = `「${lastSkill.name}」`;
+    big.style.opacity = 1;
+  } else big.style.opacity = 0;
+
+  $('clock').textContent = `${state.t.toFixed(1)} s / ${((tl.frames.length-1)*state.dt).toFixed(1)} s`;
+  const mine = horses.findIndex(h => h.is_player) >= 0 ? horses.findIndex(h => h.is_player) : 0;
+  $('speedRead').textContent = `${(f.h[mine]?.[1] ?? 0).toFixed(1)} m/s · 体力 ${Math.round((f.h[mine]?.[2] ?? 0)*100)}%`;
+  $('bar').style.width = `${Math.min(100, (f.h[mine]?.[0] ?? 0) / tl.race.distance * 100)}%`;
+
+  // 马的位置与动画
+  horses.forEach((h, i) => {
+    const pos = f.h[i][0];
+    const sp = samplePath(state.path, pos);
+    const nx = Math.cos(sp.heading), nz = -Math.sin(sp.heading);
+    h.mesh.position.set(sp.x + nx*h.lane*0.0, 0, sp.z + nz*h.lane*0.0);
+    h.mesh.position.x += nx * h.lane * 0.0; // 车道横向偏移
+    h.mesh.position.z += nz * h.lane * 0.0;
+    h.mesh.rotation.y = sp.heading + Math.PI/2;
+    // 奔跑动画
+    const speed = f.h[i][1];
+    const phase = performance.now()*0.02*(0.6 + speed*0.03) + i;
+    h.mesh.userData.legs.forEach((leg, li) => {
+      leg.rotation.x = Math.sin(phase + (li%2)*Math.PI) * 0.85;
+    });
+    h.mesh.userData.body.position.y = 1.15 + Math.abs(Math.sin(phase*1.0))*0.06;
+    h.mesh.position.y = Math.abs(Math.sin(phase))*0.05;
+  });
+
+  // 镜头
+  updateCamera(f, dtReal);
+
+  if (renderer) renderer.render(scene, camera);
+  else if (ctx2d) draw2d(f);
+}
+
+// ---------------------------------------------------------------------------
+// 镜头系统
+// ---------------------------------------------------------------------------
+const camTarget = new THREE.Vector3();
+const camPos = new THREE.Vector3(0, 12, -30);
+
+function updateCamera(f, dt) {
+  const tl = state.timeline;
+  const ranked = f.h.map((hh, i) => ({i, pos: hh[0]})).sort((a,b)=>b.pos-a.pos);
+  let focusIdx = state.focus;
+  if (focusIdx < 0) focusIdx = ranked[0].i;
+  const pos = f.h[focusIdx][0];
+  const sp = samplePath(state.path, pos);
+  const nx = Math.cos(sp.heading), nz = -Math.sin(sp.heading);
+
+  if (state.camMode === 'rail') {
+    // 赛道边固定机位：跟随但保持在侧面
+    camTarget.set(sp.x, 2.2, sp.z);
+    camPos.set(sp.x + nx*22, 9, sp.z + nz*22);
+  } else if (state.camMode === 'cine') {
+    // 电影：开场全景 → 跟随 → 终点拉远
+    const k = state.t / ((tl.frames.length-1)*state.dt);
+    if (k < 0.12) {
+      camTarget.set(sp.x, 2, sp.z);
+      camPos.set(sp.x + nx*30, 16, sp.z + nz*30);
+    } else if (k < 0.85) {
+      camTarget.set(sp.x + nx*6, 1.8, sp.z + nz*6);
+      camPos.set(sp.x - nx*10, 5.2, sp.z - nz*10);
+    } else {
+      camTarget.set(sp.x + nx*8, 2, sp.z + nz*8);
+      camPos.set(sp.x + nx*18, 8, sp.z + nz*18);
+    }
+  } else {
+    // 追机位：马后上方
+    camTarget.set(sp.x + nx*10, 1.6, sp.z + nz*10);
+    camPos.set(sp.x - nx*8.5, 4.4, sp.z - nz*8.5);
+  }
+  // 平滑
+  const k = Math.min(1, dt * 3.2);
+  camera.position.lerp(camPos, k);
+  camera.lookAt(camTarget);
+}
+
+// ---------------------------------------------------------------------------
+// 交互
+// ---------------------------------------------------------------------------
+$('btnPlay').onclick = () => {
+  state.playing = !state.playing;
+  $('btnPlay').textContent = state.playing ? '暂停' : '播放';
+};
+$('btnCam').onclick = () => {
+  state.camMode = state.camMode === 'chase' ? 'rail' : 'chase';
+  $('btnCam').textContent = `镜头：${state.camMode === 'chase' ? '跟随' : '赛道'}`;
+};
+$('btnCine').onclick = () => {
+  state.camMode = 'cine';
+  $('btnCam').textContent = '镜头：电影';
+};
+$('speed').oninput = (e) => { state.rate = Number(e.target.value); };
+addEventListener('resize', () => {
+  if (renderer) {
+    camera.aspect = innerWidth/innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight);
+  } else if (canvas2d) {
+    canvas2d.width = innerWidth; canvas2d.height = innerHeight;
+  }
+});
+
+// ---------------------------------------------------------------------------
+// 启动：优先从服务端取时间线；失败则本地生成演示
+// ---------------------------------------------------------------------------
+async function boot() {
+  const params = new URLSearchParams(location.search);
+  const raceId = params.get('race') || 'demo';
+  try {
+    const res = await fetch(`/api/race/simulate?race=${encodeURIComponent(raceId)}&seed=${params.get('seed')||'1'}`);
+    if (!res.ok) throw new Error('bad status');
+    const tl = await res.json();
+    setTimeline(tl);
+  } catch (e) {
+    $('notice').textContent = '未能连接服务端，正在播放本地演示';
+    setTimeline(demoTimeline());
+  }
+  let prev = performance.now();
+  const loop = (now) => {
+    const dt = Math.min(0.05, (now - prev)/1000);
+    prev = now;
+    update(dt);
+    requestAnimationFrame(loop);
+  };
+  requestAnimationFrame(loop);
+}
+
+// 本地演示时间线（与服务端同一套模型思路，方便离线预览）
+function demoTimeline() {
+  const dist = 2000, dt = 0.1, n = 8;
+  const names = ['特别周','无声铃鹿','东海帝王','目白麦昆','丸善斯基','小栗帽','黄金船','米浴'];
+  const colors = ['#EE6DCB','#29BD70','#f2cc60','#4F64D8','#EA504A','#E3493F','#8F4DAC','#3353b4'];
+  const frames = [];
+  const speeds = names.map((_, i) => 16.8 + Math.random()*1.6);
+  for (let t = 0; t <= 125; t += dt) {
+    const h = names.map((name, i) => {
+      const spurt = t > 78 ? 1.08 : 1.0;
+      const pos = Math.min(dist, speeds[i]*spurt*t + Math.sin(t*0.5+i)*0.4);
+      return [Number(pos.toFixed(2)), Number((speeds[i]*spurt).toFixed(2)), Number(Math.max(0, 1 - t/125).toFixed(3)), 1];
+    });
+    // 名次
+    h.map((hh,i)=>({i,pos:hh[0]})).sort((a,b)=>b.pos-a.pos).forEach((x,k)=>{h[x.i][3]=k+1});
+    frames.push({t: Number(t.toFixed(2)), h});
+  }
+  return {
+    race: {name:'演示赛 · 2000m', distance:dist, ground:'turf', turn:'right', course_id:0, corners:[[400,675],[675,934]]},
+    dt, frames,
+    horses: names.map((name,i)=>({name, color:colors[i], is_player:i===0})),
+    skills: [{t:0.2,horse:'特别周',name:'末脚'},{t:35.5,horse:'目白麦昆',name:'持久力回復'},{t:79.2,horse:'特别周',name:'シューティングスター'}],
+    result: names.map((name,i)=>({rank:i+1,name,time:120+i*0.4,is_player:i===0})),
+  };
+}
+
+boot();
+</script>
+</body>
+</html>
