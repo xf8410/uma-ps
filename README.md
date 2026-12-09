@@ -288,6 +288,13 @@ curl -X POST localhost:8000/api/runs/{id}/gm \
 python3.11 tools/import_official_assets.py --meta /path/to/meta-plain.db --kind all
 ```
 
+meta 库的导出/解密、bundle 的下载与 XOR 解密见 [docs/解密与资源获取.md](docs/解密与资源获取.md)。
+官方 3D 角色（网格/骨骼/贴图/跑姿动画）的导出管线见 [docs/3D角色导出.md](docs/3D角色导出.md)。
+
+离线版截图：
+
+![离线版主页](docs/images/offline-home.png)
+
 导入后的目录约定（见 [docs/资源映射.md](docs/资源映射.md)）：
 
 - 立绘：`data/assets/uma/{角色ID}.webp`（角色 ID 对应 `chara/chr{id}/chara_stand_{id}_000001`）
