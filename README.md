@@ -288,6 +288,8 @@ curl -X POST localhost:8000/api/runs/{id}/gm \
 python3.11 tools/import_official_assets.py --meta /path/to/meta-plain.db --kind all
 ```
 
+当前进度、仓库/Release 清单与待办见 [docs/交付清单与项目状态.md](docs/交付清单与项目状态.md)。
+
 meta 库的导出/解密、bundle 的下载与 XOR 解密见 [docs/解密与资源获取.md](docs/解密与资源获取.md)。
 官方 3D 角色（网格/骨骼/贴图/跑姿动画）的导出管线见 [docs/3D角色导出.md](docs/3D角色导出.md)。
 
