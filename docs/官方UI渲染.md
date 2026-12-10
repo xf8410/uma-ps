@@ -265,7 +265,64 @@ exports/ui/index.json                   全场景合并索引
 
 ---
 
-## 十一、复现清单
+## 十一、浏览器端渲染（WebGL + ASTC 直传）
+
+`web/ui.html` 是浏览器里的 AnRoot 渲染器，不经过任何离线转换：
+
+```bash
+# 起本地服务器（WebGL 需要 http，不能 file://）
+cd web && python3 -m http.server 8799
+# 打开
+http://127.0.0.1:8799/ui.html?m=mc_training_status_up00&t=1.5&play=0
+```
+
+参数：`m`=motion 名或 id，`t`=秒，`play=0` 暂停，`hold=1` 帧序列保持，`tex=1` 显示整张图集。
+
+实现要点：
+
+| 环节 | 做法 |
+|---|---|
+| 贴图上传 | `WEBGL_compressed_texture_astc` + `compressedTexImage2D(0x93B7, w, h, 0, data)`，零解码 |
+| 顶点 | 一个 4 顶点 quad，`aPos ∈ [-1,1]`，uniform 传 center/size/rot |
+| UV | `vUv = uvOffset + (aPos*0.5+0.5) * uvSize`，**不翻转**（GPU 的 v=0 与 Unity uvOffset 原点一致） |
+| 混合 | `_blendModeType` 0=`SRC_ALPHA/ONE_MINUS_SRC_ALPHA`，1=`ONE/ONE` |
+| 缺失扩展 | 直接报错提示，不静默黑屏 |
+
+**踩过的坑：`texture2ddecoder.decode_astc` 返回 BGRA。**
+Python 侧之前直接当 RGBA 用，金色被渲染成蓝色（R/B 互换）。
+修正：`arr[:, :, [2, 1, 0, 3]]`。这条同时影响 Python 渲染器和两张参考图。
+
+另一个坑：`_objectIndex` 是 AnRoot 内的全局绘制槽位，**值越大越靠下层**，要降序绘制。
+升序会把箭头画在状态框上面，把白框完全盖住。
+
+图集实际内容只占 `1024` 行中的 `595` 行，下半部分是空白——
+浏览器里看到「图只占上半屏」是原图如此，不是采样错误。
+
+---
+
+## 十二、已知问题（按影响排序）
+
+1. **label 状态机没实现**
+   `_labelParamList` 是完整时间线，例如 `mc_training_status_up00` 的 27 个 label：
+   `in00 → in → rank_in → eff_in → num_inx2 → num_in → in_max → … → end`，覆盖 0–6.63s。
+   当前用「容器严格区间（hold）/ 播完即停（strict）」两种近似，多阶段切换时会多画或少画。
+   正确做法：按 label 推进，`_objectControlInfoParamList` 控制 target 的 label 跳转与停止。
+2. **业务数值缺失**
+   `_textParamList` 只有 3 条静态文本（`/` 占位），真实数值来自 master 表。
+   当前留空，不编造。
+3. **文本渲染**
+   `_fontName = FOT-RodinWanpaku Pro EB`，需要位图字体或 SDF。
+   数字已用 `num_*` 字形验证可行，但文本层还没画。
+4. **`_objectIndex` 的 z 序方向**
+   降序能让框盖住箭头，但 `mc_training_status00` 内部 `base(12)/frm(13)/w(14)` 的叠放
+   还没和官方逐帧比对过。
+5. **九宫格**
+   本图集 `_sliceRange` 全 0、`_meshType` 全 0，没有九宫格。
+   其他界面若有，需要单独确认拉伸规则。
+
+---
+
+## 十三、复现清单
 
 ```bash
 # 依赖：UnityPy 1.25.4、texture2ddecoder、numpy、Pillow
