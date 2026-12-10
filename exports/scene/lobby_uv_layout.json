@@ -1,0 +1,416 @@
+[
+ {
+  "mesh": "pfb_env_home10001_main000_000:library_comp",
+  "bundle": "3d/env/home/home10001/main/pfb_env_home10001_main000_000",
+  "stride": 28,
+  "source": "stream",
+  "uv_offset": 24,
+  "uv_format": "f16",
+  "vertices": 4665
+ },
+ {
+  "mesh": "pfb_env_home10001_main000_000:front_comp",
+  "bundle": "3d/env/home/home10001/main/pfb_env_home10001_main000_000",
+  "stride": 28,
+  "source": "stream",
+  "uv_offset": 24,
+  "uv_format": "f16",
+  "vertices": 302
+ },
+ {
+  "mesh": "pfb_env_home10001_main000_000:classroom_comp",
+  "bundle": "3d/env/home/home10001/main/pfb_env_home10001_main000_000",
+  "stride": 36,
+  "source": "stream",
+  "uv_offset": 24,
+  "uv_format": "f16",
+  "vertices": 2827
+ },
+ {
+  "mesh": "pfb_env_home10001_main000_000:right_comp",
+  "bundle": "3d/env/home/home10001/main/pfb_env_home10001_main000_000",
+  "stride": 36,
+  "source": "stream",
+  "uv_offset": 24,
+  "uv_format": "f16",
+  "vertices": 2750
+ },
+ {
+  "mesh": "pfb_env_home10001_main000_000:baseprop04",
+  "bundle": "3d/env/home/home10001/main/pfb_env_home10001_main000_000",
+  "stride": 28,
+  "source": "stream",
+  "uv_offset": 24,
+  "uv_format": "f16",
+  "vertices": 2475
+ },
+ {
+  "mesh": "pfb_env_home10001_main000_000:baseprop03",
+  "bundle": "3d/env/home/home10001/main/pfb_env_home10001_main000_000",
+  "stride": 28,
+  "source": "stream",
+  "uv_offset": 24,
+  "uv_format": "f16",
+  "vertices": 826
+ },
+ {
+  "mesh": "pfb_env_home10001_main000_000:left_m_comp",
+  "bundle": "3d/env/home/home10001/main/pfb_env_home10001_main000_000",
+  "stride": 36,
+  "source": "stream",
+  "uv_offset": 24,
+  "uv_format": "f16",
+  "vertices": 2703
+ },
+ {
+  "mesh": "pfb_env_home10001_main000_000:baseprop02",
+  "bundle": "3d/env/home/home10001/main/pfb_env_home10001_main000_000",
+  "stride": 28,
+  "source": "stream",
+  "uv_offset": 24,
+  "uv_format": "f16",
+  "vertices": 488
+ },
+ {
+  "mesh": "pfb_env_home10001_main000_000:floor",
+  "bundle": "3d/env/home/home10001/main/pfb_env_home10001_main000_000",
+  "stride": 36,
+  "source": "stream",
+  "uv_offset": 24,
+  "uv_format": "f16",
+  "vertices": 1489
+ },
+ {
+  "mesh": "pfb_env_home10001_main000_000:right_m_comp",
+  "bundle": "3d/env/home/home10001/main/pfb_env_home10001_main000_000",
+  "stride": 36,
+  "source": "stream",
+  "uv_offset": 24,
+  "uv_format": "f16",
+  "vertices": 2753
+ },
+ {
+  "mesh": "pfb_env_home10001_main000_000:left_comp",
+  "bundle": "3d/env/home/home10001/main/pfb_env_home10001_main000_000",
+  "stride": 28,
+  "source": "stream",
+  "uv_offset": 24,
+  "uv_format": "f16",
+  "vertices": 350
+ },
+ {
+  "mesh": "pfb_env_home10001_main000_000:baseprop05",
+  "bundle": "3d/env/home/home10001/main/pfb_env_home10001_main000_000",
+  "stride": 28,
+  "source": "stream",
+  "uv_offset": 24,
+  "uv_format": "f16",
+  "vertices": 1288
+ },
+ {
+  "mesh": "pfb_env_home10001_main000_000:left_comp",
+  "bundle": "3d/env/home/home10001/main/pfb_env_home10001_main000_000",
+  "stride": 36,
+  "source": "stream",
+  "uv_offset": 24,
+  "uv_format": "f16",
+  "vertices": 2245
+ },
+ {
+  "mesh": "pfb_env_home10001_main000_000:baseprop01",
+  "bundle": "3d/env/home/home10001/main/pfb_env_home10001_main000_000",
+  "stride": 28,
+  "source": "stream",
+  "uv_offset": 24,
+  "uv_format": "f16",
+  "vertices": 870
+ },
+ {
+  "mesh": "pfb_env_home10001_main000_000:shop_comp",
+  "bundle": "3d/env/home/home10001/main/pfb_env_home10001_main000_000",
+  "stride": 28,
+  "source": "stream",
+  "uv_offset": 24,
+  "uv_format": "f16",
+  "vertices": 1809
+ },
+ {
+  "mesh": "pfb_env_home10001_main000_000:right_comp",
+  "bundle": "3d/env/home/home10001/main/pfb_env_home10001_main000_000",
+  "stride": 36,
+  "source": "inline",
+  "uv_offset": 28,
+  "uv_format": "f32",
+  "vertices": 248
+ },
+ {
+  "mesh": "pfb_env_home10001_main000_000:window_comp",
+  "bundle": "3d/env/home/home10001/main/pfb_env_home10001_main000_000",
+  "stride": 28,
+  "source": "stream",
+  "uv_offset": 24,
+  "uv_format": "f16",
+  "vertices": 1242
+ },
+ {
+  "mesh": "pfb_env_home10001_main000_000:mirror_comp",
+  "bundle": "3d/env/home/home10001/main/pfb_env_home10001_main000_000",
+  "stride": 36,
+  "source": "inline",
+  "uv_offset": 28,
+  "uv_format": "f32",
+  "vertices": 169
+ },
+ {
+  "mesh": "pfb_env_home10001_main000_000:right2_comp",
+  "bundle": "3d/env/home/home10001/main/pfb_env_home10001_main000_000",
+  "stride": 36,
+  "source": "inline",
+  "uv_offset": 28,
+  "uv_format": "f32",
+  "vertices": 70
+ },
+ {
+  "mesh": "pfb_env_home10001_main000_000:classroom2_comp",
+  "bundle": "3d/env/home/home10001/main/pfb_env_home10001_main000_000",
+  "stride": 36,
+  "source": "stream",
+  "uv_offset": 24,
+  "uv_format": "f16",
+  "vertices": 1080
+ },
+ {
+  "mesh": "pfb_env_home10001_sky000_000:sky_comp",
+  "bundle": "3d/env/home/home10001/sky/pfb_env_home10001_sky000_000",
+  "stride": 36,
+  "source": "inline",
+  "uv_offset": 28,
+  "uv_format": "f32",
+  "vertices": 273
+ },
+ {
+  "mesh": "pfb_env_home10001_mid000_000:light_comp",
+  "bundle": "3d/env/home/home10001/middle/pfb_env_home10001_mid000_000",
+  "stride": 28,
+  "source": "stream",
+  "uv_offset": 24,
+  "uv_format": "f16",
+  "vertices": 1104
+ },
+ {
+  "mesh": "pfb_env_home10001_mid000_000:track_comp",
+  "bundle": "3d/env/home/home10001/middle/pfb_env_home10001_mid000_000",
+  "stride": 28,
+  "source": "stream",
+  "uv_offset": 24,
+  "uv_format": "f16",
+  "vertices": 814
+ },
+ {
+  "mesh": "pfb_env_home10001_mid000_000:treeA3_comp",
+  "bundle": "3d/env/home/home10001/middle/pfb_env_home10001_mid000_000",
+  "stride": 36,
+  "source": "inline",
+  "uv_offset": 28,
+  "uv_format": "f32",
+  "vertices": 13
+ },
+ {
+  "mesh": "pfb_env_home10001_mid000_000:pool_comp",
+  "bundle": "3d/env/home/home10001/middle/pfb_env_home10001_mid000_000",
+  "stride": 36,
+  "source": "stream",
+  "uv_offset": 24,
+  "uv_format": "f16",
+  "vertices": 2865
+ },
+ {
+  "mesh": "pfb_env_home10001_mid000_000:far_tree1_comp",
+  "bundle": "3d/env/home/home10001/middle/pfb_env_home10001_mid000_000",
+  "stride": 36,
+  "source": "inline",
+  "uv_offset": 28,
+  "uv_format": "f32",
+  "vertices": 26
+ },
+ {
+  "mesh": "pfb_env_home10001_mid000_000:treeA1_comp",
+  "bundle": "3d/env/home/home10001/middle/pfb_env_home10001_mid000_000",
+  "stride": 36,
+  "source": "inline",
+  "uv_offset": 28,
+  "uv_format": "f32",
+  "vertices": 27
+ },
+ {
+  "mesh": "pfb_env_home10001_mid000_000:far_tree2_comp",
+  "bundle": "3d/env/home/home10001/middle/pfb_env_home10001_mid000_000",
+  "stride": 36,
+  "source": "inline",
+  "uv_offset": 28,
+  "uv_format": "f32",
+  "vertices": 4
+ },
+ {
+  "mesh": "pfb_env_home10001_mid000_000:treeA2_comp",
+  "bundle": "3d/env/home/home10001/middle/pfb_env_home10001_mid000_000",
+  "stride": 36,
+  "source": "inline",
+  "uv_offset": 28,
+  "uv_format": "f32",
+  "vertices": 12
+ },
+ {
+  "mesh": "pfb_env_home10001_mid000_000:ground_comp",
+  "bundle": "3d/env/home/home10001/middle/pfb_env_home10001_mid000_000",
+  "stride": 28,
+  "source": "stream",
+  "uv_offset": 24,
+  "uv_format": "f16",
+  "vertices": 821
+ },
+ {
+  "mesh": "pfb_env_home10001_add000_012:shadow",
+  "bundle": "3d/env/home/home10001/addition/pfb_env_home10001_add000_012",
+  "stride": 36,
+  "source": "inline",
+  "uv_offset": 28,
+  "uv_format": "f32",
+  "vertices": 27
+ },
+ {
+  "mesh": "pfb_env_home10001_add000_014:light04",
+  "bundle": "3d/env/home/home10001/addition/pfb_env_home10001_add000_014",
+  "stride": 36,
+  "source": "inline",
+  "uv_offset": 28,
+  "uv_format": "f32",
+  "vertices": 4
+ },
+ {
+  "mesh": "pfb_env_home10001_add000_014:light08",
+  "bundle": "3d/env/home/home10001/addition/pfb_env_home10001_add000_014",
+  "stride": 36,
+  "source": "inline",
+  "uv_offset": 28,
+  "uv_format": "f32",
+  "vertices": 4
+ },
+ {
+  "mesh": "pfb_env_home10001_add000_014:light03",
+  "bundle": "3d/env/home/home10001/addition/pfb_env_home10001_add000_014",
+  "stride": 36,
+  "source": "inline",
+  "uv_offset": 28,
+  "uv_format": "f32",
+  "vertices": 4
+ },
+ {
+  "mesh": "pfb_env_home10001_add000_014:light02_g7",
+  "bundle": "3d/env/home/home10001/addition/pfb_env_home10001_add000_014",
+  "stride": 36,
+  "source": "inline",
+  "uv_offset": 28,
+  "uv_format": "f32",
+  "vertices": 4
+ },
+ {
+  "mesh": "pfb_env_home10001_add000_014:light06",
+  "bundle": "3d/env/home/home10001/addition/pfb_env_home10001_add000_014",
+  "stride": 36,
+  "source": "inline",
+  "uv_offset": 28,
+  "uv_format": "f32",
+  "vertices": 4
+ },
+ {
+  "mesh": "pfb_env_home10001_add000_014:light02",
+  "bundle": "3d/env/home/home10001/addition/pfb_env_home10001_add000_014",
+  "stride": 36,
+  "source": "inline",
+  "uv_offset": 28,
+  "uv_format": "f32",
+  "vertices": 4
+ },
+ {
+  "mesh": "pfb_env_home10001_add000_014:track_light3",
+  "bundle": "3d/env/home/home10001/addition/pfb_env_home10001_add000_014",
+  "stride": 36,
+  "source": "inline",
+  "uv_offset": 28,
+  "uv_format": "f32",
+  "vertices": 4
+ },
+ {
+  "mesh": "pfb_env_home10001_add000_014:light01",
+  "bundle": "3d/env/home/home10001/addition/pfb_env_home10001_add000_014",
+  "stride": 36,
+  "source": "inline",
+  "uv_offset": 28,
+  "uv_format": "f32",
+  "vertices": 4
+ },
+ {
+  "mesh": "pfb_env_home10001_add000_014:light07",
+  "bundle": "3d/env/home/home10001/addition/pfb_env_home10001_add000_014",
+  "stride": 36,
+  "source": "inline",
+  "uv_offset": 28,
+  "uv_format": "f32",
+  "vertices": 4
+ },
+ {
+  "mesh": "pfb_env_home10001_add000_014:light05",
+  "bundle": "3d/env/home/home10001/addition/pfb_env_home10001_add000_014",
+  "stride": 36,
+  "source": "inline",
+  "uv_offset": 28,
+  "uv_format": "f32",
+  "vertices": 4
+ },
+ {
+  "mesh": "pfb_env_home10001_add000_014:main01",
+  "bundle": "3d/env/home/home10001/addition/pfb_env_home10001_add000_014",
+  "stride": 36,
+  "source": "inline",
+  "uv_offset": 28,
+  "uv_format": "f32",
+  "vertices": 101
+ },
+ {
+  "mesh": "pfb_env_home10001_add000_014:light02_g1",
+  "bundle": "3d/env/home/home10001/addition/pfb_env_home10001_add000_014",
+  "stride": 36,
+  "source": "inline",
+  "uv_offset": 28,
+  "uv_format": "f32",
+  "vertices": 24
+ },
+ {
+  "mesh": "pfb_env_home10001_add000_014:light14",
+  "bundle": "3d/env/home/home10001/addition/pfb_env_home10001_add000_014",
+  "stride": 36,
+  "source": "inline",
+  "uv_offset": 28,
+  "uv_format": "f32",
+  "vertices": 4
+ },
+ {
+  "mesh": "pfb_env_home10001_add000_014:light02_g6",
+  "bundle": "3d/env/home/home10001/addition/pfb_env_home10001_add000_014",
+  "stride": 36,
+  "source": "inline",
+  "uv_offset": 28,
+  "uv_format": "f32",
+  "vertices": 8
+ },
+ {
+  "mesh": "pfb_env_home10001_add000_014:track_light2",
+  "bundle": "3d/env/home/home10001/addition/pfb_env_home10001_add000_014",
+  "stride": 36,
+  "source": "inline",
+  "uv_offset": 28,
+  "uv_format": "f32",
+  "vertices": 4
+ }
+]
