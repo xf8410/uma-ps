@@ -1,0 +1,276 @@
+{
+ "bundle": "uianimation/flash/singlemode/sport/pf_fl_singlemode_sport_btn_competition_decide00",
+ "deps": [],
+ "root": {
+  "name": "",
+  "ignoreMargin": 0,
+  "isWriteAlphaChannel": 0,
+  "parameter": {
+   "_baseFrameRate": 30.0,
+   "_baseScreenSize": {
+    "x": 1080.0,
+    "y": 1920.0
+   },
+   "_baseScreenFixSize": {
+    "x": 1080.0,
+    "y": 1920.0
+   },
+   "_baseCameraSize": 1.0,
+   "_fitScreen": 1,
+   "_screenCastType": 1,
+   "_screenReferenceSize": {
+    "x": 0.0,
+    "y": 0.0
+   },
+   "_baseNullSize": 10.0
+  }
+ },
+ "groups": [
+  {
+   "textureSetName": "tx_uTex_fl_singlemode_sport_btn_competition_decide00_0",
+   "textureSetSize": [
+    1024.0,
+    1024.0
+   ],
+   "textureSetColorFormat": 0,
+   "textureCombinationType": 3,
+   "elements": [
+    {
+     "name": "btn_keisho",
+     "fixName": "btn_keisho",
+     "size": [
+      328.0,
+      336.0
+     ],
+     "offset": [
+      164.0,
+      -168.0
+     ],
+     "uvSize": [
+      0.3203125,
+      0.328125
+     ],
+     "uvOffset": [
+      0.001953125,
+      0.3427734375
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "eff_btn_base",
+     "fixName": "eff_btn_base",
+     "size": [
+      333.0,
+      333.0
+     ],
+     "offset": [
+      166.5,
+      -166.5
+     ],
+     "uvSize": [
+      0.3251953125,
+      0.3251953125
+     ],
+     "uvOffset": [
+      0.001953125,
+      0.6728515625
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "eff_btn_cir",
+     "fixName": "eff_btn_cir",
+     "size": [
+      222.0,
+      222.0
+     ],
+     "offset": [
+      111.0,
+      -111.0
+     ],
+     "uvSize": [
+      0.216796875,
+      0.216796875
+     ],
+     "uvOffset": [
+      0.3291015625,
+      0.78125
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "eff_cir_lig01",
+     "fixName": "eff_cir_lig01",
+     "size": [
+      256.0,
+      256.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "uvSize": [
+      0.25,
+      0.25
+     ],
+     "uvOffset": [
+      0.001953125,
+      0.0908203125
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "img_eff_impact01",
+     "fixName": "img_eff_impact01",
+     "size": [
+      256.0,
+      256.0
+     ],
+     "offset": [
+      128.0,
+      -128.0
+     ],
+     "uvSize": [
+      0.25,
+      0.25
+     ],
+     "uvOffset": [
+      0.25390625,
+      0.0908203125
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "img_txt_kaimaku",
+     "fixName": "img_txt_kaimaku",
+     "size": [
+      254.0,
+      103.0
+     ],
+     "offset": [
+      127.0,
+      -51.5
+     ],
+     "uvSize": [
+      0.248046875,
+      0.1005859375
+     ],
+     "uvOffset": [
+      0.3291015625,
+      0.6787109375
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "img_txt_kaimaku_blur",
+     "fixName": "img_txt_kaimaku_blur",
+     "size": [
+      250.0,
+      250.0
+     ],
+     "offset": [
+      125.0,
+      -125.0
+     ],
+     "uvSize": [
+      0.244140625,
+      0.244140625
+     ],
+     "uvOffset": [
+      0.32421875,
+      0.4267578125
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "tx_glow_orange00",
+     "fixName": "tx_glow_orange00",
+     "size": [
+      80.0,
+      80.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "uvSize": [
+      0.078125,
+      0.078125
+     ],
+     "uvOffset": [
+      0.32421875,
+      0.3466796875
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "name": "tx_uTex_fl_singlemode_sport_btn_competition_decide00_0_C",
+   "width": 1024,
+   "height": 1024,
+   "format": 50,
+   "streamPath": "archive:/CAB-36806121d26bf004339909ae76ef533c/CAB-36806121d26bf004339909ae76ef533c.resS",
+   "streamSize": 467856,
+   "streamOffset": 0
+  }
+ ]
+}

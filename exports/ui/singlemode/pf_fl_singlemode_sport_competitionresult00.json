@@ -1,0 +1,528 @@
+{
+ "bundle": "uianimation/flash/singlemode/sport/pf_fl_singlemode_sport_competitionresult00",
+ "deps": [],
+ "root": {
+  "name": "",
+  "ignoreMargin": 0,
+  "isWriteAlphaChannel": 0,
+  "parameter": {
+   "_baseFrameRate": 30.0,
+   "_baseScreenSize": {
+    "x": 1080.0,
+    "y": 2340.0
+   },
+   "_baseScreenFixSize": {
+    "x": 1080.0,
+    "y": 1920.0
+   },
+   "_baseCameraSize": 1.0,
+   "_fitScreen": 1,
+   "_screenCastType": 1,
+   "_screenReferenceSize": {
+    "x": 0.0,
+    "y": 0.0
+   },
+   "_baseNullSize": 10.0
+  }
+ },
+ "groups": [
+  {
+   "textureSetName": "tx_uTex_fl_singlemode_sport_competitionresult00_0",
+   "textureSetSize": [
+    2048.0,
+    1024.0
+   ],
+   "textureSetColorFormat": 0,
+   "textureCombinationType": 3,
+   "elements": [
+    {
+     "name": "base1",
+     "fixName": "base1",
+     "size": [
+      229.0,
+      114.0
+     ],
+     "offset": [
+      114.5,
+      -57.0
+     ],
+     "uvSize": [
+      0.0556640625,
+      0.2236328125
+     ],
+     "uvOffset": [
+      0.93212890625,
+      0.6103515625
+     ],
+     "rotated": true,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "base1_h",
+     "fixName": "base1_h",
+     "size": [
+      183.0,
+      276.0
+     ],
+     "offset": [
+      91.5,
+      -138.0
+     ],
+     "uvSize": [
+      0.08935546875,
+      0.26953125
+     ],
+     "uvOffset": [
+      0.66552734375,
+      0.564453125
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "base2",
+     "fixName": "base2",
+     "size": [
+      364.0,
+      100.0
+     ],
+     "offset": [
+      182.0,
+      -50.0
+     ],
+     "uvSize": [
+      0.048828125,
+      0.35546875
+     ],
+     "uvOffset": [
+      0.845703125,
+      0.478515625
+     ],
+     "rotated": true,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "eff_backlig02",
+     "fixName": "eff_backlig02",
+     "size": [
+      512.0,
+      512.0
+     ],
+     "offset": [
+      256.0,
+      -256.0
+     ],
+     "uvSize": [
+      0.25,
+      0.5
+     ],
+     "uvOffset": [
+      0.0009765625,
+      0.498046875
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "eff_cir_grade00",
+     "fixName": "eff_cir_grade00",
+     "size": [
+      329.0,
+      329.0
+     ],
+     "offset": [
+      0.02500000037252903,
+      -0.02500000037252903
+     ],
+     "uvSize": [
+      0.16064453125,
+      0.3212890625
+     ],
+     "uvOffset": [
+      0.251953125,
+      0.6767578125
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "img_eff_ring00",
+     "fixName": "img_eff_ring00",
+     "size": [
+      256.0,
+      256.0
+     ],
+     "offset": [
+      128.0,
+      -128.0
+     ],
+     "uvSize": [
+      0.125,
+      0.25
+     ],
+     "uvOffset": [
+      0.41357421875,
+      0.748046875
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "mc_txt_base00",
+     "fixName": "mc_txt_base00",
+     "size": [
+      409.0,
+      73.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "uvSize": [
+      0.03564453125,
+      0.3994140625
+     ],
+     "uvOffset": [
+      0.8955078125,
+      0.4345703125
+     ],
+     "rotated": true,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "mc_txt_base01",
+     "fixName": "mc_txt_base01",
+     "size": [
+      283.0,
+      75.0
+     ],
+     "offset": [
+      161.1750030517578,
+      0.875
+     ],
+     "uvSize": [
+      0.03662109375,
+      0.2763671875
+     ],
+     "uvOffset": [
+      0.32861328125,
+      0.3984375
+     ],
+     "rotated": true,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "rainbow_ring00",
+     "fixName": "rainbow_ring00",
+     "size": [
+      256.0,
+      256.0
+     ],
+     "offset": [
+      128.0,
+      -128.0
+     ],
+     "uvSize": [
+      0.125,
+      0.25
+     ],
+     "uvOffset": [
+      0.53955078125,
+      0.748046875
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "text3",
+     "fixName": "text3",
+     "size": [
+      182.0,
+      276.0
+     ],
+     "offset": [
+      91.0,
+      -138.0
+     ],
+     "uvSize": [
+      0.0888671875,
+      0.26953125
+     ],
+     "uvOffset": [
+      0.755859375,
+      0.564453125
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "text_gou",
+     "fixName": "text_gou",
+     "size": [
+      155.0,
+      160.0
+     ],
+     "offset": [
+      77.5,
+      -80.0
+     ],
+     "uvSize": [
+      0.07568359375,
+      0.15625
+     ],
+     "uvOffset": [
+      0.251953125,
+      0.5185546875
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "text_sou",
+     "fixName": "text_sou",
+     "size": [
+      156.0,
+      159.0
+     ],
+     "offset": [
+      78.0,
+      -79.5
+     ],
+     "uvSize": [
+      0.076171875,
+      0.1552734375
+     ],
+     "uvOffset": [
+      0.56982421875,
+      0.5908203125
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "text_syou",
+     "fixName": "text_syou",
+     "size": [
+      159.0,
+      159.0
+     ],
+     "offset": [
+      79.5,
+      -79.5
+     ],
+     "uvSize": [
+      0.07763671875,
+      0.1552734375
+     ],
+     "uvOffset": [
+      0.41357421875,
+      0.5908203125
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "text_yu",
+     "fixName": "text_yu",
+     "size": [
+      157.0,
+      159.0
+     ],
+     "offset": [
+      78.5,
+      -79.5
+     ],
+     "uvSize": [
+      0.07666015625,
+      0.1552734375
+     ],
+     "uvOffset": [
+      0.4921875,
+      0.5908203125
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "txt_sport_competition_result_txt01",
+     "fixName": "txt_sport_competition_result_txt01",
+     "size": [
+      328.0,
+      166.0
+     ],
+     "offset": [
+      164.0,
+      -83.0
+     ],
+     "uvSize": [
+      0.16015625,
+      0.162109375
+     ],
+     "uvOffset": [
+      0.66552734375,
+      0.8359375
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "txt_sport_competition_result_txt02_crown",
+     "fixName": "txt_sport_competition_result_txt02_crown",
+     "size": [
+      96.0,
+      61.0
+     ],
+     "offset": [
+      48.0,
+      -30.5
+     ],
+     "uvSize": [
+      0.02978515625,
+      0.09375
+     ],
+     "uvOffset": [
+      0.3662109375,
+      0.5810546875
+     ],
+     "rotated": true,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "txt_sport_competition_result_txt03",
+     "fixName": "txt_sport_competition_result_txt03",
+     "size": [
+      325.0,
+      166.0
+     ],
+     "offset": [
+      162.5,
+      -83.0
+     ],
+     "uvSize": [
+      0.15869140625,
+      0.162109375
+     ],
+     "uvOffset": [
+      0.82666015625,
+      0.8359375
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "name": "tx_uTex_fl_singlemode_sport_competitionresult00_0_C",
+   "width": 2048,
+   "height": 1024,
+   "format": 50,
+   "streamPath": "archive:/CAB-05bdd46e0c28a5c4869cc1b14f728b7d/CAB-05bdd46e0c28a5c4869cc1b14f728b7d.resS",
+   "streamSize": 935712,
+   "streamOffset": 0
+  }
+ ]
+}

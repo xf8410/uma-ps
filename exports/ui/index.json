@@ -1,120 +1,4 @@
 {
- "home": [
-  {
-   "bundle": "uianimation/flash/home/pf_fl_home_header00",
-   "atlases": 1,
-   "slices": 5,
-   "textures": 1,
-   "motions": 11,
-   "planes": 3,
-   "depth": 4,
-   "duration": 0.967,
-   "screen": [
-    1080.0,
-    1920.0
-   ],
-   "fps": 30.0,
-   "atlasFile": "pf_fl_home_header00.json",
-   "motionFile": "pf_fl_home_header00.motion.json",
-   "atlasBytes": 92679,
-   "motionBytes": 57324
-  },
-  {
-   "bundle": "uianimation/flash/home/pf_fl_home_jukebox_btn_nice00",
-   "atlases": 1,
-   "slices": 5,
-   "textures": 1,
-   "motions": 4,
-   "planes": 5,
-   "depth": 3,
-   "duration": 0.867,
-   "screen": [
-    1080.0,
-    1920.0
-   ],
-   "fps": 30.0,
-   "atlasFile": "pf_fl_home_jukebox_btn_nice00.json",
-   "motionFile": "pf_fl_home_jukebox_btn_nice00.motion.json",
-   "atlasBytes": 89473,
-   "motionBytes": 58473
-  },
-  {
-   "bundle": "uianimation/flash/home/pf_fl_home_ribbon_specialshop_btn00",
-   "atlases": 1,
-   "slices": 3,
-   "textures": 1,
-   "motions": 4,
-   "planes": 3,
-   "depth": 3,
-   "duration": 1.633,
-   "screen": [
-    1080.0,
-    1920.0
-   ],
-   "fps": 30.0,
-   "atlasFile": "pf_fl_home_ribbon_specialshop_btn00.json",
-   "motionFile": "pf_fl_home_ribbon_specialshop_btn00.motion.json",
-   "atlasBytes": 32150,
-   "motionBytes": 16791
-  },
-  {
-   "bundle": "uianimation/flash/home/pf_fl_home_ribbon_specialshop_btn01",
-   "atlases": 1,
-   "slices": 2,
-   "textures": 1,
-   "motions": 3,
-   "planes": 2,
-   "depth": 3,
-   "duration": 1.633,
-   "screen": [
-    1080.0,
-    1920.0
-   ],
-   "fps": 30.0,
-   "atlasFile": "pf_fl_home_ribbon_specialshop_btn01.json",
-   "motionFile": "pf_fl_home_ribbon_specialshop_btn01.motion.json",
-   "atlasBytes": 26890,
-   "motionBytes": 14374
-  },
-  {
-   "bundle": "uianimation/flash/home/pf_fl_home_ribbon_specialshop_btn02",
-   "atlases": 1,
-   "slices": 2,
-   "textures": 1,
-   "motions": 3,
-   "planes": 2,
-   "depth": 3,
-   "duration": 1.633,
-   "screen": [
-    1080.0,
-    1920.0
-   ],
-   "fps": 30.0,
-   "atlasFile": "pf_fl_home_ribbon_specialshop_btn02.json",
-   "motionFile": "pf_fl_home_ribbon_specialshop_btn02.motion.json",
-   "atlasBytes": 26902,
-   "motionBytes": 14386
-  },
-  {
-   "bundle": "uianimation/flash/home/pf_fl_login_logo_30220",
-   "atlases": 1,
-   "slices": 18,
-   "textures": 1,
-   "motions": 6,
-   "planes": 25,
-   "depth": 3,
-   "duration": 2.267,
-   "screen": [
-    1080.0,
-    1920.0
-   ],
-   "fps": 30.0,
-   "atlasFile": "pf_fl_login_logo_30220.json",
-   "motionFile": "pf_fl_login_logo_30220.motion.json",
-   "atlasBytes": 477643,
-   "motionBytes": 330138
-  }
- ],
  "footer": [
   {
    "bundle": "uianimation/flash/footer/pf_fl_footer_btn_gacha00",
@@ -132,7 +16,7 @@
    "fps": 30.0,
    "atlasFile": "pf_fl_footer_btn_gacha00.json",
    "motionFile": "pf_fl_footer_btn_gacha00.motion.json",
-   "atlasBytes": 361148,
+   "atlasBytes": 32660,
    "motionBytes": 214583
   },
   {
@@ -151,7 +35,7 @@
    "fps": 30.0,
    "atlasFile": "pf_fl_footer_btn_home00.json",
    "motionFile": "pf_fl_footer_btn_home00.motion.json",
-   "atlasBytes": 306803,
+   "atlasBytes": 32659,
    "motionBytes": 186364
   },
   {
@@ -170,7 +54,7 @@
    "fps": 30.0,
    "atlasFile": "pf_fl_footer_btn_race00.json",
    "motionFile": "pf_fl_footer_btn_race00.motion.json",
-   "atlasBytes": 213179,
+   "atlasBytes": 32659,
    "motionBytes": 114665
   },
   {
@@ -189,7 +73,7 @@
    "fps": 30.0,
    "atlasFile": "pf_fl_footer_btn_story00.json",
    "motionFile": "pf_fl_footer_btn_story00.motion.json",
-   "atlasBytes": 658500,
+   "atlasBytes": 32660,
    "motionBytes": 433533
   },
   {
@@ -208,7 +92,7 @@
    "fps": 30.0,
    "atlasFile": "pf_fl_footer_btn_umamusume00.json",
    "motionFile": "pf_fl_footer_btn_umamusume00.motion.json",
-   "atlasBytes": 260182,
+   "atlasBytes": 32664,
    "motionBytes": 155739
   },
   {
@@ -227,7 +111,7 @@
    "fps": 30.0,
    "atlasFile": "pf_fl_footer_landscape_btn00.json",
    "motionFile": "pf_fl_footer_landscape_btn00.motion.json",
-   "atlasBytes": 44627,
+   "atlasBytes": 12373,
    "motionBytes": 21215
   },
   {
@@ -246,7 +130,7 @@
    "fps": 30.0,
    "atlasFile": "pf_fl_footer_landscape_btn01.json",
    "motionFile": "pf_fl_footer_landscape_btn01.motion.json",
-   "atlasBytes": 47870,
+   "atlasBytes": 12373,
    "motionBytes": 23666
   },
   {
@@ -265,7 +149,7 @@
    "fps": 30.0,
    "atlasFile": "pf_fl_footer_landscape_btn02.json",
    "motionFile": "pf_fl_footer_landscape_btn02.motion.json",
-   "atlasBytes": 47051,
+   "atlasBytes": 12373,
    "motionBytes": 23032
   },
   {
@@ -284,7 +168,7 @@
    "fps": 30.0,
    "atlasFile": "pf_fl_footer_landscape_btn03.json",
    "motionFile": "pf_fl_footer_landscape_btn03.motion.json",
-   "atlasBytes": 47831,
+   "atlasBytes": 12373,
    "motionBytes": 23636
   },
   {
@@ -303,7 +187,7 @@
    "fps": 30.0,
    "atlasFile": "pf_fl_footer_landscape_btn04.json",
    "motionFile": "pf_fl_footer_landscape_btn04.motion.json",
-   "atlasBytes": 48037,
+   "atlasBytes": 12373,
    "motionBytes": 23767
   },
   {
@@ -322,7 +206,7 @@
    "fps": 30.0,
    "atlasFile": "pf_fl_footer_landscape_btn05.json",
    "motionFile": "pf_fl_footer_landscape_btn05.motion.json",
-   "atlasBytes": 46926,
+   "atlasBytes": 12373,
    "motionBytes": 22929
   },
   {
@@ -341,8 +225,485 @@
    "fps": 30.0,
    "atlasFile": "pf_fl_footer_landscape_btn06.json",
    "motionFile": "pf_fl_footer_landscape_btn06.motion.json",
-   "atlasBytes": 47139,
+   "atlasBytes": 12373,
    "motionBytes": 23076
+  }
+ ],
+ "singlemode": [
+  {
+   "bundle": "uianimation/flash/singlemode/sport/pf_fl_singlemode_sport_badge_knack00",
+   "atlases": 1,
+   "slices": 2,
+   "textures": 1,
+   "motions": 2,
+   "planes": 2,
+   "depth": 2,
+   "duration": 3.2,
+   "screen": [
+    1080.0,
+    1920.0
+   ],
+   "fps": 30.0,
+   "atlasFile": "pf_fl_singlemode_sport_badge_knack00.json",
+   "motionFile": "pf_fl_singlemode_sport_badge_knack00.motion.json",
+   "atlasBytes": 1856,
+   "motionBytes": 14290
+  },
+  {
+   "bundle": "uianimation/flash/singlemode/sport/pf_fl_singlemode_sport_btn_competition_decide00",
+   "atlases": 1,
+   "slices": 8,
+   "textures": 1,
+   "motions": 5,
+   "planes": 13,
+   "depth": 2,
+   "duration": 1.0,
+   "screen": [
+    1080.0,
+    1920.0
+   ],
+   "fps": 30.0,
+   "atlasFile": "pf_fl_singlemode_sport_btn_competition_decide00.json",
+   "motionFile": "pf_fl_singlemode_sport_btn_competition_decide00.motion.json",
+   "atlasBytes": 4363,
+   "motionBytes": 90501
+  },
+  {
+   "bundle": "uianimation/flash/singlemode/sport/pf_fl_singlemode_sport_btn_trainingmenu00",
+   "atlases": 1,
+   "slices": 26,
+   "textures": 1,
+   "motions": 39,
+   "planes": 55,
+   "depth": 7,
+   "duration": 4.833,
+   "screen": [
+    1080.0,
+    1920.0
+   ],
+   "fps": 30.0,
+   "atlasFile": "pf_fl_singlemode_sport_btn_trainingmenu00.json",
+   "motionFile": "pf_fl_singlemode_sport_btn_trainingmenu00.motion.json",
+   "atlasBytes": 11836,
+   "motionBytes": 483229
+  },
+  {
+   "bundle": "uianimation/flash/singlemode/sport/pf_fl_singlemode_sport_competition_gauge00",
+   "atlases": 1,
+   "slices": 22,
+   "textures": 1,
+   "motions": 14,
+   "planes": 37,
+   "depth": 3,
+   "duration": 2.8,
+   "screen": [
+    1080.0,
+    2340.0
+   ],
+   "fps": 30.0,
+   "atlasFile": "pf_fl_singlemode_sport_competition_gauge00.json",
+   "motionFile": "pf_fl_singlemode_sport_competition_gauge00.motion.json",
+   "atlasBytes": 10283,
+   "motionBytes": 246752
+  },
+  {
+   "bundle": "uianimation/flash/singlemode/sport/pf_fl_singlemode_sport_competition_highlight00",
+   "atlases": 1,
+   "slices": 16,
+   "textures": 1,
+   "motions": 20,
+   "planes": 50,
+   "depth": 4,
+   "duration": 6.667,
+   "screen": [
+    1080.0,
+    1920.0
+   ],
+   "fps": 30.0,
+   "atlasFile": "pf_fl_singlemode_sport_competition_highlight00.json",
+   "motionFile": "pf_fl_singlemode_sport_competition_highlight00.motion.json",
+   "atlasBytes": 7607,
+   "motionBytes": 126279
+  },
+  {
+   "bundle": "uianimation/flash/singlemode/sport/pf_fl_singlemode_sport_competition_logo00",
+   "atlases": 1,
+   "slices": 22,
+   "textures": 1,
+   "motions": 12,
+   "planes": 56,
+   "depth": 3,
+   "duration": 30.0,
+   "screen": [
+    1080.0,
+    1920.0
+   ],
+   "fps": 30.0,
+   "atlasFile": "pf_fl_singlemode_sport_competition_logo00.json",
+   "motionFile": "pf_fl_singlemode_sport_competition_logo00.motion.json",
+   "atlasBytes": 10168,
+   "motionBytes": 866111
+  },
+  {
+   "bundle": "uianimation/flash/singlemode/sport/pf_fl_singlemode_sport_competition_telop00",
+   "atlases": 1,
+   "slices": 13,
+   "textures": 1,
+   "motions": 8,
+   "planes": 9,
+   "depth": 4,
+   "duration": 7.7,
+   "screen": [
+    1080.0,
+    1920.0
+   ],
+   "fps": 30.0,
+   "atlasFile": "pf_fl_singlemode_sport_competition_telop00.json",
+   "motionFile": "pf_fl_singlemode_sport_competition_telop00.motion.json",
+   "atlasBytes": 6728,
+   "motionBytes": 57547
+  },
+  {
+   "bundle": "uianimation/flash/singlemode/sport/pf_fl_singlemode_sport_competition_transition00",
+   "atlases": 1,
+   "slices": 26,
+   "textures": 1,
+   "motions": 14,
+   "planes": 39,
+   "depth": 3,
+   "duration": 1.133,
+   "screen": [
+    1080.0,
+    1920.0
+   ],
+   "fps": 30.0,
+   "atlasFile": "pf_fl_singlemode_sport_competition_transition00.json",
+   "motionFile": "pf_fl_singlemode_sport_competition_transition00.motion.json",
+   "atlasBytes": 11900,
+   "motionBytes": 249004
+  },
+  {
+   "bundle": "uianimation/flash/singlemode/sport/pf_fl_singlemode_sport_competitionresult00",
+   "atlases": 1,
+   "slices": 17,
+   "textures": 1,
+   "motions": 15,
+   "planes": 24,
+   "depth": 4,
+   "duration": 30.0,
+   "screen": [
+    1080.0,
+    2340.0
+   ],
+   "fps": 30.0,
+   "atlasFile": "pf_fl_singlemode_sport_competitionresult00.json",
+   "motionFile": "pf_fl_singlemode_sport_competitionresult00.motion.json",
+   "atlasBytes": 8162,
+   "motionBytes": 840122
+  },
+  {
+   "bundle": "uianimation/flash/singlemode/sport/pf_fl_singlemode_sport_event_advice00",
+   "atlases": 1,
+   "slices": 9,
+   "textures": 1,
+   "motions": 12,
+   "planes": 18,
+   "depth": 4,
+   "duration": 9.133,
+   "screen": [
+    1080.0,
+    1920.0
+   ],
+   "fps": 30.0,
+   "atlasFile": "pf_fl_singlemode_sport_event_advice00.json",
+   "motionFile": "pf_fl_singlemode_sport_event_advice00.motion.json",
+   "atlasBytes": 4741,
+   "motionBytes": 268839
+  },
+  {
+   "bundle": "uianimation/flash/singlemode/sport/pf_fl_singlemode_sport_event_rankup00",
+   "atlases": 1,
+   "slices": 19,
+   "textures": 1,
+   "motions": 16,
+   "planes": 23,
+   "depth": 4,
+   "duration": 4.8,
+   "screen": [
+    1080.0,
+    1920.0
+   ],
+   "fps": 30.0,
+   "atlasFile": "pf_fl_singlemode_sport_event_rankup00.json",
+   "motionFile": "pf_fl_singlemode_sport_event_rankup00.motion.json",
+   "atlasBytes": 8834,
+   "motionBytes": 547199
+  },
+  {
+   "bundle": "uianimation/flash/singlemode/sport/pf_fl_singlemode_sport_event_stance_rankup00",
+   "atlases": 1,
+   "slices": 18,
+   "textures": 1,
+   "motions": 15,
+   "planes": 20,
+   "depth": 3,
+   "duration": 9.133,
+   "screen": [
+    1080.0,
+    1920.0
+   ],
+   "fps": 30.0,
+   "atlasFile": "pf_fl_singlemode_sport_event_stance_rankup00.json",
+   "motionFile": "pf_fl_singlemode_sport_event_stance_rankup00.motion.json",
+   "atlasBytes": 8448,
+   "motionBytes": 427118
+  },
+  {
+   "bundle": "uianimation/flash/singlemode/sport/pf_fl_singlemode_sport_header_turncounter00",
+   "atlases": 1,
+   "slices": 5,
+   "textures": 1,
+   "motions": 18,
+   "planes": 5,
+   "depth": 5,
+   "duration": 4.433,
+   "screen": [
+    1080.0,
+    1920.0
+   ],
+   "fps": 30.0,
+   "atlasFile": "pf_fl_singlemode_sport_header_turncounter00.json",
+   "motionFile": "pf_fl_singlemode_sport_header_turncounter00.motion.json",
+   "atlasBytes": 3111,
+   "motionBytes": 133080
+  },
+  {
+   "bundle": "uianimation/flash/singlemode/sport/pf_fl_singlemode_sport_heatup_genre00",
+   "atlases": 1,
+   "slices": 6,
+   "textures": 1,
+   "motions": 6,
+   "planes": 6,
+   "depth": 2,
+   "duration": 1.1,
+   "screen": [
+    1080.0,
+    1920.0
+   ],
+   "fps": 30.0,
+   "atlasFile": "pf_fl_singlemode_sport_heatup_genre00.json",
+   "motionFile": "pf_fl_singlemode_sport_heatup_genre00.motion.json",
+   "atlasBytes": 3520,
+   "motionBytes": 41906
+  },
+  {
+   "bundle": "uianimation/flash/singlemode/sport/pf_fl_singlemode_sport_highlight_logoshift00",
+   "atlases": 1,
+   "slices": 22,
+   "textures": 1,
+   "motions": 25,
+   "planes": 24,
+   "depth": 3,
+   "duration": 2.4,
+   "screen": [
+    1080.0,
+    1920.0
+   ],
+   "fps": 30.0,
+   "atlasFile": "pf_fl_singlemode_sport_highlight_logoshift00.json",
+   "motionFile": "pf_fl_singlemode_sport_highlight_logoshift00.motion.json",
+   "atlasBytes": 10569,
+   "motionBytes": 245451
+  },
+  {
+   "bundle": "uianimation/flash/singlemode/sport/pf_fl_singlemode_sport_num_extraparam00",
+   "atlases": 1,
+   "slices": 47,
+   "textures": 1,
+   "motions": 23,
+   "planes": 25,
+   "depth": 6,
+   "duration": 1.333,
+   "screen": [
+    1080.0,
+    1920.0
+   ],
+   "fps": 30.0,
+   "atlasFile": "pf_fl_singlemode_sport_num_extraparam00.json",
+   "motionFile": "pf_fl_singlemode_sport_num_extraparam00.motion.json",
+   "atlasBytes": 20839,
+   "motionBytes": 246703
+  },
+  {
+   "bundle": "uianimation/flash/singlemode/sport/pf_fl_singlemode_sport_remind_turn00",
+   "atlases": 1,
+   "slices": 20,
+   "textures": 1,
+   "motions": 10,
+   "planes": 15,
+   "depth": 5,
+   "duration": 1.0,
+   "screen": [
+    1080.0,
+    1920.0
+   ],
+   "fps": 30.0,
+   "atlasFile": "pf_fl_singlemode_sport_remind_turn00.json",
+   "motionFile": "pf_fl_singlemode_sport_remind_turn00.motion.json",
+   "atlasBytes": 9189,
+   "motionBytes": 61434
+  },
+  {
+   "bundle": "uianimation/flash/singlemode/sport/pf_fl_singlemode_sport_showdown_result00",
+   "atlases": 1,
+   "slices": 13,
+   "textures": 1,
+   "motions": 5,
+   "planes": 17,
+   "depth": 2,
+   "duration": 30.0,
+   "screen": [
+    1080.0,
+    1920.0
+   ],
+   "fps": 30.0,
+   "atlasFile": "pf_fl_singlemode_sport_showdown_result00.json",
+   "motionFile": "pf_fl_singlemode_sport_showdown_result00.motion.json",
+   "atlasBytes": 6476,
+   "motionBytes": 593805
+  },
+  {
+   "bundle": "uianimation/flash/singlemode/sport/pf_fl_singlemode_sport_training_statusbox00",
+   "atlases": 1,
+   "slices": 90,
+   "textures": 1,
+   "motions": 48,
+   "planes": 48,
+   "depth": 7,
+   "duration": 6.633,
+   "screen": [
+    1080.0,
+    1920.0
+   ],
+   "fps": 30.0,
+   "atlasFile": "pf_fl_singlemode_sport_training_statusbox00.json",
+   "motionFile": "pf_fl_singlemode_sport_training_statusbox00.motion.json",
+   "atlasBytes": 37928,
+   "motionBytes": 568605
+  },
+  {
+   "bundle": "uianimation/flash/singlemode/sport/pf_fl_singlemode_sport_trainingmenu_base00",
+   "atlases": 1,
+   "slices": 11,
+   "textures": 1,
+   "motions": 10,
+   "planes": 8,
+   "depth": 3,
+   "duration": 3.0,
+   "screen": [
+    1080.0,
+    1920.0
+   ],
+   "fps": 30.0,
+   "atlasFile": "pf_fl_singlemode_sport_trainingmenu_base00.json",
+   "motionFile": "pf_fl_singlemode_sport_trainingmenu_base00.motion.json",
+   "atlasBytes": 5532,
+   "motionBytes": 69768
+  },
+  {
+   "bundle": "uianimation/flash/singlemode/sport/pf_fl_singlemode_sport_txt_competitionend00",
+   "atlases": 1,
+   "slices": 4,
+   "textures": 1,
+   "motions": 2,
+   "planes": 4,
+   "depth": 2,
+   "duration": 2.667,
+   "screen": [
+    1080.0,
+    1920.0
+   ],
+   "fps": 30.0,
+   "atlasFile": "pf_fl_singlemode_sport_txt_competitionend00.json",
+   "motionFile": "pf_fl_singlemode_sport_txt_competitionend00.motion.json",
+   "atlasBytes": 2662,
+   "motionBytes": 79319
+  },
+  {
+   "bundle": "uianimation/flash/singlemode/sport/pf_fl_singlemode_sport_txt_heatup00",
+   "atlases": 1,
+   "slices": 4,
+   "textures": 1,
+   "motions": 7,
+   "planes": 14,
+   "depth": 3,
+   "duration": 9.133,
+   "screen": [
+    1080.0,
+    1920.0
+   ],
+   "fps": 30.0,
+   "atlasFile": "pf_fl_singlemode_sport_txt_heatup00.json",
+   "motionFile": "pf_fl_singlemode_sport_txt_heatup00.motion.json",
+   "atlasBytes": 2728,
+   "motionBytes": 226704
+  },
+  {
+   "bundle": "uianimation/flash/singlemode/sport/pf_fl_singlemode_sport_txt_tagtrainingresult00",
+   "atlases": 1,
+   "slices": 14,
+   "textures": 1,
+   "motions": 8,
+   "planes": 14,
+   "depth": 3,
+   "duration": 30.0,
+   "screen": [
+    1080.0,
+    1920.0
+   ],
+   "fps": 30.0,
+   "atlasFile": "pf_fl_singlemode_sport_txt_tagtrainingresult00.json",
+   "motionFile": "pf_fl_singlemode_sport_txt_tagtrainingresult00.motion.json",
+   "atlasBytes": 6894,
+   "motionBytes": 458513
+  },
+  {
+   "bundle": "uianimation/flash/singlemode/sport/pf_fl_singlemode_sport_txt_trainingresult00",
+   "atlases": 1,
+   "slices": 30,
+   "textures": 1,
+   "motions": 15,
+   "planes": 36,
+   "depth": 4,
+   "duration": 30.0,
+   "screen": [
+    1080.0,
+    1920.0
+   ],
+   "fps": 30.0,
+   "atlasFile": "pf_fl_singlemode_sport_txt_trainingresult00.json",
+   "motionFile": "pf_fl_singlemode_sport_txt_trainingresult00.motion.json",
+   "atlasBytes": 13797,
+   "motionBytes": 935458
+  },
+  {
+   "bundle": "uianimation/flash/singlemode/sport/pf_fl_singlemode_txt_trainingresult00",
+   "atlases": 1,
+   "slices": 30,
+   "textures": 1,
+   "motions": 15,
+   "planes": 23,
+   "depth": 4,
+   "duration": 30.0,
+   "screen": [
+    1080.0,
+    1920.0
+   ],
+   "fps": 30.0,
+   "atlasFile": "pf_fl_singlemode_txt_trainingresult00.json",
+   "motionFile": "pf_fl_singlemode_txt_trainingresult00.motion.json",
+   "atlasBytes": 13791,
+   "motionBytes": 697579
   }
  ],
  "common": [
@@ -362,7 +723,7 @@
    "fps": 30.0,
    "atlasFile": "pf_fl_cmn_animation_frame00.json",
    "motionFile": "pf_fl_cmn_animation_frame00.motion.json",
-   "atlasBytes": 218153,
+   "atlasBytes": 6640,
    "motionBytes": 134398
   },
   {
@@ -381,7 +742,7 @@
    "fps": 30.0,
    "atlasFile": "pf_fl_cmn_autobutton00.json",
    "motionFile": "pf_fl_cmn_autobutton00.motion.json",
-   "atlasBytes": 47773,
+   "atlasBytes": 10160,
    "motionBytes": 25263
   },
   {
@@ -400,7 +761,7 @@
    "fps": 30.0,
    "atlasFile": "pf_fl_cmn_badge00.json",
    "motionFile": "pf_fl_cmn_badge00.motion.json",
-   "atlasBytes": 34907,
+   "atlasBytes": 2980,
    "motionBytes": 19856
   },
   {
@@ -419,7 +780,7 @@
    "fps": 30.0,
    "atlasFile": "pf_fl_cmn_color_ribbonbase00.json",
    "motionFile": "pf_fl_cmn_color_ribbonbase00.motion.json",
-   "atlasBytes": 40861,
+   "atlasBytes": 2285,
    "motionBytes": 25093
   },
   {
@@ -438,7 +799,7 @@
    "fps": 30.0,
    "atlasFile": "pf_fl_cmn_eff_icon_strong_star00.json",
    "motionFile": "pf_fl_cmn_eff_icon_strong_star00.motion.json",
-   "atlasBytes": 21468,
+   "atlasBytes": 2639,
    "motionBytes": 11603
   },
   {
@@ -457,7 +818,7 @@
    "fps": 30.0,
    "atlasFile": "pf_fl_cmn_get_honor00.json",
    "motionFile": "pf_fl_cmn_get_honor00.motion.json",
-   "atlasBytes": 107233,
+   "atlasBytes": 706,
    "motionBytes": 74336
   },
   {
@@ -476,7 +837,7 @@
    "fps": 30.0,
    "atlasFile": "pf_fl_cmn_get_honor01.json",
    "motionFile": "pf_fl_cmn_get_honor01.motion.json",
-   "atlasBytes": 188685,
+   "atlasBytes": 706,
    "motionBytes": 132405
   },
   {
@@ -495,7 +856,7 @@
    "fps": 30.0,
    "atlasFile": "pf_fl_cmn_get_stamp01.json",
    "motionFile": "pf_fl_cmn_get_stamp01.motion.json",
-   "atlasBytes": 15159,
+   "atlasBytes": 1351,
    "motionBytes": 9035
   },
   {
@@ -514,7 +875,7 @@
    "fps": 30.0,
    "atlasFile": "pf_fl_cmn_header_title00.json",
    "motionFile": "pf_fl_cmn_header_title00.motion.json",
-   "atlasBytes": 35224,
+   "atlasBytes": 1813,
    "motionBytes": 19963
   },
   {
@@ -533,7 +894,7 @@
    "fps": 30.0,
    "atlasFile": "pf_fl_cmn_icon_max00.json",
    "motionFile": "pf_fl_cmn_icon_max00.motion.json",
-   "atlasBytes": 9919,
+   "atlasBytes": 1370,
    "motionBytes": 5605
   },
   {
@@ -552,7 +913,7 @@
    "fps": 30.0,
    "atlasFile": "pf_fl_cmn_icon_mvp00.json",
    "motionFile": "pf_fl_cmn_icon_mvp00.motion.json",
-   "atlasBytes": 62020,
+   "atlasBytes": 3425,
    "motionBytes": 39972
   },
   {
@@ -571,7 +932,7 @@
    "fps": 30.0,
    "atlasFile": "pf_fl_cmn_icon_new00.json",
    "motionFile": "pf_fl_cmn_icon_new00.motion.json",
-   "atlasBytes": 73214,
+   "atlasBytes": 1739,
    "motionBytes": 51094
   },
   {
@@ -590,7 +951,7 @@
    "fps": 30.0,
    "atlasFile": "pf_fl_cmn_icon_next00.json",
    "motionFile": "pf_fl_cmn_icon_next00.motion.json",
-   "atlasBytes": 21655,
+   "atlasBytes": 1374,
    "motionBytes": 12281
   },
   {
@@ -609,7 +970,7 @@
    "fps": 30.0,
    "atlasFile": "pf_fl_cmn_icon_reload00.json",
    "motionFile": "pf_fl_cmn_icon_reload00.motion.json",
-   "atlasBytes": 28859,
+   "atlasBytes": 1836,
    "motionBytes": 18866
   },
   {
@@ -628,7 +989,7 @@
    "fps": 30.0,
    "atlasFile": "pf_fl_cmn_itemopen00.json",
    "motionFile": "pf_fl_cmn_itemopen00.motion.json",
-   "atlasBytes": 112197,
+   "atlasBytes": 7253,
    "motionBytes": 65431
   },
   {
@@ -647,7 +1008,7 @@
    "fps": 30.0,
    "atlasFile": "pf_fl_cmn_lovepoint_heart00.json",
    "motionFile": "pf_fl_cmn_lovepoint_heart00.motion.json",
-   "atlasBytes": 69685,
+   "atlasBytes": 3828,
    "motionBytes": 45079
   },
   {
@@ -666,7 +1027,7 @@
    "fps": 30.0,
    "atlasFile": "pf_fl_cmn_presentbox00.json",
    "motionFile": "pf_fl_cmn_presentbox00.motion.json",
-   "atlasBytes": 3448994,
+   "atlasBytes": 26759,
    "motionBytes": 2503366
   },
   {
@@ -685,7 +1046,7 @@
    "fps": 30.0,
    "atlasFile": "pf_fl_cmn_selectballoon00.json",
    "motionFile": "pf_fl_cmn_selectballoon00.motion.json",
-   "atlasBytes": 66540,
+   "atlasBytes": 2121,
    "motionBytes": 43538
   },
   {
@@ -704,7 +1065,7 @@
    "fps": 30.0,
    "atlasFile": "pf_fl_cmn_txt_clear00.json",
    "motionFile": "pf_fl_cmn_txt_clear00.motion.json",
-   "atlasBytes": 627106,
+   "atlasBytes": 5221,
    "motionBytes": 470794
   },
   {
@@ -723,7 +1084,7 @@
    "fps": 30.0,
    "atlasFile": "pf_fl_cmn_txt_event_reward00.json",
    "motionFile": "pf_fl_cmn_txt_event_reward00.motion.json",
-   "atlasBytes": 22664,
+   "atlasBytes": 1431,
    "motionBytes": 15293
   },
   {
@@ -742,7 +1103,7 @@
    "fps": 30.0,
    "atlasFile": "pf_fl_cmn_txt_get00.json",
    "motionFile": "pf_fl_cmn_txt_get00.motion.json",
-   "atlasBytes": 15241,
+   "atlasBytes": 1384,
    "motionBytes": 8999
   },
   {
@@ -761,7 +1122,7 @@
    "fps": 30.0,
    "atlasFile": "pf_fl_cmn_txt_raceresult00.json",
    "motionFile": "pf_fl_cmn_txt_raceresult00.motion.json",
-   "atlasBytes": 764112,
+   "atlasBytes": 8256,
    "motionBytes": 567443
   },
   {
@@ -780,8 +1141,124 @@
    "fps": 30.0,
    "atlasFile": "pf_fl_cmn_txt_raceresult01.json",
    "motionFile": "pf_fl_cmn_txt_raceresult01.motion.json",
-   "atlasBytes": 112012,
+   "atlasBytes": 8256,
    "motionBytes": 66443
+  }
+ ],
+ "home": [
+  {
+   "bundle": "uianimation/flash/home/pf_fl_home_header00",
+   "atlases": 1,
+   "slices": 5,
+   "textures": 1,
+   "motions": 11,
+   "planes": 3,
+   "depth": 4,
+   "duration": 0.967,
+   "screen": [
+    1080.0,
+    1920.0
+   ],
+   "fps": 30.0,
+   "atlasFile": "pf_fl_home_header00.json",
+   "motionFile": "pf_fl_home_header00.motion.json",
+   "atlasBytes": 3008,
+   "motionBytes": 57324
+  },
+  {
+   "bundle": "uianimation/flash/home/pf_fl_home_jukebox_btn_nice00",
+   "atlases": 1,
+   "slices": 5,
+   "textures": 1,
+   "motions": 4,
+   "planes": 5,
+   "depth": 3,
+   "duration": 0.867,
+   "screen": [
+    1080.0,
+    1920.0
+   ],
+   "fps": 30.0,
+   "atlasFile": "pf_fl_home_jukebox_btn_nice00.json",
+   "motionFile": "pf_fl_home_jukebox_btn_nice00.motion.json",
+   "atlasBytes": 3004,
+   "motionBytes": 58473
+  },
+  {
+   "bundle": "uianimation/flash/home/pf_fl_home_ribbon_specialshop_btn00",
+   "atlases": 1,
+   "slices": 3,
+   "textures": 1,
+   "motions": 4,
+   "planes": 3,
+   "depth": 3,
+   "duration": 1.633,
+   "screen": [
+    1080.0,
+    1920.0
+   ],
+   "fps": 30.0,
+   "atlasFile": "pf_fl_home_ribbon_specialshop_btn00.json",
+   "motionFile": "pf_fl_home_ribbon_specialshop_btn00.motion.json",
+   "atlasBytes": 2505,
+   "motionBytes": 16791
+  },
+  {
+   "bundle": "uianimation/flash/home/pf_fl_home_ribbon_specialshop_btn01",
+   "atlases": 1,
+   "slices": 2,
+   "textures": 1,
+   "motions": 3,
+   "planes": 2,
+   "depth": 3,
+   "duration": 1.633,
+   "screen": [
+    1080.0,
+    1920.0
+   ],
+   "fps": 30.0,
+   "atlasFile": "pf_fl_home_ribbon_specialshop_btn01.json",
+   "motionFile": "pf_fl_home_ribbon_specialshop_btn01.motion.json",
+   "atlasBytes": 1967,
+   "motionBytes": 14374
+  },
+  {
+   "bundle": "uianimation/flash/home/pf_fl_home_ribbon_specialshop_btn02",
+   "atlases": 1,
+   "slices": 2,
+   "textures": 1,
+   "motions": 3,
+   "planes": 2,
+   "depth": 3,
+   "duration": 1.633,
+   "screen": [
+    1080.0,
+    1920.0
+   ],
+   "fps": 30.0,
+   "atlasFile": "pf_fl_home_ribbon_specialshop_btn02.json",
+   "motionFile": "pf_fl_home_ribbon_specialshop_btn02.motion.json",
+   "atlasBytes": 1967,
+   "motionBytes": 14386
+  },
+  {
+   "bundle": "uianimation/flash/home/pf_fl_login_logo_30220",
+   "atlases": 1,
+   "slices": 18,
+   "textures": 1,
+   "motions": 6,
+   "planes": 25,
+   "depth": 3,
+   "duration": 2.267,
+   "screen": [
+    1080.0,
+    1920.0
+   ],
+   "fps": 30.0,
+   "atlasFile": "pf_fl_login_logo_30220.json",
+   "motionFile": "pf_fl_login_logo_30220.motion.json",
+   "atlasBytes": 8488,
+   "motionBytes": 330138
   }
  ]
 }

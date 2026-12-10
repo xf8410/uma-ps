@@ -1,0 +1,164 @@
+{
+ "bundle": "uianimation/flash/singlemode/sport/pf_fl_singlemode_sport_txt_competitionend00",
+ "deps": [],
+ "root": {
+  "name": "",
+  "ignoreMargin": 0,
+  "isWriteAlphaChannel": 0,
+  "parameter": {
+   "_baseFrameRate": 30.0,
+   "_baseScreenSize": {
+    "x": 1080.0,
+    "y": 1920.0
+   },
+   "_baseScreenFixSize": {
+    "x": 1080.0,
+    "y": 1920.0
+   },
+   "_baseCameraSize": 1.0,
+   "_fitScreen": 1,
+   "_screenCastType": 1,
+   "_screenReferenceSize": {
+    "x": 0.0,
+    "y": 0.0
+   },
+   "_baseNullSize": 10.0
+  }
+ },
+ "groups": [
+  {
+   "textureSetName": "tx_uTex_fl_singlemode_sport_txt_competitionend00_0",
+   "textureSetSize": [
+    512.0,
+    512.0
+   ],
+   "textureSetColorFormat": 0,
+   "textureCombinationType": 3,
+   "elements": [
+    {
+     "name": "img_txt00",
+     "fixName": "img_txt00",
+     "size": [
+      161.0,
+      151.0
+     ],
+     "offset": [
+      80.5,
+      -75.5
+     ],
+     "uvSize": [
+      0.294921875,
+      0.314453125
+     ],
+     "uvOffset": [
+      0.00390625,
+      0.3828125
+     ],
+     "rotated": true,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "img_txt01",
+     "fixName": "img_txt01",
+     "size": [
+      161.0,
+      152.0
+     ],
+     "offset": [
+      80.5,
+      -76.0
+     ],
+     "uvSize": [
+      0.296875,
+      0.314453125
+     ],
+     "uvOffset": [
+      0.33203125,
+      0.681640625
+     ],
+     "rotated": true,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "img_txt02",
+     "fixName": "img_txt02",
+     "size": [
+      166.0,
+      151.0
+     ],
+     "offset": [
+      83.0,
+      -75.5
+     ],
+     "uvSize": [
+      0.32421875,
+      0.294921875
+     ],
+     "uvOffset": [
+      0.00390625,
+      0.701171875
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "img_txt03",
+     "fixName": "img_txt03",
+     "size": [
+      138.0,
+      146.0
+     ],
+     "offset": [
+      69.0,
+      -73.0
+     ],
+     "uvSize": [
+      0.28515625,
+      0.26953125
+     ],
+     "uvOffset": [
+      0.302734375,
+      0.408203125
+     ],
+     "rotated": true,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "name": "tx_uTex_fl_singlemode_sport_txt_competitionend00_0_C",
+   "width": 512,
+   "height": 512,
+   "format": 50,
+   "streamPath": "archive:/CAB-2b11bdb6cb148ec0d8d71568db72f21c/CAB-2b11bdb6cb148ec0d8d71568db72f21c.resS",
+   "streamSize": 118336,
+   "streamOffset": 0
+  }
+ ]
+}

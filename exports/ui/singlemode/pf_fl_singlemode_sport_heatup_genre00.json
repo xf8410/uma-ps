@@ -1,0 +1,220 @@
+{
+ "bundle": "uianimation/flash/singlemode/sport/pf_fl_singlemode_sport_heatup_genre00",
+ "deps": [],
+ "root": {
+  "name": "",
+  "ignoreMargin": 0,
+  "isWriteAlphaChannel": 0,
+  "parameter": {
+   "_baseFrameRate": 30.0,
+   "_baseScreenSize": {
+    "x": 1080.0,
+    "y": 1920.0
+   },
+   "_baseScreenFixSize": {
+    "x": 1080.0,
+    "y": 1920.0
+   },
+   "_baseCameraSize": 1.0,
+   "_fitScreen": 1,
+   "_screenCastType": 1,
+   "_screenReferenceSize": {
+    "x": 0.0,
+    "y": 0.0
+   },
+   "_baseNullSize": 10.0
+  }
+ },
+ "groups": [
+  {
+   "textureSetName": "tx_uTex_fl_singlemode_sport_heatup_genre00_0",
+   "textureSetSize": [
+    1024.0,
+    512.0
+   ],
+   "textureSetColorFormat": 0,
+   "textureCombinationType": 3,
+   "elements": [
+    {
+     "name": "dum_ico_genre00",
+     "fixName": "dum_ico_genre00",
+     "size": [
+      16.0,
+      16.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "uvSize": [
+      0.015625,
+      0.03125
+     ],
+     "uvOffset": [
+      0.7578125,
+      0.49609375
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "ef_ball_glow",
+     "fixName": "ef_ball_glow",
+     "size": [
+      34.0,
+      36.0
+     ],
+     "offset": [
+      17.0,
+      -18.0
+     ],
+     "uvSize": [
+      0.033203125,
+      0.0703125
+     ],
+     "uvOffset": [
+      0.7578125,
+      0.53125
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "uieff_tx_flash_blue01",
+     "fixName": "uieff_tx_flash_blue01",
+     "size": [
+      256.0,
+      256.0
+     ],
+     "offset": [
+      128.0,
+      -128.0
+     ],
+     "uvSize": [
+      0.25,
+      0.5
+     ],
+     "uvOffset": [
+      0.001953125,
+      0.49609375
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "uieff_tx_flash_orange01",
+     "fixName": "uieff_tx_flash_orange01",
+     "size": [
+      256.0,
+      256.0
+     ],
+     "offset": [
+      128.0,
+      -128.0
+     ],
+     "uvSize": [
+      0.25,
+      0.5
+     ],
+     "uvOffset": [
+      0.25390625,
+      0.49609375
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "uieff_tx_flash_red01",
+     "fixName": "uieff_tx_flash_red01",
+     "size": [
+      256.0,
+      256.0
+     ],
+     "offset": [
+      128.0,
+      -128.0
+     ],
+     "uvSize": [
+      0.25,
+      0.5
+     ],
+     "uvOffset": [
+      0.505859375,
+      0.49609375
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "utx_ico_stance_01_l_eff00",
+     "fixName": "utx_ico_stance_01_l_eff00",
+     "size": [
+      200.0,
+      200.0
+     ],
+     "offset": [
+      100.0,
+      -100.0
+     ],
+     "uvSize": [
+      0.1953125,
+      0.390625
+     ],
+     "uvOffset": [
+      0.7578125,
+      0.60546875
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "name": "tx_uTex_fl_singlemode_sport_heatup_genre00_0_C",
+   "width": 1024,
+   "height": 512,
+   "format": 50,
+   "streamPath": "archive:/CAB-5afccbbe27fb52b28b8cffe04305732f/CAB-5afccbbe27fb52b28b8cffe04305732f.resS",
+   "streamSize": 235296,
+   "streamOffset": 0
+  }
+ ]
+}

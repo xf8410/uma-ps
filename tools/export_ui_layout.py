@@ -398,6 +398,11 @@ def export_bundle(meta: sqlite3.Connection, bundle: str) -> dict:
             }
         )
 
+    # 切片表只留渲染要用的参数；完整 motion 数据在 *.motion.json 里，不重复存
+    pkeys = ("_baseFrameRate", "_baseScreenSize", "_baseScreenFixSize", "_baseCameraSize",
+             "_fitScreen", "_screenCastType", "_screenReferenceSize", "_baseNullSize")
+    slim_param = {k: param.get(k) for k in pkeys if param and k in param}
+
     return {
         "bundle": bundle,
         "deps": deps,
@@ -405,7 +410,7 @@ def export_bundle(meta: sqlite3.Connection, bundle: str) -> dict:
             "name": root.get("m_Name"),
             "ignoreMargin": root.get("_ignoreMargin"),
             "isWriteAlphaChannel": root.get("_isWriteAlphaChannel"),
-            "parameter": param,
+            "parameter": slim_param,
         },
         "groups": groups,
         "textures": textures,

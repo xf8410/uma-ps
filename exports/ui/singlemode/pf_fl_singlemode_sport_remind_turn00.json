@@ -1,0 +1,612 @@
+{
+ "bundle": "uianimation/flash/singlemode/sport/pf_fl_singlemode_sport_remind_turn00",
+ "deps": [],
+ "root": {
+  "name": "",
+  "ignoreMargin": 0,
+  "isWriteAlphaChannel": 0,
+  "parameter": {
+   "_baseFrameRate": 30.0,
+   "_baseScreenSize": {
+    "x": 1080.0,
+    "y": 1920.0
+   },
+   "_baseScreenFixSize": {
+    "x": 1080.0,
+    "y": 1920.0
+   },
+   "_baseCameraSize": 1.0,
+   "_fitScreen": 1,
+   "_screenCastType": 1,
+   "_screenReferenceSize": {
+    "x": 0.0,
+    "y": 0.0
+   },
+   "_baseNullSize": 10.0
+  }
+ },
+ "groups": [
+  {
+   "textureSetName": "tx_uTex_fl_singlemode_sport_remind_turn00_0",
+   "textureSetSize": [
+    1024.0,
+    1024.0
+   ],
+   "textureSetColorFormat": 0,
+   "textureCombinationType": 3,
+   "elements": [
+    {
+     "name": "img_base00",
+     "fixName": "img_base00",
+     "size": [
+      720.0,
+      105.0
+     ],
+     "offset": [
+      360.0,
+      -52.5
+     ],
+     "uvSize": [
+      0.703125,
+      0.1025390625
+     ],
+     "uvOffset": [
+      0.001953125,
+      0.8955078125
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "img_base01",
+     "fixName": "img_base01",
+     "size": [
+      720.0,
+      14.0
+     ],
+     "offset": [
+      360.0,
+      -7.0
+     ],
+     "uvSize": [
+      0.013671875,
+      0.703125
+     ],
+     "uvOffset": [
+      0.4794921875,
+      0.1904296875
+     ],
+     "rotated": true,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "img_base02",
+     "fixName": "img_base02",
+     "size": [
+      720.0,
+      42.0
+     ],
+     "offset": [
+      360.0,
+      -21.0
+     ],
+     "uvSize": [
+      0.041015625,
+      0.703125
+     ],
+     "uvOffset": [
+      0.806640625,
+      0.294921875
+     ],
+     "rotated": true,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "img_base_bottom_line00",
+     "fixName": "img_base_bottom_line00",
+     "size": [
+      720.0,
+      36.0
+     ],
+     "offset": [
+      360.0,
+      -18.0
+     ],
+     "uvSize": [
+      0.03515625,
+      0.703125
+     ],
+     "uvOffset": [
+      0.849609375,
+      0.294921875
+     ],
+     "rotated": true,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "img_base_top_line00",
+     "fixName": "img_base_top_line00",
+     "size": [
+      720.0,
+      36.0
+     ],
+     "offset": [
+      360.0,
+      -18.0
+     ],
+     "uvSize": [
+      0.03515625,
+      0.703125
+     ],
+     "uvOffset": [
+      0.88671875,
+      0.294921875
+     ],
+     "rotated": true,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "img_eff_kirakira",
+     "fixName": "img_eff_kirakira",
+     "size": [
+      66.0,
+      74.0
+     ],
+     "offset": [
+      33.0,
+      -37.0
+     ],
+     "uvSize": [
+      0.064453125,
+      0.072265625
+     ],
+     "uvOffset": [
+      0.083984375,
+      0.1083984375
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "img_num0",
+     "fixName": "img_num0",
+     "size": [
+      82.0,
+      94.0
+     ],
+     "offset": [
+      41.0,
+      -47.0
+     ],
+     "uvSize": [
+      0.080078125,
+      0.091796875
+     ],
+     "uvOffset": [
+      0.21875,
+      0.3134765625
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "img_num08",
+     "fixName": "img_num08",
+     "size": [
+      82.0,
+      94.0
+     ],
+     "offset": [
+      41.0,
+      -47.0
+     ],
+     "uvSize": [
+      0.080078125,
+      0.091796875
+     ],
+     "uvOffset": [
+      0.001953125,
+      0.2763671875
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "img_num1",
+     "fixName": "img_num1",
+     "size": [
+      82.0,
+      94.0
+     ],
+     "offset": [
+      41.0,
+      -47.0
+     ],
+     "uvSize": [
+      0.080078125,
+      0.091796875
+     ],
+     "uvOffset": [
+      0.083984375,
+      0.2763671875
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "img_num2",
+     "fixName": "img_num2",
+     "size": [
+      82.0,
+      94.0
+     ],
+     "offset": [
+      41.0,
+      -47.0
+     ],
+     "uvSize": [
+      0.091796875,
+      0.080078125
+     ],
+     "uvOffset": [
+      0.166015625,
+      0.2314453125
+     ],
+     "rotated": true,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "img_num3",
+     "fixName": "img_num3",
+     "size": [
+      82.0,
+      94.0
+     ],
+     "offset": [
+      41.0,
+      -47.0
+     ],
+     "uvSize": [
+      0.080078125,
+      0.091796875
+     ],
+     "uvOffset": [
+      0.001953125,
+      0.1826171875
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "img_num4",
+     "fixName": "img_num4",
+     "size": [
+      82.0,
+      94.0
+     ],
+     "offset": [
+      41.0,
+      -47.0
+     ],
+     "uvSize": [
+      0.080078125,
+      0.091796875
+     ],
+     "uvOffset": [
+      0.083984375,
+      0.1826171875
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "img_num5",
+     "fixName": "img_num5",
+     "size": [
+      82.0,
+      94.0
+     ],
+     "offset": [
+      41.0,
+      -47.0
+     ],
+     "uvSize": [
+      0.080078125,
+      0.091796875
+     ],
+     "uvOffset": [
+      0.259765625,
+      0.2197265625
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "img_num6",
+     "fixName": "img_num6",
+     "size": [
+      82.0,
+      94.0
+     ],
+     "offset": [
+      41.0,
+      -47.0
+     ],
+     "uvSize": [
+      0.091796875,
+      0.080078125
+     ],
+     "uvOffset": [
+      0.30078125,
+      0.3251953125
+     ],
+     "rotated": true,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "img_num7",
+     "fixName": "img_num7",
+     "size": [
+      82.0,
+      94.0
+     ],
+     "offset": [
+      41.0,
+      -47.0
+     ],
+     "uvSize": [
+      0.080078125,
+      0.091796875
+     ],
+     "uvOffset": [
+      0.166015625,
+      0.1376953125
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "img_num9",
+     "fixName": "img_num9",
+     "size": [
+      82.0,
+      94.0
+     ],
+     "offset": [
+      41.0,
+      -47.0
+     ],
+     "uvSize": [
+      0.080078125,
+      0.091796875
+     ],
+     "uvOffset": [
+      0.001953125,
+      0.0888671875
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "img_symbol_fire",
+     "fixName": "img_symbol_fire",
+     "size": [
+      187.0,
+      176.0
+     ],
+     "offset": [
+      93.5,
+      -88.0
+     ],
+     "uvSize": [
+      0.171875,
+      0.1826171875
+     ],
+     "uvOffset": [
+      0.001953125,
+      0.7109375
+     ],
+     "rotated": true,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "img_txt00",
+     "fixName": "img_txt00",
+     "size": [
+      564.0,
+      100.0
+     ],
+     "offset": [
+      282.0,
+      -50.0
+     ],
+     "uvSize": [
+      0.09765625,
+      0.55078125
+     ],
+     "uvOffset": [
+      0.70703125,
+      0.447265625
+     ],
+     "rotated": true,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "img_txt01",
+     "fixName": "img_txt01",
+     "size": [
+      220.0,
+      77.0
+     ],
+     "offset": [
+      110.0,
+      -38.5
+     ],
+     "uvSize": [
+      0.21484375,
+      0.0751953125
+     ],
+     "uvOffset": [
+      0.001953125,
+      0.3701171875
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "obj_triangle_white00",
+     "fixName": "obj_triangle_white00",
+     "size": [
+      265.0,
+      39.0
+     ],
+     "offset": [
+      0.0,
+      0.05000000074505806
+     ],
+     "uvSize": [
+      0.2587890625,
+      0.0380859375
+     ],
+     "uvOffset": [
+      0.21875,
+      0.4072265625
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "name": "tx_uTex_fl_singlemode_sport_remind_turn00_0_C",
+   "width": 1024,
+   "height": 1024,
+   "format": 50,
+   "streamPath": "archive:/CAB-0c567e232a1b6ba78a60c75e1abd3606/CAB-0c567e232a1b6ba78a60c75e1abd3606.resS",
+   "streamSize": 467856,
+   "streamOffset": 0
+  }
+ ]
+}

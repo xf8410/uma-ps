@@ -15,7 +15,7 @@
   "fps": 30.0,
   "atlasFile": "pf_fl_footer_btn_gacha00.json",
   "motionFile": "pf_fl_footer_btn_gacha00.motion.json",
-  "atlasBytes": 361148,
+  "atlasBytes": 32660,
   "motionBytes": 214583
  },
  {
@@ -34,7 +34,7 @@
   "fps": 30.0,
   "atlasFile": "pf_fl_footer_btn_home00.json",
   "motionFile": "pf_fl_footer_btn_home00.motion.json",
-  "atlasBytes": 306803,
+  "atlasBytes": 32659,
   "motionBytes": 186364
  },
  {
@@ -53,7 +53,7 @@
   "fps": 30.0,
   "atlasFile": "pf_fl_footer_btn_race00.json",
   "motionFile": "pf_fl_footer_btn_race00.motion.json",
-  "atlasBytes": 213179,
+  "atlasBytes": 32659,
   "motionBytes": 114665
  },
  {
@@ -72,7 +72,7 @@
   "fps": 30.0,
   "atlasFile": "pf_fl_footer_btn_story00.json",
   "motionFile": "pf_fl_footer_btn_story00.motion.json",
-  "atlasBytes": 658500,
+  "atlasBytes": 32660,
   "motionBytes": 433533
  },
  {
@@ -91,7 +91,7 @@
   "fps": 30.0,
   "atlasFile": "pf_fl_footer_btn_umamusume00.json",
   "motionFile": "pf_fl_footer_btn_umamusume00.motion.json",
-  "atlasBytes": 260182,
+  "atlasBytes": 32664,
   "motionBytes": 155739
  },
  {
@@ -110,7 +110,7 @@
   "fps": 30.0,
   "atlasFile": "pf_fl_footer_landscape_btn00.json",
   "motionFile": "pf_fl_footer_landscape_btn00.motion.json",
-  "atlasBytes": 44627,
+  "atlasBytes": 12373,
   "motionBytes": 21215
  },
  {
@@ -129,7 +129,7 @@
   "fps": 30.0,
   "atlasFile": "pf_fl_footer_landscape_btn01.json",
   "motionFile": "pf_fl_footer_landscape_btn01.motion.json",
-  "atlasBytes": 47870,
+  "atlasBytes": 12373,
   "motionBytes": 23666
  },
  {
@@ -148,7 +148,7 @@
   "fps": 30.0,
   "atlasFile": "pf_fl_footer_landscape_btn02.json",
   "motionFile": "pf_fl_footer_landscape_btn02.motion.json",
-  "atlasBytes": 47051,
+  "atlasBytes": 12373,
   "motionBytes": 23032
  },
  {
@@ -167,7 +167,7 @@
   "fps": 30.0,
   "atlasFile": "pf_fl_footer_landscape_btn03.json",
   "motionFile": "pf_fl_footer_landscape_btn03.motion.json",
-  "atlasBytes": 47831,
+  "atlasBytes": 12373,
   "motionBytes": 23636
  },
  {
@@ -186,7 +186,7 @@
   "fps": 30.0,
   "atlasFile": "pf_fl_footer_landscape_btn04.json",
   "motionFile": "pf_fl_footer_landscape_btn04.motion.json",
-  "atlasBytes": 48037,
+  "atlasBytes": 12373,
   "motionBytes": 23767
  },
  {
@@ -205,7 +205,7 @@
   "fps": 30.0,
   "atlasFile": "pf_fl_footer_landscape_btn05.json",
   "motionFile": "pf_fl_footer_landscape_btn05.motion.json",
-  "atlasBytes": 46926,
+  "atlasBytes": 12373,
   "motionBytes": 22929
  },
  {
@@ -224,7 +224,7 @@
   "fps": 30.0,
   "atlasFile": "pf_fl_footer_landscape_btn06.json",
   "motionFile": "pf_fl_footer_landscape_btn06.motion.json",
-  "atlasBytes": 47139,
+  "atlasBytes": 12373,
   "motionBytes": 23076
  }
 ]

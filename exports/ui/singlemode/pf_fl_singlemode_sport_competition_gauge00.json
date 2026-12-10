@@ -1,0 +1,668 @@
+{
+ "bundle": "uianimation/flash/singlemode/sport/pf_fl_singlemode_sport_competition_gauge00",
+ "deps": [],
+ "root": {
+  "name": "",
+  "ignoreMargin": 0,
+  "isWriteAlphaChannel": 0,
+  "parameter": {
+   "_baseFrameRate": 30.0,
+   "_baseScreenSize": {
+    "x": 1080.0,
+    "y": 2340.0
+   },
+   "_baseScreenFixSize": {
+    "x": 1080.0,
+    "y": 1920.0
+   },
+   "_baseCameraSize": 1.0,
+   "_fitScreen": 1,
+   "_screenCastType": 1,
+   "_screenReferenceSize": {
+    "x": 0.0,
+    "y": 0.0
+   },
+   "_baseNullSize": 10.0
+  }
+ },
+ "groups": [
+  {
+   "textureSetName": "tx_uTex_fl_singlemode_sport_competition_gauge00_0",
+   "textureSetSize": [
+    1024.0,
+    1024.0
+   ],
+   "textureSetColorFormat": 0,
+   "textureCombinationType": 3,
+   "elements": [
+    {
+     "name": "uieff_tx_flash_orange01",
+     "fixName": "uieff_tx_flash_orange01",
+     "size": [
+      256.0,
+      256.0
+     ],
+     "offset": [
+      128.0,
+      -128.0
+     ],
+     "uvSize": [
+      0.25,
+      0.25
+     ],
+     "uvOffset": [
+      0.001953125,
+      0.748046875
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "uieff_tx_flash_orange02",
+     "fixName": "uieff_tx_flash_orange02",
+     "size": [
+      256.0,
+      256.0
+     ],
+     "offset": [
+      128.0,
+      -128.0
+     ],
+     "uvSize": [
+      0.25,
+      0.25
+     ],
+     "uvOffset": [
+      0.001953125,
+      0.49609375
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "uieff_tx_ring01",
+     "fixName": "uieff_tx_ring01",
+     "size": [
+      256.0,
+      256.0
+     ],
+     "offset": [
+      128.0,
+      -128.0
+     ],
+     "uvSize": [
+      0.25,
+      0.25
+     ],
+     "uvOffset": [
+      0.001953125,
+      0.244140625
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "uitx_gauge_01",
+     "fixName": "uitx_gauge_01",
+     "size": [
+      40.0,
+      30.0
+     ],
+     "offset": [
+      20.0,
+      -15.0
+     ],
+     "uvSize": [
+      0.029296875,
+      0.0390625
+     ],
+     "uvOffset": [
+      0.4189453125,
+      0.6376953125
+     ],
+     "rotated": true,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "uitx_gauge_02",
+     "fixName": "uitx_gauge_02",
+     "size": [
+      48.0,
+      29.0
+     ],
+     "offset": [
+      24.0,
+      -14.5
+     ],
+     "uvSize": [
+      0.0283203125,
+      0.046875
+     ],
+     "uvOffset": [
+      0.4501953125,
+      0.791015625
+     ],
+     "rotated": true,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "uitx_gauge_03",
+     "fixName": "uitx_gauge_03",
+     "size": [
+      38.0,
+      30.0
+     ],
+     "offset": [
+      19.0,
+      -15.0
+     ],
+     "uvSize": [
+      0.029296875,
+      0.037109375
+     ],
+     "uvOffset": [
+      0.4501953125,
+      0.6396484375
+     ],
+     "rotated": true,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "uitx_gauge_04",
+     "fixName": "uitx_gauge_04",
+     "size": [
+      43.0,
+      31.0
+     ],
+     "offset": [
+      21.5,
+      -15.5
+     ],
+     "uvSize": [
+      0.0302734375,
+      0.0419921875
+     ],
+     "uvOffset": [
+      0.4189453125,
+      0.6787109375
+     ],
+     "rotated": true,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "uitx_gauge_05",
+     "fixName": "uitx_gauge_05",
+     "size": [
+      46.0,
+      35.0
+     ],
+     "offset": [
+      23.0,
+      -17.5
+     ],
+     "uvSize": [
+      0.0341796875,
+      0.044921875
+     ],
+     "uvOffset": [
+      0.4189453125,
+      0.72265625
+     ],
+     "rotated": true,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "uitx_gauge_06",
+     "fixName": "uitx_gauge_06",
+     "size": [
+      56.0,
+      67.0
+     ],
+     "offset": [
+      28.0,
+      -33.5
+     ],
+     "uvSize": [
+      0.0546875,
+      0.0654296875
+     ],
+     "uvOffset": [
+      0.361328125,
+      0.5693359375
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "uitx_kira00",
+     "fixName": "uitx_kira00",
+     "size": [
+      54.0,
+      56.0
+     ],
+     "offset": [
+      27.0,
+      -28.0
+     ],
+     "uvSize": [
+      0.052734375,
+      0.0546875
+     ],
+     "uvOffset": [
+      0.361328125,
+      0.4521484375
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "uitx_kira01",
+     "fixName": "uitx_kira01",
+     "size": [
+      57.0,
+      57.0
+     ],
+     "offset": [
+      28.5,
+      -28.5
+     ],
+     "uvSize": [
+      0.0556640625,
+      0.0556640625
+     ],
+     "uvOffset": [
+      0.41796875,
+      0.5791015625
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "uitx_kira02",
+     "fixName": "uitx_kira02",
+     "size": [
+      60.0,
+      60.0
+     ],
+     "offset": [
+      30.0,
+      -30.0
+     ],
+     "uvSize": [
+      0.05859375,
+      0.05859375
+     ],
+     "uvOffset": [
+      0.361328125,
+      0.5087890625
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "uitx_logo_competition_end00",
+     "fixName": "uitx_logo_competition_end00",
+     "size": [
+      206.0,
+      167.0
+     ],
+     "offset": [
+      103.0,
+      -83.5
+     ],
+     "uvSize": [
+      0.1630859375,
+      0.201171875
+     ],
+     "uvOffset": [
+      0.25390625,
+      0.63671875
+     ],
+     "rotated": true,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "uitx_txt_comptition_txt00",
+     "fixName": "uitx_txt_comptition_txt00",
+     "size": [
+      173.0,
+      36.0
+     ],
+     "offset": [
+      86.5,
+      -18.0
+     ],
+     "uvSize": [
+      0.03515625,
+      0.1689453125
+     ],
+     "uvOffset": [
+      0.357421875,
+      0.2548828125
+     ],
+     "rotated": true,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "uitx_txt_daiseikyou00",
+     "fixName": "uitx_txt_daiseikyou00",
+     "size": [
+      214.0,
+      108.0
+     ],
+     "offset": [
+      107.0,
+      -54.0
+     ],
+     "uvSize": [
+      0.10546875,
+      0.208984375
+     ],
+     "uvOffset": [
+      0.25390625,
+      0.42578125
+     ],
+     "rotated": true,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "uitx_txt_daiseikyou01",
+     "fixName": "uitx_txt_daiseikyou01",
+     "size": [
+      178.0,
+      104.0
+     ],
+     "offset": [
+      89.0,
+      -52.0
+     ],
+     "uvSize": [
+      0.1015625,
+      0.173828125
+     ],
+     "uvOffset": [
+      0.25390625,
+      0.25
+     ],
+     "rotated": true,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "uitx_txt_daiseikyou02",
+     "fixName": "uitx_txt_daiseikyou02",
+     "size": [
+      178.0,
+      104.0
+     ],
+     "offset": [
+      89.0,
+      -52.0
+     ],
+     "uvSize": [
+      0.1015625,
+      0.173828125
+     ],
+     "uvOffset": [
+      0.34375,
+      0.07421875
+     ],
+     "rotated": true,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "uitx_txt_daiseikyou_base00",
+     "fixName": "uitx_txt_daiseikyou_base00",
+     "size": [
+      230.0,
+      173.0
+     ],
+     "offset": [
+      115.0,
+      -86.5
+     ],
+     "uvSize": [
+      0.1689453125,
+      0.224609375
+     ],
+     "uvOffset": [
+      0.001953125,
+      0.017578125
+     ],
+     "rotated": true,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "uitx_txt_daiseikyou_base01",
+     "fixName": "uitx_txt_daiseikyou_base01",
+     "size": [
+      236.0,
+      162.0
+     ],
+     "offset": [
+      118.0,
+      -81.0
+     ],
+     "uvSize": [
+      0.23046875,
+      0.158203125
+     ],
+     "uvOffset": [
+      0.25390625,
+      0.83984375
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "uitx_txt_gauge_base00",
+     "fixName": "uitx_txt_gauge_base00",
+     "size": [
+      215.0,
+      70.0
+     ],
+     "offset": [
+      107.5,
+      -35.0
+     ],
+     "uvSize": [
+      0.2099609375,
+      0.068359375
+     ],
+     "uvOffset": [
+      0.34375,
+      0.00390625
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "uitx_txt_max00",
+     "fixName": "uitx_txt_max00",
+     "size": [
+      70.0,
+      30.0
+     ],
+     "offset": [
+      35.0,
+      -15.0
+     ],
+     "uvSize": [
+      0.029296875,
+      0.068359375
+     ],
+     "uvOffset": [
+      0.4189453125,
+      0.76953125
+     ],
+     "rotated": true,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "uitx_txt_mazumazu_base00",
+     "fixName": "uitx_txt_mazumazu_base00",
+     "size": [
+      230.0,
+      173.0
+     ],
+     "offset": [
+      115.0,
+      -86.5
+     ],
+     "uvSize": [
+      0.1689453125,
+      0.224609375
+     ],
+     "uvOffset": [
+      0.1728515625,
+      0.017578125
+     ],
+     "rotated": true,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "name": "tx_uTex_fl_singlemode_sport_competition_gauge00_0_C",
+   "width": 1024,
+   "height": 1024,
+   "format": 50,
+   "streamPath": "archive:/CAB-e549a1d60ac4591bce38d702902eda21/CAB-e549a1d60ac4591bce38d702902eda21.resS",
+   "streamSize": 467856,
+   "streamOffset": 0
+  }
+ ]
+}

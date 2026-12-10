@@ -15,7 +15,7 @@
   "fps": 30.0,
   "atlasFile": "pf_fl_cmn_animation_frame00.json",
   "motionFile": "pf_fl_cmn_animation_frame00.motion.json",
-  "atlasBytes": 218153,
+  "atlasBytes": 6640,
   "motionBytes": 134398
  },
  {
@@ -34,7 +34,7 @@
   "fps": 30.0,
   "atlasFile": "pf_fl_cmn_autobutton00.json",
   "motionFile": "pf_fl_cmn_autobutton00.motion.json",
-  "atlasBytes": 47773,
+  "atlasBytes": 10160,
   "motionBytes": 25263
  },
  {
@@ -53,7 +53,7 @@
   "fps": 30.0,
   "atlasFile": "pf_fl_cmn_badge00.json",
   "motionFile": "pf_fl_cmn_badge00.motion.json",
-  "atlasBytes": 34907,
+  "atlasBytes": 2980,
   "motionBytes": 19856
  },
  {
@@ -72,7 +72,7 @@
   "fps": 30.0,
   "atlasFile": "pf_fl_cmn_color_ribbonbase00.json",
   "motionFile": "pf_fl_cmn_color_ribbonbase00.motion.json",
-  "atlasBytes": 40861,
+  "atlasBytes": 2285,
   "motionBytes": 25093
  },
  {
@@ -91,7 +91,7 @@
   "fps": 30.0,
   "atlasFile": "pf_fl_cmn_eff_icon_strong_star00.json",
   "motionFile": "pf_fl_cmn_eff_icon_strong_star00.motion.json",
-  "atlasBytes": 21468,
+  "atlasBytes": 2639,
   "motionBytes": 11603
  },
  {
@@ -110,7 +110,7 @@
   "fps": 30.0,
   "atlasFile": "pf_fl_cmn_get_honor00.json",
   "motionFile": "pf_fl_cmn_get_honor00.motion.json",
-  "atlasBytes": 107233,
+  "atlasBytes": 706,
   "motionBytes": 74336
  },
  {
@@ -129,7 +129,7 @@
   "fps": 30.0,
   "atlasFile": "pf_fl_cmn_get_honor01.json",
   "motionFile": "pf_fl_cmn_get_honor01.motion.json",
-  "atlasBytes": 188685,
+  "atlasBytes": 706,
   "motionBytes": 132405
  },
  {
@@ -148,7 +148,7 @@
   "fps": 30.0,
   "atlasFile": "pf_fl_cmn_get_stamp01.json",
   "motionFile": "pf_fl_cmn_get_stamp01.motion.json",
-  "atlasBytes": 15159,
+  "atlasBytes": 1351,
   "motionBytes": 9035
  },
  {
@@ -167,7 +167,7 @@
   "fps": 30.0,
   "atlasFile": "pf_fl_cmn_header_title00.json",
   "motionFile": "pf_fl_cmn_header_title00.motion.json",
-  "atlasBytes": 35224,
+  "atlasBytes": 1813,
   "motionBytes": 19963
  },
  {
@@ -186,7 +186,7 @@
   "fps": 30.0,
   "atlasFile": "pf_fl_cmn_icon_max00.json",
   "motionFile": "pf_fl_cmn_icon_max00.motion.json",
-  "atlasBytes": 9919,
+  "atlasBytes": 1370,
   "motionBytes": 5605
  },
  {
@@ -205,7 +205,7 @@
   "fps": 30.0,
   "atlasFile": "pf_fl_cmn_icon_mvp00.json",
   "motionFile": "pf_fl_cmn_icon_mvp00.motion.json",
-  "atlasBytes": 62020,
+  "atlasBytes": 3425,
   "motionBytes": 39972
  },
  {
@@ -224,7 +224,7 @@
   "fps": 30.0,
   "atlasFile": "pf_fl_cmn_icon_new00.json",
   "motionFile": "pf_fl_cmn_icon_new00.motion.json",
-  "atlasBytes": 73214,
+  "atlasBytes": 1739,
   "motionBytes": 51094
  },
  {
@@ -243,7 +243,7 @@
   "fps": 30.0,
   "atlasFile": "pf_fl_cmn_icon_next00.json",
   "motionFile": "pf_fl_cmn_icon_next00.motion.json",
-  "atlasBytes": 21655,
+  "atlasBytes": 1374,
   "motionBytes": 12281
  },
  {
@@ -262,7 +262,7 @@
   "fps": 30.0,
   "atlasFile": "pf_fl_cmn_icon_reload00.json",
   "motionFile": "pf_fl_cmn_icon_reload00.motion.json",
-  "atlasBytes": 28859,
+  "atlasBytes": 1836,
   "motionBytes": 18866
  },
  {
@@ -281,7 +281,7 @@
   "fps": 30.0,
   "atlasFile": "pf_fl_cmn_itemopen00.json",
   "motionFile": "pf_fl_cmn_itemopen00.motion.json",
-  "atlasBytes": 112197,
+  "atlasBytes": 7253,
   "motionBytes": 65431
  },
  {
@@ -300,7 +300,7 @@
   "fps": 30.0,
   "atlasFile": "pf_fl_cmn_lovepoint_heart00.json",
   "motionFile": "pf_fl_cmn_lovepoint_heart00.motion.json",
-  "atlasBytes": 69685,
+  "atlasBytes": 3828,
   "motionBytes": 45079
  },
  {
@@ -319,7 +319,7 @@
   "fps": 30.0,
   "atlasFile": "pf_fl_cmn_presentbox00.json",
   "motionFile": "pf_fl_cmn_presentbox00.motion.json",
-  "atlasBytes": 3448994,
+  "atlasBytes": 26759,
   "motionBytes": 2503366
  },
  {
@@ -338,7 +338,7 @@
   "fps": 30.0,
   "atlasFile": "pf_fl_cmn_selectballoon00.json",
   "motionFile": "pf_fl_cmn_selectballoon00.motion.json",
-  "atlasBytes": 66540,
+  "atlasBytes": 2121,
   "motionBytes": 43538
  },
  {
@@ -357,7 +357,7 @@
   "fps": 30.0,
   "atlasFile": "pf_fl_cmn_txt_clear00.json",
   "motionFile": "pf_fl_cmn_txt_clear00.motion.json",
-  "atlasBytes": 627106,
+  "atlasBytes": 5221,
   "motionBytes": 470794
  },
  {
@@ -376,7 +376,7 @@
   "fps": 30.0,
   "atlasFile": "pf_fl_cmn_txt_event_reward00.json",
   "motionFile": "pf_fl_cmn_txt_event_reward00.motion.json",
-  "atlasBytes": 22664,
+  "atlasBytes": 1431,
   "motionBytes": 15293
  },
  {
@@ -395,7 +395,7 @@
   "fps": 30.0,
   "atlasFile": "pf_fl_cmn_txt_get00.json",
   "motionFile": "pf_fl_cmn_txt_get00.motion.json",
-  "atlasBytes": 15241,
+  "atlasBytes": 1384,
   "motionBytes": 8999
  },
  {
@@ -414,7 +414,7 @@
   "fps": 30.0,
   "atlasFile": "pf_fl_cmn_txt_raceresult00.json",
   "motionFile": "pf_fl_cmn_txt_raceresult00.motion.json",
-  "atlasBytes": 764112,
+  "atlasBytes": 8256,
   "motionBytes": 567443
  },
  {
@@ -433,7 +433,7 @@
   "fps": 30.0,
   "atlasFile": "pf_fl_cmn_txt_raceresult01.json",
   "motionFile": "pf_fl_cmn_txt_raceresult01.motion.json",
-  "atlasBytes": 112012,
+  "atlasBytes": 8256,
   "motionBytes": 66443
  }
 ]

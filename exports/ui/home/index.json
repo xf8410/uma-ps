@@ -15,7 +15,7 @@
   "fps": 30.0,
   "atlasFile": "pf_fl_home_header00.json",
   "motionFile": "pf_fl_home_header00.motion.json",
-  "atlasBytes": 92679,
+  "atlasBytes": 3008,
   "motionBytes": 57324
  },
  {
@@ -34,7 +34,7 @@
   "fps": 30.0,
   "atlasFile": "pf_fl_home_jukebox_btn_nice00.json",
   "motionFile": "pf_fl_home_jukebox_btn_nice00.motion.json",
-  "atlasBytes": 89473,
+  "atlasBytes": 3004,
   "motionBytes": 58473
  },
  {
@@ -53,7 +53,7 @@
   "fps": 30.0,
   "atlasFile": "pf_fl_home_ribbon_specialshop_btn00.json",
   "motionFile": "pf_fl_home_ribbon_specialshop_btn00.motion.json",
-  "atlasBytes": 32150,
+  "atlasBytes": 2505,
   "motionBytes": 16791
  },
  {
@@ -72,7 +72,7 @@
   "fps": 30.0,
   "atlasFile": "pf_fl_home_ribbon_specialshop_btn01.json",
   "motionFile": "pf_fl_home_ribbon_specialshop_btn01.motion.json",
-  "atlasBytes": 26890,
+  "atlasBytes": 1967,
   "motionBytes": 14374
  },
  {
@@ -91,7 +91,7 @@
   "fps": 30.0,
   "atlasFile": "pf_fl_home_ribbon_specialshop_btn02.json",
   "motionFile": "pf_fl_home_ribbon_specialshop_btn02.motion.json",
-  "atlasBytes": 26902,
+  "atlasBytes": 1967,
   "motionBytes": 14386
  },
  {
@@ -110,7 +110,7 @@
   "fps": 30.0,
   "atlasFile": "pf_fl_login_logo_30220.json",
   "motionFile": "pf_fl_login_logo_30220.motion.json",
-  "atlasBytes": 477643,
+  "atlasBytes": 8488,
   "motionBytes": 330138
  }
 ]

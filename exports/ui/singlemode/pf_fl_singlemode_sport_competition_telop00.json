@@ -1,0 +1,416 @@
+{
+ "bundle": "uianimation/flash/singlemode/sport/pf_fl_singlemode_sport_competition_telop00",
+ "deps": [],
+ "root": {
+  "name": "",
+  "ignoreMargin": 0,
+  "isWriteAlphaChannel": 0,
+  "parameter": {
+   "_baseFrameRate": 30.0,
+   "_baseScreenSize": {
+    "x": 1080.0,
+    "y": 1920.0
+   },
+   "_baseScreenFixSize": {
+    "x": 1080.0,
+    "y": 1920.0
+   },
+   "_baseCameraSize": 1.0,
+   "_fitScreen": 1,
+   "_screenCastType": 1,
+   "_screenReferenceSize": {
+    "x": 0.0,
+    "y": 0.0
+   },
+   "_baseNullSize": 10.0
+  }
+ },
+ "groups": [
+  {
+   "textureSetName": "tx_uTex_fl_singlemode_sport_competition_telop00_0",
+   "textureSetSize": [
+    1024.0,
+    1024.0
+   ],
+   "textureSetColorFormat": 0,
+   "textureCombinationType": 3,
+   "elements": [
+    {
+     "name": "mask",
+     "fixName": "mask",
+     "size": [
+      20.0,
+      20.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "uvSize": [
+      0.01953125,
+      0.01953125
+     ],
+     "uvOffset": [
+      0.001953125,
+      0.3984375
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "telop_light",
+     "fixName": "telop_light",
+     "size": [
+      900.0,
+      75.0
+     ],
+     "offset": [
+      450.0,
+      -37.5
+     ],
+     "uvSize": [
+      0.87890625,
+      0.0732421875
+     ],
+     "uvOffset": [
+      0.001953125,
+      0.9248046875
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "uitx_sport_competition_genre01",
+     "fixName": "uitx_sport_competition_genre01",
+     "size": [
+      704.0,
+      72.0
+     ],
+     "offset": [
+      352.0,
+      -36.0
+     ],
+     "uvSize": [
+      0.6875,
+      0.0703125
+     ],
+     "uvOffset": [
+      0.001953125,
+      0.8525390625
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "uitx_sport_competition_genre02",
+     "fixName": "uitx_sport_competition_genre02",
+     "size": [
+      704.0,
+      72.0
+     ],
+     "offset": [
+      352.0,
+      -36.0
+     ],
+     "uvSize": [
+      0.6875,
+      0.0703125
+     ],
+     "uvOffset": [
+      0.001953125,
+      0.7802734375
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "uitx_sport_competition_genre03",
+     "fixName": "uitx_sport_competition_genre03",
+     "size": [
+      704.0,
+      72.0
+     ],
+     "offset": [
+      352.0,
+      -36.0
+     ],
+     "uvSize": [
+      0.6875,
+      0.0703125
+     ],
+     "uvOffset": [
+      0.001953125,
+      0.7080078125
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "uitx_sport_competition_top00",
+     "fixName": "uitx_sport_competition_top00",
+     "size": [
+      258.0,
+      49.0
+     ],
+     "offset": [
+      129.0,
+      -24.5
+     ],
+     "uvSize": [
+      0.0478515625,
+      0.251953125
+     ],
+     "uvOffset": [
+      0.5244140625,
+      0.4541015625
+     ],
+     "rotated": true,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "uitx_sport_competition_top01",
+     "fixName": "uitx_sport_competition_top01",
+     "size": [
+      141.0,
+      61.0
+     ],
+     "offset": [
+      70.5,
+      -30.5
+     ],
+     "uvSize": [
+      0.1376953125,
+      0.0595703125
+     ],
+     "uvOffset": [
+      0.69140625,
+      0.86328125
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "uitx_sport_competition_top02",
+     "fixName": "uitx_sport_competition_top02",
+     "size": [
+      56.0,
+      55.0
+     ],
+     "offset": [
+      28.0,
+      -27.5
+     ],
+     "uvSize": [
+      0.0546875,
+      0.0537109375
+     ],
+     "uvOffset": [
+      0.8828125,
+      0.9443359375
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "uitx_sport_competition_txt00",
+     "fixName": "uitx_sport_competition_txt00",
+     "size": [
+      533.0,
+      57.0
+     ],
+     "offset": [
+      266.5,
+      -28.5
+     ],
+     "uvSize": [
+      0.5205078125,
+      0.0556640625
+     ],
+     "uvOffset": [
+      0.001953125,
+      0.650390625
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "uitx_sport_competition_txt01",
+     "fixName": "uitx_sport_competition_txt01",
+     "size": [
+      533.0,
+      57.0
+     ],
+     "offset": [
+      266.5,
+      -28.5
+     ],
+     "uvSize": [
+      0.5205078125,
+      0.0556640625
+     ],
+     "uvOffset": [
+      0.001953125,
+      0.5927734375
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "uitx_sport_competition_txt02",
+     "fixName": "uitx_sport_competition_txt02",
+     "size": [
+      533.0,
+      57.0
+     ],
+     "offset": [
+      266.5,
+      -28.5
+     ],
+     "uvSize": [
+      0.5205078125,
+      0.0556640625
+     ],
+     "uvOffset": [
+      0.001953125,
+      0.53515625
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "uitx_sport_competition_txt03",
+     "fixName": "uitx_sport_competition_txt03",
+     "size": [
+      533.0,
+      57.0
+     ],
+     "offset": [
+      266.5,
+      -28.5
+     ],
+     "uvSize": [
+      0.5205078125,
+      0.0556640625
+     ],
+     "uvOffset": [
+      0.001953125,
+      0.4775390625
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "uitx_sport_competition_txt04",
+     "fixName": "uitx_sport_competition_txt04",
+     "size": [
+      533.0,
+      57.0
+     ],
+     "offset": [
+      266.5,
+      -28.5
+     ],
+     "uvSize": [
+      0.5205078125,
+      0.0556640625
+     ],
+     "uvOffset": [
+      0.001953125,
+      0.419921875
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "name": "tx_uTex_fl_singlemode_sport_competition_telop00_0_C",
+   "width": 1024,
+   "height": 1024,
+   "format": 50,
+   "streamPath": "archive:/CAB-813f0c3cd4aa3550e9715e4fd1c5bc1c/CAB-813f0c3cd4aa3550e9715e4fd1c5bc1c.resS",
+   "streamSize": 467856,
+   "streamOffset": 0
+  }
+ ]
+}

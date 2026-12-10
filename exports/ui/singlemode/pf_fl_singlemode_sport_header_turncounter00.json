@@ -1,0 +1,192 @@
+{
+ "bundle": "uianimation/flash/singlemode/sport/pf_fl_singlemode_sport_header_turncounter00",
+ "deps": [],
+ "root": {
+  "name": "",
+  "ignoreMargin": 0,
+  "isWriteAlphaChannel": 0,
+  "parameter": {
+   "_baseFrameRate": 30.0,
+   "_baseScreenSize": {
+    "x": 1080.0,
+    "y": 1920.0
+   },
+   "_baseScreenFixSize": {
+    "x": 1080.0,
+    "y": 1920.0
+   },
+   "_baseCameraSize": 1.0,
+   "_fitScreen": 1,
+   "_screenCastType": 1,
+   "_screenReferenceSize": {
+    "x": 0.0,
+    "y": 0.0
+   },
+   "_baseNullSize": 10.0
+  }
+ },
+ "groups": [
+  {
+   "textureSetName": "tx_uTex_fl_singlemode_sport_header_turncounter00_0",
+   "textureSetSize": [
+    512.0,
+    256.0
+   ],
+   "textureSetColorFormat": 0,
+   "textureCombinationType": 3,
+   "elements": [
+    {
+     "name": "eff_lig_counter00",
+     "fixName": "eff_lig_counter00",
+     "size": [
+      196.0,
+      75.0
+     ],
+     "offset": [
+      0.25,
+      0.125
+     ],
+     "uvSize": [
+      0.146484375,
+      0.765625
+     ],
+     "uvOffset": [
+      0.80859375,
+      0.2265625
+     ],
+     "rotated": true,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "txt_honban-1",
+     "fixName": "txt_honban-1",
+     "size": [
+      160.0,
+      77.0
+     ],
+     "offset": [
+      80.0,
+      -38.5
+     ],
+     "uvSize": [
+      0.3125,
+      0.30078125
+     ],
+     "uvOffset": [
+      0.40625,
+      0.3359375
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "txt_shuryo-1",
+     "fixName": "txt_shuryo-1",
+     "size": [
+      155.0,
+      76.0
+     ],
+     "offset": [
+      77.5,
+      -38.0
+     ],
+     "uvSize": [
+      0.302734375,
+      0.296875
+     ],
+     "uvOffset": [
+      0.00390625,
+      0.17578125
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "utx_base_liveturn",
+     "fixName": "utx_base_liveturn",
+     "size": [
+      204.0,
+      89.0
+     ],
+     "offset": [
+      102.0,
+      -44.5
+     ],
+     "uvSize": [
+      0.3984375,
+      0.34765625
+     ],
+     "uvOffset": [
+      0.40625,
+      0.64453125
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "utx_base_turncounter-1",
+     "fixName": "utx_base_turncounter-1",
+     "size": [
+      204.0,
+      131.0
+     ],
+     "offset": [
+      102.0,
+      -65.5
+     ],
+     "uvSize": [
+      0.3984375,
+      0.51171875
+     ],
+     "uvOffset": [
+      0.00390625,
+      0.48046875
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "name": "tx_uTex_fl_singlemode_sport_header_turncounter00_0_C",
+   "width": 512,
+   "height": 256,
+   "format": 50,
+   "streamPath": "archive:/CAB-1f1ecbb8f5767bbe8c8e089108917941/CAB-1f1ecbb8f5767bbe8c8e089108917941.resS",
+   "streamSize": 59168,
+   "streamOffset": 0
+  }
+ ]
+}

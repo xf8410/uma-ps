@@ -1,0 +1,108 @@
+{
+ "bundle": "uianimation/flash/singlemode/sport/pf_fl_singlemode_sport_badge_knack00",
+ "deps": [],
+ "root": {
+  "name": "",
+  "ignoreMargin": 0,
+  "isWriteAlphaChannel": 0,
+  "parameter": {
+   "_baseFrameRate": 30.0,
+   "_baseScreenSize": {
+    "x": 1080.0,
+    "y": 1920.0
+   },
+   "_baseScreenFixSize": {
+    "x": 1080.0,
+    "y": 1920.0
+   },
+   "_baseCameraSize": 1.0,
+   "_fitScreen": 1,
+   "_screenCastType": 1,
+   "_screenReferenceSize": {
+    "x": 0.0,
+    "y": 0.0
+   },
+   "_baseNullSize": 10.0
+  }
+ },
+ "groups": [
+  {
+   "textureSetName": "tx_uTex_fl_singlemode_sport_badge_knack00_0",
+   "textureSetSize": [
+    256.0,
+    128.0
+   ],
+   "textureSetColorFormat": 0,
+   "textureCombinationType": 3,
+   "elements": [
+    {
+     "name": "utx_base_extra00_add03",
+     "fixName": "utx_base_extra00_add03",
+     "size": [
+      70.0,
+      70.0
+     ],
+     "offset": [
+      35.0,
+      -35.0
+     ],
+     "uvSize": [
+      0.2734375,
+      0.546875
+     ],
+     "uvOffset": [
+      0.33203125,
+      0.4375
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "utx_obj_knack00",
+     "fixName": "utx_obj_knack00",
+     "size": [
+      76.0,
+      81.0
+     ],
+     "offset": [
+      38.0,
+      -40.5
+     ],
+     "uvSize": [
+      0.31640625,
+      0.59375
+     ],
+     "uvOffset": [
+      0.0078125,
+      0.390625
+     ],
+     "rotated": true,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "name": "tx_uTex_fl_singlemode_sport_badge_knack00_0_C",
+   "width": 256,
+   "height": 128,
+   "format": 50,
+   "streamPath": "archive:/CAB-cb072710f777ad50d6a5e292594ac920/CAB-cb072710f777ad50d6a5e292594ac920.resS",
+   "streamSize": 15136,
+   "streamOffset": 0
+  }
+ ]
+}
