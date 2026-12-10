@@ -168,7 +168,104 @@ python3 tools/render_ui_preview.py ... --time 0.20 --dump --out /tmp/x.png
 
 ---
 
-## 八、复现清单
+## 八、跨 bundle 图集：`d` 列是依赖表
+
+**45% 的 `uianimation/*` bundle 自己不存图集**，`AnRoot._meshParameterGroup._meshParameterList[0].m_FileID = 1`
+指向外部文件。不处理这一层，footer 的 5 个按钮全是「0 切片」。
+
+meta 表 `a` 的 **`d` 列**就是依赖资源名，**分号分隔**：
+
+```
+uianimation/flash/footer/pf_fl_footer_btn_home00
+  d = sourceresources/flash/footer/fl_footer_btn00/meshparameter/as_umeshparam_fl_footer_btn00
+```
+
+顺 `d` 列取回依赖 bundle，里面有完整的 `AnMeshParameter`：
+
+```
+as_umeshparam_fl_footer_btn00
+  _textureSetName = tx_uTex_fl_footer_btn00_0
+  _textureSetSize = 1024 x 1024
+  _meshInfoParameterList = 77 个切片（5 个按钮共用）
+  第一个切片 base_home_off00  312x134  uv(0.0020, 0.8672)
+```
+
+解析规则：
+
+| `m_FileID` | 含义 |
+|---|---|
+| 0 | 当前 bundle |
+| 1..n | `d` 列第 `n-1` 个依赖（`split(";")`） |
+
+`_parameter`（AnRootParameter）也可能在依赖里，例如
+`pf_fl_home_ribbon_specialshop_btn00` 的 `d` 有两个：
+`as_umeshparam_...;as_uparam_...`，参数在第二个。
+
+`_textureNameList` 里的贴图名和 `_textureSetName` 前缀一致，但 `Texture2D.m_Name` 会带 `_C` 后缀
+（`tx_uTex_fl_footer_btn00_0_C`），比对时要忽略。
+
+---
+
+## 九、ASTC 原始数据提取
+
+```bash
+python3 tools/export_ui_layout.py --meta meta-plain.db \
+    --bundle uianimation/flash/footer/pf_fl_footer_btn_home00 \
+    --out /tmp/f.json --extract-astc /tmp/astc
+#   resS 来自 as_umeshparam_fl_footer_btn00
+#   ASTC tx_uTex_fl_footer_btn00_0_C.astc 1024x1024 467856B OK
+```
+
+要点：
+
+- `.resS` 可能只在**依赖 bundle** 里，要顺着 `d` 列找
+- `m_StreamData.offset` 可以是 **0**（合法值），不能用 `if not offset` 判断
+- 校验：`ceil(w/6) * ceil(h/6) * 16 == size`
+  1024×1024 = 467,856 / 2048×1024 = 935,712 / 1024×512 = 235,296
+
+---
+
+## 十、批量导出
+
+```bash
+# 按前缀扫 meta，逐 bundle 出切片表 + motion 树 + 索引
+python3 tools/export_ui_batch.py --meta meta-plain.db \
+    --prefix uianimation/flash/home \
+    --prefix uianimation/flash/footer \
+    --prefix uianimation/flash/common \
+    --prefix uianimation/flash/singlemode/sport \
+    --out exports/ui
+
+# 只看清单
+python3 tools/export_ui_batch.py --meta meta-plain.db --prefix uianimation/flash/race --list
+```
+
+输出：
+
+```
+exports/ui/<scene>/<name>.json          切片表（51KB 量级）
+exports/ui/<scene>/<name>.motion.json   motion 树（0.5MB 量级）
+exports/ui/<scene>/index.json           场景索引
+exports/ui/index.json                   全场景合并索引
+```
+
+已导出 **66 个界面，0 失败**：
+
+| 场景 | 数量 | 说明 |
+|---|---|---|
+| `home` | 6 | 主页 header / logo / 特殊商店缎带 |
+| `footer` | 12 | 底部 5 个导航按钮 + 7 个横屏按钮，共用 77 切片图集 |
+| `common` | 23 | 通用组件：徽章 / 自动按钮 / 礼盒 / 新标记 / MVP / 爱心… |
+| `singlemode/sport` | 25 | 育成剧本：训练菜单 / 比赛计量表 / 比赛高亮 / 事件建议 / 排名提升 / 回合计数 / 额外参数 / 训练结果 |
+
+单界面最大：`pf_fl_singlemode_sport_training_statusbox00`（90 切片 / 48 motion / 6.63s）。
+
+> 全量导出会到 GB 级（`singlemode` 1135 个、`race` 1063 个、`chara` 277 个），
+> 不适合进 git。仓库只放"大厅 + 通用 + 一个完整剧本"作样例，其余按需导出或走 Release。
+
+---
+
+## 十一、复现清单
 
 ```bash
 # 依赖：UnityPy 1.25.4、texture2ddecoder、numpy、Pillow
