@@ -133,6 +133,24 @@ python3 tools/render_ui_preview.py ... --time 0.20 --dump --out /tmp/x.png
 
 `--hold`：时间超出 `_timeRange` 后保持最后一帧，用于帧序列（如 0-0.13 边框 → 0.13-0.17 底图）。
 
+> **注意**：`render_ui_preview.py` 的 `collect()` 是 label 状态机之前的近似，
+> 只适合无状态切换的简单 motion。有 label 分支、容器嵌套、循环的界面，
+> 一律用 `tools/render_ui_state.py`（见 `docs/UI状态机.md`）。
+
+状态机相关工具：
+
+```bash
+# 每个 label 入口渲一帧，拼 contact sheet
+python3 tools/label_sheet.py --motion ... --atlas ... --astc ... \
+    --motion-id mc_training_status_up00 --out exports/ui_preview/labels_up00_all.png
+
+# 两帧元素集合对比
+python3 tools/ui_state.py --motion ... --motion-id mc_training_status_up00 --diff 0.3 2.0
+
+# 30fps 抖动检测
+python3 tools/ui_state.py --motion ... --motion-id mc_training_status_up00 --flicker
+```
+
 ---
 
 ## 六、已验证的产物
@@ -146,6 +164,10 @@ python3 tools/render_ui_preview.py ... --time 0.20 --dump --out /tmp/x.png
 | `box00_t0.30.png` | 同上，箭头扫过 | 时间分段生效 |
 | `up00_t1.5.png` | 光圈 + 箭头 | `_blendModeType=1` 加法混合生效 |
 | `up00_t3.0.png` | 只剩箭头 | `maxup_MAX`(1.2-2.13) 已退出 |
+| `state_up00_t0.3.png` | 状态机 t=0.3s（链 `in` / label `eff_in`） | 9 个元素，金光环 + 箭头 |
+| `state_up00_t2.0.png` | 状态机 t=2.0s（链 `in_max` / label `num_in_maxx2`） | 20 个元素，MAX + 星芒 + 数字 |
+| `state_up00_compare.png` | 两帧并排 | 元素集合 9 vs 20，相同仅 4 |
+| `labels_up00_all.png` | 27 个 label 各一帧 | 23/26 个相邻 label 集合变化 |
 
 关键证据：**`MAX` 三个字母正向、无镜像、无倒置**，说明
 `v_top = 1 - uvOffset.y - uvSize.y` + 图集垂直翻转这条链路完全正确。
@@ -154,17 +176,16 @@ python3 tools/render_ui_preview.py ... --time 0.20 --dump --out /tmp/x.png
 
 ## 七、未解决（按优先级）
 
-1. **label 状态机**：`_labelParamList` 的 `nextLabel` + `_objectControlInfoParamList`
-   （`_targetName` / `_startTime` / `_targetLabel` / `_targetTime` / `_targetIsStop`）没有模拟。
-   当前按"object 只看起点 + 子 motion 播完即停"近似，多阶段切换时会多画或少画。
-2. **z 序**：`_objectIndex` 实测是跨 motion 的全局槽位（0/24/29/47/53/69/…，间隔不等），
+1. **z 序**：`_objectIndex` 实测是跨 motion 的全局槽位（0/24/29/47/53/69/…，间隔不等），
    但递增方向与绘制先后未定。当前按升序画。
-3. **业务数值**：`_textParamList` 只有 3 条静态文本（`/` 占位符），
+2. **业务数值**：`_textParamList` 只有 3 条静态文本（`/` 占位符），
    真实数值来自 master 表，当前留空——符合"没数据不编"的原则。
-4. **文本渲染**：`_fontName` 是 `FOT-RodinWanpaku Pro EB`，
+3. **文本渲染**：`_fontName` 是 `FOT-RodinWanpaku Pro EB`，
    需要位图字体或 SDF 才能画；数字已用 `num_*` 字形验证可行。
-5. **九宫格**：`_sliceRange` 全为 0、`_meshType` 全为 0，
+4. **九宫格**：`_sliceRange` 全为 0、`_meshType` 全为 0，
    这个图集没有九宫格，但其他界面可能有，需要单独确认。
+
+> label 状态机已在 `docs/UI状态机.md` 闭环，不再列为未解决项。
 
 ---
 
@@ -292,6 +313,11 @@ http://127.0.0.1:8799/ui.html?m=mc_training_status_up00&t=1.5&play=0
 Python 侧之前直接当 RGBA 用，金色被渲染成蓝色（R/B 互换）。
 修正：`arr[:, :, [2, 1, 0, 3]]`。这条同时影响 Python 渲染器和两张参考图。
 
+注意：**「通道要换」和「V 要翻」是两个独立变量**，不要合并成一条结论。
+WebGL 直传 ASTC 时 UV **不翻**（GPU 的 v=0 就是数据第 0 行，等于图集底部）；
+Python 转 PNG 时**必须翻**（PIL 的行 0 是顶部）。两者不矛盾，是两套坐标。
+完整实验与数值证据见 `docs/UV与通道.md`。
+
 另一个坑：`_objectIndex` 是 AnRoot 内的全局绘制槽位，**值越大越靠下层**，要降序绘制。
 升序会把箭头画在状态框上面，把白框完全盖住。
 
@@ -302,11 +328,9 @@ Python 侧之前直接当 RGBA 用，金色被渲染成蓝色（R/B 互换）。
 
 ## 十二、已知问题（按影响排序）
 
-1. **label 状态机没实现**
-   `_labelParamList` 是完整时间线，例如 `mc_training_status_up00` 的 27 个 label：
-   `in00 → in → rank_in → eff_in → num_inx2 → num_in → in_max → … → end`，覆盖 0–6.63s。
-   当前用「容器严格区间（hold）/ 播完即停（strict）」两种近似，多阶段切换时会多画或少画。
-   正确做法：按 label 推进，`_objectControlInfoParamList` 控制 target 的 label 跳转与停止。
+1. **label 状态机已实现，control 跳转尚未回放**
+   状态机（链/循环/链尾保持）见 `docs/UI状态机.md`，静态帧已按它求值。
+   剩余：`_objectControlInfoParamList` 的跳转目前只记录事件，没有在回放中改目标播放头。
 2. **业务数值缺失**
    `_textParamList` 只有 3 条静态文本（`/` 占位），真实数值来自 master 表。
    当前留空，不编造。
