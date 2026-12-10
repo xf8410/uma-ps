@@ -1,0 +1,116 @@
+[
+ {
+  "bundle": "uianimation/flash/home/pf_fl_home_header00",
+  "atlases": 1,
+  "slices": 5,
+  "textures": 1,
+  "motions": 11,
+  "planes": 3,
+  "depth": 4,
+  "duration": 0.967,
+  "screen": [
+   1080.0,
+   1920.0
+  ],
+  "fps": 30.0,
+  "atlasFile": "pf_fl_home_header00.json",
+  "motionFile": "pf_fl_home_header00.motion.json",
+  "atlasBytes": 92679,
+  "motionBytes": 57324
+ },
+ {
+  "bundle": "uianimation/flash/home/pf_fl_home_jukebox_btn_nice00",
+  "atlases": 1,
+  "slices": 5,
+  "textures": 1,
+  "motions": 4,
+  "planes": 5,
+  "depth": 3,
+  "duration": 0.867,
+  "screen": [
+   1080.0,
+   1920.0
+  ],
+  "fps": 30.0,
+  "atlasFile": "pf_fl_home_jukebox_btn_nice00.json",
+  "motionFile": "pf_fl_home_jukebox_btn_nice00.motion.json",
+  "atlasBytes": 89473,
+  "motionBytes": 58473
+ },
+ {
+  "bundle": "uianimation/flash/home/pf_fl_home_ribbon_specialshop_btn00",
+  "atlases": 1,
+  "slices": 3,
+  "textures": 1,
+  "motions": 4,
+  "planes": 3,
+  "depth": 3,
+  "duration": 1.633,
+  "screen": [
+   1080.0,
+   1920.0
+  ],
+  "fps": 30.0,
+  "atlasFile": "pf_fl_home_ribbon_specialshop_btn00.json",
+  "motionFile": "pf_fl_home_ribbon_specialshop_btn00.motion.json",
+  "atlasBytes": 32150,
+  "motionBytes": 16791
+ },
+ {
+  "bundle": "uianimation/flash/home/pf_fl_home_ribbon_specialshop_btn01",
+  "atlases": 1,
+  "slices": 2,
+  "textures": 1,
+  "motions": 3,
+  "planes": 2,
+  "depth": 3,
+  "duration": 1.633,
+  "screen": [
+   1080.0,
+   1920.0
+  ],
+  "fps": 30.0,
+  "atlasFile": "pf_fl_home_ribbon_specialshop_btn01.json",
+  "motionFile": "pf_fl_home_ribbon_specialshop_btn01.motion.json",
+  "atlasBytes": 26890,
+  "motionBytes": 14374
+ },
+ {
+  "bundle": "uianimation/flash/home/pf_fl_home_ribbon_specialshop_btn02",
+  "atlases": 1,
+  "slices": 2,
+  "textures": 1,
+  "motions": 3,
+  "planes": 2,
+  "depth": 3,
+  "duration": 1.633,
+  "screen": [
+   1080.0,
+   1920.0
+  ],
+  "fps": 30.0,
+  "atlasFile": "pf_fl_home_ribbon_specialshop_btn02.json",
+  "motionFile": "pf_fl_home_ribbon_specialshop_btn02.motion.json",
+  "atlasBytes": 26902,
+  "motionBytes": 14386
+ },
+ {
+  "bundle": "uianimation/flash/home/pf_fl_login_logo_30220",
+  "atlases": 1,
+  "slices": 18,
+  "textures": 1,
+  "motions": 6,
+  "planes": 25,
+  "depth": 3,
+  "duration": 2.267,
+  "screen": [
+   1080.0,
+   1920.0
+  ],
+  "fps": 30.0,
+  "atlasFile": "pf_fl_login_logo_30220.json",
+  "motionFile": "pf_fl_login_logo_30220.motion.json",
+  "atlasBytes": 477643,
+  "motionBytes": 330138
+ }
+]

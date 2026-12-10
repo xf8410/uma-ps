@@ -1,0 +1,447 @@
+{
+ "bundle": "uianimation/flash/common/pf_fl_cmn_icon_max00",
+ "deps": [],
+ "root": {
+  "name": "",
+  "ignoreMargin": 0,
+  "isWriteAlphaChannel": 0,
+  "parameter": {
+   "m_GameObject": {
+    "m_FileID": 0,
+    "m_PathID": 0
+   },
+   "m_Enabled": 1,
+   "m_Script": {
+    "m_FileID": 0,
+    "m_PathID": -6010526236025446892
+   },
+   "m_Name": "as_uParam_fl_cmn_icon_max00",
+   "_id": "656d9a42153297f4caa024c7d9fdf4b3",
+   "_rootMotionID": "export_fl_cmn_icon_max00",
+   "_layerName": "UI",
+   "_sortLayerName": "UI",
+   "_sortOffset": 0,
+   "_stencilRefOffset": 0,
+   "_stencilCompareFunc": 0,
+   "_depthOffset": 0.0,
+   "_scaleOffset": 0.0,
+   "_scaleValue": 1.0,
+   "_drawTextLater": 0,
+   "_baseFrameRate": 30.0,
+   "_baseNullSize": 10.0,
+   "_screenCastType": 1,
+   "_baseCameraSize": 1.0,
+   "_fitScreen": 1,
+   "_baseScreenSize": {
+    "x": 1080.0,
+    "y": 1920.0
+   },
+   "_baseScreenFixSize": {
+    "x": 1080.0,
+    "y": 1920.0
+   },
+   "_screenReferenceSize": {
+    "x": 0.0,
+    "y": 0.0
+   },
+   "_useCustomMesh": 1,
+   "_colliderThickness": 1.0,
+   "_localizeParameterList": [],
+   "_motionParameterGroup": {
+    "_motionParameterList": [
+     {
+      "_id": "export_fl_cmn_icon_max00",
+      "_name": "fl_cmn_icon_max00",
+      "_labelParamList": [
+       {
+        "_name": "in00",
+        "_timeRange": {
+         "x": 0.0,
+         "y": 0.06666000187397003
+        },
+        "_nextLabel": "",
+        "_objectControlInfoParamList": []
+       },
+       {
+        "_name": "in",
+        "_timeRange": {
+         "x": 0.06666000187397003,
+         "y": 0.4666599929332733
+        },
+        "_nextLabel": "in_end",
+        "_objectControlInfoParamList": []
+       },
+       {
+        "_name": "in_end",
+        "_timeRange": {
+         "x": 0.4666599929332733,
+         "y": 0.5
+        },
+        "_nextLabel": "",
+        "_objectControlInfoParamList": []
+       },
+       {
+        "_name": "out",
+        "_timeRange": {
+         "x": 0.5,
+         "y": 0.699999988079071
+        },
+        "_nextLabel": "end",
+        "_objectControlInfoParamList": []
+       },
+       {
+        "_name": "end",
+        "_timeRange": {
+         "x": 0.699999988079071,
+         "y": 0.7333300113677979
+        },
+        "_nextLabel": "",
+        "_objectControlInfoParamList": []
+       }
+      ],
+      "_objectParamList": [],
+      "_planeParamList": [
+       {
+        "_objectName": "object0",
+        "_objectIndex": 0,
+        "_objectType": 2,
+        "_blendModeType": 0,
+        "_timeRange": {
+         "x": 0.06666000187397003,
+         "y": 0.699999988079071
+        },
+        "_size": {
+         "x": 68.0,
+         "y": 34.0
+        },
+        "_position": {
+         "x": 0.0,
+         "y": 0.0,
+         "z": 0.0
+        },
+        "_positionOffset": {
+         "x": 0.0,
+         "y": 0.0,
+         "z": 0.0
+        },
+        "_rotate": {
+         "x": 0.0,
+         "y": 0.0,
+         "z": 0.0
+        },
+        "_scale": {
+         "x": 0.8989999890327454,
+         "y": 0.8989999890327454,
+         "z": 1.0
+        },
+        "_shear": {
+         "x": 0.0,
+         "y": 0.0
+        },
+        "_color": {
+         "r": 1.0,
+         "g": 1.0,
+         "b": 1.0,
+         "a": 1.0
+        },
+        "_colorOffset": {
+         "r": 0.0,
+         "g": 0.0,
+         "b": 0.0,
+         "a": 0.0
+        },
+        "_isStabilizeRotation": 0,
+        "_placeAnchorType": 0,
+        "_placeAnchorAttachType": 0,
+        "_placeAnchorScaleType": 0,
+        "_layerName": "",
+        "_sortLayerName": "",
+        "_sortOffset": 0,
+        "_depthOffset": 0.0,
+        "_stencilRef": 0,
+        "_stencilCompareFunc": -1,
+        "_timeModeType": 0,
+        "_blurValue": {
+         "x": 0.0,
+         "y": 0.0
+        },
+        "_blurQuality": 0,
+        "_blurPrecision": 1,
+        "_positionKeyParamList": [],
+        "_positionOffsetKeyParamList": [],
+        "_rotateKeyParamList": [],
+        "_scaleKeyParamList": [
+         {
+          "_keyList": [
+           {
+            "x": 0.06666000187397003,
+            "y": 0.8989999890327454
+           },
+           {
+            "x": 0.10000000149011612,
+            "y": 1.1109999418258667
+           },
+           {
+            "x": 0.13333000242710114,
+            "y": 1.187999963760376
+           },
+           {
+            "x": 0.16665999591350555,
+            "y": 1.187999963760376
+           },
+           {
+            "x": 0.16666999459266663,
+            "y": 1.1990000009536743
+           },
+           {
+            "x": 0.20000000298023224,
+            "y": 1.1979999542236328
+           },
+           {
+            "x": 0.23332999646663666,
+            "y": 1.184999942779541
+           },
+           {
+            "x": 0.26666000485420227,
+            "y": 1.149999976158142
+           },
+           {
+            "x": 0.30000001192092896,
+            "y": 1.0820000171661377
+           },
+           {
+            "x": 0.3333199918270111,
+            "y": 1.0820000171661377
+           },
+           {
+            "x": 0.33334001898765564,
+            "y": 0.968999981880188
+           },
+           {
+            "x": 0.3666599988937378,
+            "y": 0.9909999966621399
+           },
+           {
+            "x": 0.4000000059604645,
+            "y": 0.9980000257492065
+           },
+           {
+            "x": 0.43331998586654663,
+            "y": 0.9980000257492065
+           },
+           {
+            "x": 0.43334001302719116,
+            "y": 1.0
+           },
+           {
+            "x": 0.699999988079071,
+            "y": 1.0
+           }
+          ]
+         },
+         {
+          "_keyList": [
+           {
+            "x": 0.06666000187397003,
+            "y": 0.8989999890327454
+           },
+           {
+            "x": 0.10000000149011612,
+            "y": 1.1109999418258667
+           },
+           {
+            "x": 0.13333000242710114,
+            "y": 1.187999963760376
+           },
+           {
+            "x": 0.16665999591350555,
+            "y": 1.187999963760376
+           },
+           {
+            "x": 0.16666999459266663,
+            "y": 1.1990000009536743
+           },
+           {
+            "x": 0.20000000298023224,
+            "y": 1.1979999542236328
+           },
+           {
+            "x": 0.23332999646663666,
+            "y": 1.184999942779541
+           },
+           {
+            "x": 0.26666000485420227,
+            "y": 1.149999976158142
+           },
+           {
+            "x": 0.30000001192092896,
+            "y": 1.0820000171661377
+           },
+           {
+            "x": 0.3333199918270111,
+            "y": 1.0820000171661377
+           },
+           {
+            "x": 0.33334001898765564,
+            "y": 0.968999981880188
+           },
+           {
+            "x": 0.3666599988937378,
+            "y": 0.9909999966621399
+           },
+           {
+            "x": 0.4000000059604645,
+            "y": 0.9980000257492065
+           },
+           {
+            "x": 0.43331998586654663,
+            "y": 0.9980000257492065
+           },
+           {
+            "x": 0.43334001302719116,
+            "y": 1.0
+           },
+           {
+            "x": 0.699999988079071,
+            "y": 1.0
+           }
+          ]
+         },
+         {
+          "_keyList": []
+         }
+        ],
+        "_shearKeyParamList": [],
+        "_colorKeyParamList": [
+         {
+          "_keyList": []
+         },
+         {
+          "_keyList": []
+         },
+         {
+          "_keyList": []
+         },
+         {
+          "_keyList": [
+           {
+            "x": 0.06666000187397003,
+            "y": 1.0
+           },
+           {
+            "x": 0.5000100135803223,
+            "y": 1.0
+           },
+           {
+            "x": 0.5333300232887268,
+            "y": 0.5099999904632568
+           },
+           {
+            "x": 0.5666599869728088,
+            "y": 0.20999999344348907
+           },
+           {
+            "x": 0.6000000238418579,
+            "y": 0.05999999865889549
+           },
+           {
+            "x": 0.6333299875259399,
+            "y": 0.009999999776482582
+           },
+           {
+            "x": 0.6666499972343445,
+            "y": 0.009999999776482582
+           },
+           {
+            "x": 0.666670024394989,
+            "y": 0.0
+           },
+           {
+            "x": 0.699999988079071,
+            "y": 0.0
+           }
+          ]
+         }
+        ],
+        "_colorOffsetKeyParamList": [],
+        "_blurKeyParamList": [],
+        "_collisionType": 0,
+        "_collisionParamList": [],
+        "_flagKeyList": [],
+        "_flagValueList": [],
+        "_uiParameter": {
+         "_uiType": 0,
+         "_parameterKeyList": [],
+         "_parameterValueList": []
+        },
+        "_textureNameList": [
+         "utx_ico_max_00"
+        ],
+        "_fullNineSlice": 0,
+        "_vertexColorList": [],
+        "_uvColorList": [],
+        "_uvAlphaList": [],
+        "_textureKeyParam": {
+         "_keyList": []
+        }
+       }
+      ],
+      "_textParamList": []
+     }
+    ]
+   }
+  }
+ },
+ "groups": [
+  {
+   "textureSetName": "tx_uTex_fl_cmn_icon_max00_0",
+   "textureSetSize": [
+    128.0,
+    64.0
+   ],
+   "textureSetColorFormat": 0,
+   "textureCombinationType": 3,
+   "elements": [
+    {
+     "name": "utx_ico_max_00",
+     "fixName": "utx_ico_max_00",
+     "size": [
+      68.0,
+      34.0
+     ],
+     "offset": [
+      34.0,
+      -17.0
+     ],
+     "uvSize": [
+      0.53125,
+      0.53125
+     ],
+     "uvOffset": [
+      0.015625,
+      0.4375
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "name": "tx_uTex_fl_cmn_icon_max00_0_C",
+   "width": 128,
+   "height": 64,
+   "format": 50,
+   "streamPath": "archive:/CAB-3ed484bb463d126607d20bdfb2a1a1c6/CAB-3ed484bb463d126607d20bdfb2a1a1c6.resS",
+   "streamSize": 3872,
+   "streamOffset": 0
+  }
+ ]
+}

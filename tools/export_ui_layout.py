@@ -141,7 +141,29 @@ def export_motion_tree(meta: sqlite3.Connection, bundle: str) -> dict:
     if root is None:
         raise SystemExit("bundle 里找不到 AnRoot")
 
-    param = objs[root["_parameter"]["m_PathID"]].read_typetree()
+    deps = _dep_names(meta, bundle)
+    ext_cache: dict[str, dict | None] = {}
+
+    def read_any(ptr: dict) -> dict | None:
+        fid = ptr.get("m_FileID", 0)
+        pid = ptr.get("m_PathID")
+        if fid == 0:
+            o = objs.get(pid)
+        else:
+            idx = fid - 1
+            if idx >= len(deps):
+                return None
+            pool = _load_pool(meta, deps[idx], ext_cache)
+            if pool is None:
+                return None
+            o = pool.get(pid)
+        if o is None or o.type.name != "MonoBehaviour":
+            return None
+        return o.read_typetree()
+
+    param = read_any(root["_parameter"])
+    if param is None:
+        raise SystemExit("AnRootParameter 解析失败（本地和依赖都没有）")
     mpg = (param.get("_motionParameterGroup") or {}).get("_motionParameterList") or []
 
     motions: dict[str, dict] = {}
@@ -254,6 +276,29 @@ def export_motion_tree(meta: sqlite3.Connection, bundle: str) -> dict:
     }
 
 
+def _dep_names(meta: sqlite3.Connection, bundle: str) -> list[str]:
+    """meta 的 d 列是依赖资源名列表（逗号分隔）。"""
+    row = meta.execute("SELECT d FROM a WHERE n=?", (bundle,)).fetchone()
+    if not row or not row[0]:
+        return []
+    return [x.strip() for x in row[0].split(";") if x.strip()]
+
+
+def _load_pool(meta: sqlite3.Connection, name: str, cache: dict) -> dict | None:
+    if name in cache:
+        return cache[name]
+    p = fetch(meta, name)
+    if p is None:
+        cache[name] = None
+        return None
+    import UnityPy
+
+    env = UnityPy.load(str(p))
+    pool = {o.path_id: o for o in env.objects}
+    cache[name] = pool
+    return pool
+
+
 def export_bundle(meta: sqlite3.Connection, bundle: str) -> dict:
     path = fetch(meta, bundle)
     if path is None:
@@ -264,8 +309,27 @@ def export_bundle(meta: sqlite3.Connection, bundle: str) -> dict:
     env = UnityPy.load(str(path))
     objs = {o.path_id: o for o in env.objects}
 
-    def read_mb(pid: int) -> dict | None:
-        o = objs.get(pid)
+    deps = _dep_names(meta, bundle)
+    ext_cache: dict[str, dict | None] = {}
+    loaded_ext: list[dict] = []
+
+    def pool_for(fid: int) -> dict | None:
+        """m_FileID=0 是本地，>0 对应 d 列第 fid-1 个依赖。"""
+        if fid == 0:
+            return objs
+        idx = fid - 1
+        if idx >= len(deps):
+            return None
+        pool = _load_pool(meta, deps[idx], ext_cache)
+        if pool and pool not in loaded_ext:
+            loaded_ext.append(pool)
+        return pool
+
+    def read_mb(pid: int, fid: int = 0) -> dict | None:
+        pool = pool_for(fid)
+        if pool is None:
+            return None
+        o = pool.get(pid)
         if o is None or o.type.name != "MonoBehaviour":
             return None
         return o.read_typetree()
@@ -281,12 +345,12 @@ def export_bundle(meta: sqlite3.Connection, bundle: str) -> dict:
     if root is None:
         raise SystemExit("bundle 里找不到 AnRoot（缺 _parameter/_meshParameterGroup）")
 
-    param = read_mb(root["_parameter"]["m_PathID"]) if root.get("_parameter") else None
+    param = read_mb(root["_parameter"]["m_PathID"], root["_parameter"].get("m_FileID", 0)) if root.get("_parameter") else None
     group_ptrs = (root.get("_meshParameterGroup") or {}).get("_meshParameterList") or []
 
     groups = []
     for ptr in group_ptrs:
-        mb = read_mb(ptr["m_PathID"])
+        mb = read_mb(ptr["m_PathID"], ptr.get("m_FileID", 0))
         if mb is None:
             continue
         for g in mb.get("_meshParameterGroupList") or []:
@@ -316,7 +380,8 @@ def export_bundle(meta: sqlite3.Connection, bundle: str) -> dict:
             )
 
     textures = []
-    for o in env.objects:
+    pools = [objs] + loaded_ext
+    for o in [x for pool in pools for x in pool.values()]:
         if o.type.name != "Texture2D":
             continue
         t = o.read()
@@ -335,6 +400,7 @@ def export_bundle(meta: sqlite3.Connection, bundle: str) -> dict:
 
     return {
         "bundle": bundle,
+        "deps": deps,
         "root": {
             "name": root.get("m_Name"),
             "ignoreMargin": root.get("_ignoreMargin"),

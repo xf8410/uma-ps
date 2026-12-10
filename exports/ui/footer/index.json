@@ -1,0 +1,230 @@
+[
+ {
+  "bundle": "uianimation/flash/footer/pf_fl_footer_btn_gacha00",
+  "atlases": 1,
+  "slices": 77,
+  "textures": 1,
+  "motions": 17,
+  "planes": 25,
+  "depth": 6,
+  "duration": 3.0,
+  "screen": [
+   1080.0,
+   1920.0
+  ],
+  "fps": 30.0,
+  "atlasFile": "pf_fl_footer_btn_gacha00.json",
+  "motionFile": "pf_fl_footer_btn_gacha00.motion.json",
+  "atlasBytes": 361148,
+  "motionBytes": 214583
+ },
+ {
+  "bundle": "uianimation/flash/footer/pf_fl_footer_btn_home00",
+  "atlases": 1,
+  "slices": 77,
+  "textures": 1,
+  "motions": 15,
+  "planes": 17,
+  "depth": 8,
+  "duration": 1.8,
+  "screen": [
+   1080.0,
+   1920.0
+  ],
+  "fps": 30.0,
+  "atlasFile": "pf_fl_footer_btn_home00.json",
+  "motionFile": "pf_fl_footer_btn_home00.motion.json",
+  "atlasBytes": 306803,
+  "motionBytes": 186364
+ },
+ {
+  "bundle": "uianimation/flash/footer/pf_fl_footer_btn_race00",
+  "atlases": 1,
+  "slices": 77,
+  "textures": 1,
+  "motions": 15,
+  "planes": 13,
+  "depth": 7,
+  "duration": 3.7,
+  "screen": [
+   1080.0,
+   1920.0
+  ],
+  "fps": 30.0,
+  "atlasFile": "pf_fl_footer_btn_race00.json",
+  "motionFile": "pf_fl_footer_btn_race00.motion.json",
+  "atlasBytes": 213179,
+  "motionBytes": 114665
+ },
+ {
+  "bundle": "uianimation/flash/footer/pf_fl_footer_btn_story00",
+  "atlases": 1,
+  "slices": 77,
+  "textures": 1,
+  "motions": 11,
+  "planes": 51,
+  "depth": 5,
+  "duration": 2.833,
+  "screen": [
+   1080.0,
+   1920.0
+  ],
+  "fps": 30.0,
+  "atlasFile": "pf_fl_footer_btn_story00.json",
+  "motionFile": "pf_fl_footer_btn_story00.motion.json",
+  "atlasBytes": 658500,
+  "motionBytes": 433533
+ },
+ {
+  "bundle": "uianimation/flash/footer/pf_fl_footer_btn_umamusume00",
+  "atlases": 1,
+  "slices": 77,
+  "textures": 1,
+  "motions": 13,
+  "planes": 13,
+  "depth": 6,
+  "duration": 4.967,
+  "screen": [
+   1080.0,
+   1920.0
+  ],
+  "fps": 30.0,
+  "atlasFile": "pf_fl_footer_btn_umamusume00.json",
+  "motionFile": "pf_fl_footer_btn_umamusume00.motion.json",
+  "atlasBytes": 260182,
+  "motionBytes": 155739
+ },
+ {
+  "bundle": "uianimation/flash/footer/pf_fl_footer_landscape_btn00",
+  "atlases": 1,
+  "slices": 28,
+  "textures": 1,
+  "motions": 1,
+  "planes": 4,
+  "depth": 1,
+  "duration": 0.733,
+  "screen": [
+   1920.0,
+   1080.0
+  ],
+  "fps": 30.0,
+  "atlasFile": "pf_fl_footer_landscape_btn00.json",
+  "motionFile": "pf_fl_footer_landscape_btn00.motion.json",
+  "atlasBytes": 44627,
+  "motionBytes": 21215
+ },
+ {
+  "bundle": "uianimation/flash/footer/pf_fl_footer_landscape_btn01",
+  "atlases": 1,
+  "slices": 28,
+  "textures": 1,
+  "motions": 1,
+  "planes": 4,
+  "depth": 1,
+  "duration": 0.733,
+  "screen": [
+   1920.0,
+   1080.0
+  ],
+  "fps": 30.0,
+  "atlasFile": "pf_fl_footer_landscape_btn01.json",
+  "motionFile": "pf_fl_footer_landscape_btn01.motion.json",
+  "atlasBytes": 47870,
+  "motionBytes": 23666
+ },
+ {
+  "bundle": "uianimation/flash/footer/pf_fl_footer_landscape_btn02",
+  "atlases": 1,
+  "slices": 28,
+  "textures": 1,
+  "motions": 1,
+  "planes": 4,
+  "depth": 1,
+  "duration": 0.733,
+  "screen": [
+   1920.0,
+   1080.0
+  ],
+  "fps": 30.0,
+  "atlasFile": "pf_fl_footer_landscape_btn02.json",
+  "motionFile": "pf_fl_footer_landscape_btn02.motion.json",
+  "atlasBytes": 47051,
+  "motionBytes": 23032
+ },
+ {
+  "bundle": "uianimation/flash/footer/pf_fl_footer_landscape_btn03",
+  "atlases": 1,
+  "slices": 28,
+  "textures": 1,
+  "motions": 1,
+  "planes": 4,
+  "depth": 1,
+  "duration": 0.733,
+  "screen": [
+   1920.0,
+   1080.0
+  ],
+  "fps": 30.0,
+  "atlasFile": "pf_fl_footer_landscape_btn03.json",
+  "motionFile": "pf_fl_footer_landscape_btn03.motion.json",
+  "atlasBytes": 47831,
+  "motionBytes": 23636
+ },
+ {
+  "bundle": "uianimation/flash/footer/pf_fl_footer_landscape_btn04",
+  "atlases": 1,
+  "slices": 28,
+  "textures": 1,
+  "motions": 1,
+  "planes": 4,
+  "depth": 1,
+  "duration": 0.733,
+  "screen": [
+   1920.0,
+   1080.0
+  ],
+  "fps": 30.0,
+  "atlasFile": "pf_fl_footer_landscape_btn04.json",
+  "motionFile": "pf_fl_footer_landscape_btn04.motion.json",
+  "atlasBytes": 48037,
+  "motionBytes": 23767
+ },
+ {
+  "bundle": "uianimation/flash/footer/pf_fl_footer_landscape_btn05",
+  "atlases": 1,
+  "slices": 28,
+  "textures": 1,
+  "motions": 1,
+  "planes": 4,
+  "depth": 1,
+  "duration": 0.733,
+  "screen": [
+   1920.0,
+   1080.0
+  ],
+  "fps": 30.0,
+  "atlasFile": "pf_fl_footer_landscape_btn05.json",
+  "motionFile": "pf_fl_footer_landscape_btn05.motion.json",
+  "atlasBytes": 46926,
+  "motionBytes": 22929
+ },
+ {
+  "bundle": "uianimation/flash/footer/pf_fl_footer_landscape_btn06",
+  "atlases": 1,
+  "slices": 28,
+  "textures": 1,
+  "motions": 1,
+  "planes": 4,
+  "depth": 1,
+  "duration": 0.733,
+  "screen": [
+   1920.0,
+   1080.0
+  ],
+  "fps": 30.0,
+  "atlasFile": "pf_fl_footer_landscape_btn06.json",
+  "motionFile": "pf_fl_footer_landscape_btn06.motion.json",
+  "atlasBytes": 47139,
+  "motionBytes": 23076
+ }
+]

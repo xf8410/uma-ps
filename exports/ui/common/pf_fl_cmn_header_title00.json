@@ -1,0 +1,1552 @@
+{
+ "bundle": "uianimation/flash/common/pf_fl_cmn_header_title00",
+ "deps": [],
+ "root": {
+  "name": "",
+  "ignoreMargin": 0,
+  "isWriteAlphaChannel": 0,
+  "parameter": {
+   "m_GameObject": {
+    "m_FileID": 0,
+    "m_PathID": 0
+   },
+   "m_Enabled": 1,
+   "m_Script": {
+    "m_FileID": 0,
+    "m_PathID": -6010526236025446892
+   },
+   "m_Name": "as_uParam_fl_cmn_header_title00",
+   "_id": "db4a4e01595550748ba15c1373b3a3b0",
+   "_rootMotionID": "export_fl_cmn_header_title00",
+   "_layerName": "UI",
+   "_sortLayerName": "UI",
+   "_sortOffset": 0,
+   "_stencilRefOffset": 0,
+   "_stencilCompareFunc": 0,
+   "_depthOffset": 0.0,
+   "_scaleOffset": 0.0,
+   "_scaleValue": 1.0,
+   "_drawTextLater": 0,
+   "_baseFrameRate": 30.0,
+   "_baseNullSize": 10.0,
+   "_screenCastType": 1,
+   "_baseCameraSize": 1.0,
+   "_fitScreen": 1,
+   "_baseScreenSize": {
+    "x": 1080.0,
+    "y": 1920.0
+   },
+   "_baseScreenFixSize": {
+    "x": 1080.0,
+    "y": 1920.0
+   },
+   "_screenReferenceSize": {
+    "x": 0.0,
+    "y": 0.0
+   },
+   "_useCustomMesh": 1,
+   "_colliderThickness": 1.0,
+   "_localizeParameterList": [],
+   "_motionParameterGroup": {
+    "_motionParameterList": [
+     {
+      "_id": "export_fl_cmn_header_title00",
+      "_name": "fl_cmn_header_title00",
+      "_labelParamList": [
+       {
+        "_name": "in00",
+        "_timeRange": {
+         "x": 0.0,
+         "y": 0.06666000187397003
+        },
+        "_nextLabel": "",
+        "_objectControlInfoParamList": []
+       },
+       {
+        "_name": "in",
+        "_timeRange": {
+         "x": 0.06666000187397003,
+         "y": 0.4000000059604645
+        },
+        "_nextLabel": "in_end",
+        "_objectControlInfoParamList": []
+       },
+       {
+        "_name": "in_end",
+        "_timeRange": {
+         "x": 0.4000000059604645,
+         "y": 0.4333299994468689
+        },
+        "_nextLabel": "",
+        "_objectControlInfoParamList": []
+       },
+       {
+        "_name": "out",
+        "_timeRange": {
+         "x": 0.4333299994468689,
+         "y": 0.6000000238418579
+        },
+        "_nextLabel": "next_in",
+        "_objectControlInfoParamList": []
+       },
+       {
+        "_name": "next_in",
+        "_timeRange": {
+         "x": 0.6000000238418579,
+         "y": 0.6333299875259399
+        },
+        "_nextLabel": "end",
+        "_objectControlInfoParamList": []
+       },
+       {
+        "_name": "end",
+        "_timeRange": {
+         "x": 0.6333299875259399,
+         "y": 0.6666600108146667
+        },
+        "_nextLabel": "",
+        "_objectControlInfoParamList": []
+       }
+      ],
+      "_objectParamList": [
+       {
+        "_objectName": "mc_header_btn_info_pos00",
+        "_objectIndex": 0,
+        "_objectType": 1,
+        "_blendModeType": 0,
+        "_timeRange": {
+         "x": 0.06666000187397003,
+         "y": 0.6333299875259399
+        },
+        "_size": {
+         "x": 10.0,
+         "y": 10.0
+        },
+        "_position": {
+         "x": 446.8999938964844,
+         "y": 2.0,
+         "z": 0.0
+        },
+        "_positionOffset": {
+         "x": 0.0,
+         "y": 0.0,
+         "z": 0.0
+        },
+        "_rotate": {
+         "x": 0.0,
+         "y": 0.0,
+         "z": 0.0
+        },
+        "_scale": {
+         "x": 1.0,
+         "y": 1.0,
+         "z": 1.0
+        },
+        "_shear": {
+         "x": 0.0,
+         "y": 0.0
+        },
+        "_color": {
+         "r": 1.0,
+         "g": 1.0,
+         "b": 1.0,
+         "a": 0.0
+        },
+        "_colorOffset": {
+         "r": 0.0,
+         "g": 0.0,
+         "b": 0.0,
+         "a": 0.0
+        },
+        "_isStabilizeRotation": 0,
+        "_placeAnchorType": 0,
+        "_placeAnchorAttachType": 0,
+        "_placeAnchorScaleType": 0,
+        "_layerName": "",
+        "_sortLayerName": "",
+        "_sortOffset": 0,
+        "_depthOffset": 0.0,
+        "_stencilRef": 0,
+        "_stencilCompareFunc": -1,
+        "_timeModeType": 0,
+        "_blurValue": {
+         "x": 0.0,
+         "y": 0.0
+        },
+        "_blurQuality": 0,
+        "_blurPrecision": 1,
+        "_positionKeyParamList": [
+         {
+          "_keyList": [
+           {
+            "x": 0.06666000187397003,
+            "y": 446.8999938964844
+           },
+           {
+            "x": 0.23333999514579773,
+            "y": 446.8999938964844
+           },
+           {
+            "x": 0.26666000485420227,
+            "y": 442.0
+           },
+           {
+            "x": 0.30000001192092896,
+            "y": 439.04998779296875
+           },
+           {
+            "x": 0.3333300054073334,
+            "y": 437.54998779296875
+           },
+           {
+            "x": 0.3666599988937378,
+            "y": 437.0
+           },
+           {
+            "x": 0.3999899923801422,
+            "y": 437.0
+           },
+           {
+            "x": 0.40001001954078674,
+            "y": 436.8999938964844
+           },
+           {
+            "x": 0.43334001302719116,
+            "y": 436.8999938964844
+           },
+           {
+            "x": 0.4666599929332733,
+            "y": 436.1499938964844
+           },
+           {
+            "x": 0.5,
+            "y": 432.6499938964844
+           },
+           {
+            "x": 0.5333200097084045,
+            "y": 432.6499938964844
+           },
+           {
+            "x": 0.5333400368690491,
+            "y": 431.8999938964844
+           },
+           {
+            "x": 0.6333299875259399,
+            "y": 431.8999938964844
+           }
+          ]
+         },
+         {
+          "_keyList": []
+         },
+         {
+          "_keyList": []
+         }
+        ],
+        "_positionOffsetKeyParamList": [],
+        "_rotateKeyParamList": [],
+        "_scaleKeyParamList": [],
+        "_shearKeyParamList": [],
+        "_colorKeyParamList": [
+         {
+          "_keyList": []
+         },
+         {
+          "_keyList": []
+         },
+         {
+          "_keyList": []
+         },
+         {
+          "_keyList": [
+           {
+            "x": 0.06666000187397003,
+            "y": 0.0
+           },
+           {
+            "x": 0.23333999514579773,
+            "y": 0.0
+           },
+           {
+            "x": 0.26666000485420227,
+            "y": 0.49000000953674316
+           },
+           {
+            "x": 0.30000001192092896,
+            "y": 0.7900000214576721
+           },
+           {
+            "x": 0.3333300054073334,
+            "y": 0.9399999976158142
+           },
+           {
+            "x": 0.3666599988937378,
+            "y": 0.9900000095367432
+           },
+           {
+            "x": 0.3999899923801422,
+            "y": 0.9900000095367432
+           },
+           {
+            "x": 0.40001001954078674,
+            "y": 1.0
+           },
+           {
+            "x": 0.43334001302719116,
+            "y": 1.0
+           },
+           {
+            "x": 0.4666599929332733,
+            "y": 0.8500000238418579
+           },
+           {
+            "x": 0.5,
+            "y": 0.15000000596046448
+           },
+           {
+            "x": 0.5333200097084045,
+            "y": 0.15000000596046448
+           },
+           {
+            "x": 0.5333400368690491,
+            "y": 0.0
+           },
+           {
+            "x": 0.6333299875259399,
+            "y": 0.0
+           }
+          ]
+         }
+        ],
+        "_colorOffsetKeyParamList": [],
+        "_blurKeyParamList": [],
+        "_collisionType": 0,
+        "_collisionParamList": [],
+        "_flagKeyList": [],
+        "_flagValueList": [],
+        "_uiParameter": {
+         "_uiType": 0,
+         "_parameterKeyList": [],
+         "_parameterValueList": []
+        },
+        "_childMotionID": "mc_mc_header_btn_info_pos00",
+        "_motionResetModeType": 1
+       },
+       {
+        "_objectName": "txt_header_title00",
+        "_objectIndex": 5,
+        "_objectType": 1,
+        "_blendModeType": 0,
+        "_timeRange": {
+         "x": 0.16665999591350555,
+         "y": 0.6000000238418579
+        },
+        "_size": {
+         "x": 547.9500122070312,
+         "y": 50.5
+        },
+        "_position": {
+         "x": 81.9000015258789,
+         "y": 0.0,
+         "z": 0.0
+        },
+        "_positionOffset": {
+         "x": 0.0,
+         "y": 0.0,
+         "z": 0.0
+        },
+        "_rotate": {
+         "x": 0.0,
+         "y": 0.0,
+         "z": 0.0
+        },
+        "_scale": {
+         "x": 1.0,
+         "y": 1.0,
+         "z": 1.0
+        },
+        "_shear": {
+         "x": 0.0,
+         "y": 0.0
+        },
+        "_color": {
+         "r": 1.0,
+         "g": 1.0,
+         "b": 1.0,
+         "a": 0.0
+        },
+        "_colorOffset": {
+         "r": 0.0,
+         "g": 0.0,
+         "b": 0.0,
+         "a": 0.0
+        },
+        "_isStabilizeRotation": 0,
+        "_placeAnchorType": 0,
+        "_placeAnchorAttachType": 0,
+        "_placeAnchorScaleType": 0,
+        "_layerName": "",
+        "_sortLayerName": "",
+        "_sortOffset": 0,
+        "_depthOffset": 0.0,
+        "_stencilRef": 0,
+        "_stencilCompareFunc": -1,
+        "_timeModeType": 0,
+        "_blurValue": {
+         "x": 0.0,
+         "y": 0.0
+        },
+        "_blurQuality": 0,
+        "_blurPrecision": 1,
+        "_positionKeyParamList": [
+         {
+          "_keyList": [
+           {
+            "x": 0.16665999591350555,
+            "y": 81.9000015258789
+           },
+           {
+            "x": 0.20000000298023224,
+            "y": 60.849998474121094
+           },
+           {
+            "x": 0.23332999646663666,
+            "y": 46.70000076293945
+           },
+           {
+            "x": 0.26666000485420227,
+            "y": 38.150001525878906
+           },
+           {
+            "x": 0.30000001192092896,
+            "y": 33.75
+           },
+           {
+            "x": 0.3333300054073334,
+            "y": 32.150001525878906
+           },
+           {
+            "x": 0.3666599988937378,
+            "y": 32.150001525878906
+           },
+           {
+            "x": 0.36667001247406006,
+            "y": 31.899999618530273
+           },
+           {
+            "x": 0.43334001302719116,
+            "y": 31.899999618530273
+           },
+           {
+            "x": 0.4666599929332733,
+            "y": 31.100000381469727
+           },
+           {
+            "x": 0.5,
+            "y": 25.649999618530273
+           },
+           {
+            "x": 0.5333300232887268,
+            "y": 10.800000190734863
+           },
+           {
+            "x": 0.5666499733924866,
+            "y": 10.800000190734863
+           },
+           {
+            "x": 0.5666700005531311,
+            "y": -18.100000381469727
+           },
+           {
+            "x": 0.6000000238418579,
+            "y": -18.100000381469727
+           }
+          ]
+         },
+         {
+          "_keyList": []
+         },
+         {
+          "_keyList": []
+         }
+        ],
+        "_positionOffsetKeyParamList": [],
+        "_rotateKeyParamList": [],
+        "_scaleKeyParamList": [],
+        "_shearKeyParamList": [],
+        "_colorKeyParamList": [
+         {
+          "_keyList": []
+         },
+         {
+          "_keyList": []
+         },
+         {
+          "_keyList": []
+         },
+         {
+          "_keyList": [
+           {
+            "x": 0.16665999591350555,
+            "y": 0.0
+           },
+           {
+            "x": 0.20000000298023224,
+            "y": 0.41999998688697815
+           },
+           {
+            "x": 0.23332999646663666,
+            "y": 0.699999988079071
+           },
+           {
+            "x": 0.26666000485420227,
+            "y": 0.8799999952316284
+           },
+           {
+            "x": 0.30000001192092896,
+            "y": 0.9599999785423279
+           },
+           {
+            "x": 0.3333300054073334,
+            "y": 1.0
+           },
+           {
+            "x": 0.43334001302719116,
+            "y": 1.0
+           },
+           {
+            "x": 0.4666599929332733,
+            "y": 0.9800000190734863
+           },
+           {
+            "x": 0.5,
+            "y": 0.8799999952316284
+           },
+           {
+            "x": 0.5333300232887268,
+            "y": 0.5799999833106995
+           },
+           {
+            "x": 0.5666499733924866,
+            "y": 0.5799999833106995
+           },
+           {
+            "x": 0.5666700005531311,
+            "y": 0.0
+           },
+           {
+            "x": 0.6000000238418579,
+            "y": 0.0
+           }
+          ]
+         }
+        ],
+        "_colorOffsetKeyParamList": [],
+        "_blurKeyParamList": [],
+        "_collisionType": 0,
+        "_collisionParamList": [],
+        "_flagKeyList": [],
+        "_flagValueList": [],
+        "_uiParameter": {
+         "_uiType": 0,
+         "_parameterKeyList": [],
+         "_parameterValueList": []
+        },
+        "_childMotionID": "mc_image_txt_header_title00",
+        "_motionResetModeType": 0
+       },
+       {
+        "_objectName": "mc_header_base_pos00",
+        "_objectIndex": 9,
+        "_objectType": 1,
+        "_blendModeType": 0,
+        "_timeRange": {
+         "x": 0.06666000187397003,
+         "y": 0.6333299875259399
+        },
+        "_size": {
+         "x": 508.0,
+         "y": 60.0
+        },
+        "_position": {
+         "x": -200.0,
+         "y": 0.0,
+         "z": 0.0
+        },
+        "_positionOffset": {
+         "x": 0.0,
+         "y": 0.0,
+         "z": 0.0
+        },
+        "_rotate": {
+         "x": 0.0,
+         "y": 0.0,
+         "z": 0.0
+        },
+        "_scale": {
+         "x": 1.0,
+         "y": 1.0,
+         "z": 1.0
+        },
+        "_shear": {
+         "x": 0.0,
+         "y": 0.0
+        },
+        "_color": {
+         "r": 1.0,
+         "g": 1.0,
+         "b": 1.0,
+         "a": 0.0
+        },
+        "_colorOffset": {
+         "r": 0.0,
+         "g": 0.0,
+         "b": 0.0,
+         "a": 0.0
+        },
+        "_isStabilizeRotation": 0,
+        "_placeAnchorType": 0,
+        "_placeAnchorAttachType": 0,
+        "_placeAnchorScaleType": 0,
+        "_layerName": "",
+        "_sortLayerName": "",
+        "_sortOffset": 0,
+        "_depthOffset": 0.0,
+        "_stencilRef": 0,
+        "_stencilCompareFunc": -1,
+        "_timeModeType": 0,
+        "_blurValue": {
+         "x": 0.0,
+         "y": 0.0
+        },
+        "_blurQuality": 0,
+        "_blurPrecision": 1,
+        "_positionKeyParamList": [
+         {
+          "_keyList": [
+           {
+            "x": 0.06666000187397003,
+            "y": -200.0
+           },
+           {
+            "x": 0.10000000149011612,
+            "y": -140.4499969482422
+           },
+           {
+            "x": 0.13333000242710114,
+            "y": -94.0999984741211
+           },
+           {
+            "x": 0.16665999591350555,
+            "y": -59.25
+           },
+           {
+            "x": 0.20000000298023224,
+            "y": -34.29999923706055
+           },
+           {
+            "x": 0.23332999646663666,
+            "y": -17.549999237060547
+           },
+           {
+            "x": 0.26666000485420227,
+            "y": -7.400000095367432
+           },
+           {
+            "x": 0.30000001192092896,
+            "y": -2.200000047683716
+           },
+           {
+            "x": 0.3333300054073334,
+            "y": -0.25
+           },
+           {
+            "x": 0.3666599988937378,
+            "y": -0.25
+           },
+           {
+            "x": 0.36667001247406006,
+            "y": 0.0
+           },
+           {
+            "x": 0.43334001302719116,
+            "y": 0.0
+           },
+           {
+            "x": 0.4666599929332733,
+            "y": -0.4000000059604645
+           },
+           {
+            "x": 0.5,
+            "y": -3.200000047683716
+           },
+           {
+            "x": 0.5333300232887268,
+            "y": -10.800000190734863
+           },
+           {
+            "x": 0.5666599869728088,
+            "y": -25.600000381469727
+           },
+           {
+            "x": 0.5999900102615356,
+            "y": -25.600000381469727
+           },
+           {
+            "x": 0.6000100374221802,
+            "y": -50.0
+           },
+           {
+            "x": 0.6333299875259399,
+            "y": -50.0
+           }
+          ]
+         },
+         {
+          "_keyList": []
+         },
+         {
+          "_keyList": []
+         }
+        ],
+        "_positionOffsetKeyParamList": [],
+        "_rotateKeyParamList": [],
+        "_scaleKeyParamList": [],
+        "_shearKeyParamList": [],
+        "_colorKeyParamList": [
+         {
+          "_keyList": []
+         },
+         {
+          "_keyList": []
+         },
+         {
+          "_keyList": []
+         },
+         {
+          "_keyList": [
+           {
+            "x": 0.06666000187397003,
+            "y": 0.0
+           },
+           {
+            "x": 0.10000000149011612,
+            "y": 0.30000001192092896
+           },
+           {
+            "x": 0.13333000242710114,
+            "y": 0.5299999713897705
+           },
+           {
+            "x": 0.16665999591350555,
+            "y": 0.699999988079071
+           },
+           {
+            "x": 0.20000000298023224,
+            "y": 0.8299999833106995
+           },
+           {
+            "x": 0.23332999646663666,
+            "y": 0.9100000262260437
+           },
+           {
+            "x": 0.26666000485420227,
+            "y": 0.9599999785423279
+           },
+           {
+            "x": 0.30000001192092896,
+            "y": 0.9900000095367432
+           },
+           {
+            "x": 0.3333300054073334,
+            "y": 1.0
+           },
+           {
+            "x": 0.43334001302719116,
+            "y": 1.0
+           },
+           {
+            "x": 0.4666599929332733,
+            "y": 0.9900000095367432
+           },
+           {
+            "x": 0.5,
+            "y": 0.9399999976158142
+           },
+           {
+            "x": 0.5333300232887268,
+            "y": 0.7900000214576721
+           },
+           {
+            "x": 0.5666599869728088,
+            "y": 0.49000000953674316
+           },
+           {
+            "x": 0.5999900102615356,
+            "y": 0.49000000953674316
+           },
+           {
+            "x": 0.6000100374221802,
+            "y": 0.0
+           },
+           {
+            "x": 0.6333299875259399,
+            "y": 0.0
+           }
+          ]
+         }
+        ],
+        "_colorOffsetKeyParamList": [],
+        "_blurKeyParamList": [],
+        "_collisionType": 0,
+        "_collisionParamList": [],
+        "_flagKeyList": [],
+        "_flagValueList": [],
+        "_uiParameter": {
+         "_uiType": 0,
+         "_parameterKeyList": [],
+         "_parameterValueList": []
+        },
+        "_childMotionID": "mc_mc_header_base_pos00",
+        "_motionResetModeType": 1
+       }
+      ],
+      "_planeParamList": [],
+      "_textParamList": []
+     },
+     {
+      "_id": "mc_mc_header_btn_info_pos00",
+      "_name": "mc_header_btn_info_pos00",
+      "_labelParamList": [
+       {
+        "_name": "in",
+        "_timeRange": {
+         "x": 0.0,
+         "y": 0.033330000936985016
+        },
+        "_nextLabel": "",
+        "_objectControlInfoParamList": []
+       },
+       {
+        "_name": "in_min",
+        "_timeRange": {
+         "x": 0.033330000936985016,
+         "y": 0.06666000187397003
+        },
+        "_nextLabel": "",
+        "_objectControlInfoParamList": []
+       },
+       {
+        "_name": "in_max",
+        "_timeRange": {
+         "x": 0.06666000187397003,
+         "y": 0.10000000149011612
+        },
+        "_nextLabel": "",
+        "_objectControlInfoParamList": []
+       }
+      ],
+      "_objectParamList": [
+       {
+        "_objectName": "mc_header_btn_info00",
+        "_objectIndex": 0,
+        "_objectType": 1,
+        "_blendModeType": 0,
+        "_timeRange": {
+         "x": 0.0,
+         "y": 0.10000000149011612
+        },
+        "_size": {
+         "x": 54.0,
+         "y": 54.0
+        },
+        "_position": {
+         "x": 0.0,
+         "y": -1.9500000476837158,
+         "z": 0.0
+        },
+        "_positionOffset": {
+         "x": 0.0,
+         "y": 0.0,
+         "z": 0.0
+        },
+        "_rotate": {
+         "x": 0.0,
+         "y": 0.0,
+         "z": 0.0
+        },
+        "_scale": {
+         "x": 1.0,
+         "y": 1.0,
+         "z": 1.0
+        },
+        "_shear": {
+         "x": 0.0,
+         "y": 0.0
+        },
+        "_color": {
+         "r": 1.0,
+         "g": 1.0,
+         "b": 1.0,
+         "a": 1.0
+        },
+        "_colorOffset": {
+         "r": 0.0,
+         "g": 0.0,
+         "b": 0.0,
+         "a": 0.0
+        },
+        "_isStabilizeRotation": 0,
+        "_placeAnchorType": 0,
+        "_placeAnchorAttachType": 0,
+        "_placeAnchorScaleType": 0,
+        "_layerName": "",
+        "_sortLayerName": "",
+        "_sortOffset": 0,
+        "_depthOffset": 0.0,
+        "_stencilRef": 0,
+        "_stencilCompareFunc": -1,
+        "_timeModeType": 0,
+        "_blurValue": {
+         "x": 0.0,
+         "y": 0.0
+        },
+        "_blurQuality": 0,
+        "_blurPrecision": 1,
+        "_positionKeyParamList": [
+         {
+          "_keyList": [
+           {
+            "x": 0.0,
+            "y": 0.0
+           },
+           {
+            "x": 0.033320002257823944,
+            "y": 0.0
+           },
+           {
+            "x": 0.03333999961614609,
+            "y": -123.0
+           },
+           {
+            "x": 0.06665000319480896,
+            "y": -123.0
+           },
+           {
+            "x": 0.0666700005531311,
+            "y": 28.0
+           },
+           {
+            "x": 0.10000000149011612,
+            "y": 28.0
+           }
+          ]
+         },
+         {
+          "_keyList": []
+         },
+         {
+          "_keyList": []
+         }
+        ],
+        "_positionOffsetKeyParamList": [],
+        "_rotateKeyParamList": [],
+        "_scaleKeyParamList": [],
+        "_shearKeyParamList": [],
+        "_colorKeyParamList": [],
+        "_colorOffsetKeyParamList": [],
+        "_blurKeyParamList": [],
+        "_collisionType": 0,
+        "_collisionParamList": [],
+        "_flagKeyList": [],
+        "_flagValueList": [],
+        "_uiParameter": {
+         "_uiType": 0,
+         "_parameterKeyList": [],
+         "_parameterValueList": []
+        },
+        "_childMotionID": "mc_mc_header_btn_info00",
+        "_motionResetModeType": 0
+       }
+      ],
+      "_planeParamList": [],
+      "_textParamList": []
+     },
+     {
+      "_id": "mc_mc_header_btn_info00",
+      "_name": "mc_header_btn_info00",
+      "_labelParamList": [
+       {
+        "_name": "Loop",
+        "_timeRange": {
+         "x": 0.0,
+         "y": 0.033330000936985016
+        },
+        "_nextLabel": "",
+        "_objectControlInfoParamList": []
+       }
+      ],
+      "_objectParamList": [
+       {
+        "_objectName": "loc_btn_info00",
+        "_objectIndex": 1,
+        "_objectType": 1,
+        "_blendModeType": 0,
+        "_timeRange": {
+         "x": 0.0,
+         "y": 0.033330000936985016
+        },
+        "_size": {
+         "x": 0.0,
+         "y": 0.0
+        },
+        "_position": {
+         "x": 0.0,
+         "y": 0.0,
+         "z": 0.0
+        },
+        "_positionOffset": {
+         "x": 0.0,
+         "y": 0.0,
+         "z": 0.0
+        },
+        "_rotate": {
+         "x": 0.0,
+         "y": 0.0,
+         "z": 0.0
+        },
+        "_scale": {
+         "x": 1.0,
+         "y": 1.0,
+         "z": 1.0
+        },
+        "_shear": {
+         "x": 0.0,
+         "y": 0.0
+        },
+        "_color": {
+         "r": 1.0,
+         "g": 1.0,
+         "b": 1.0,
+         "a": 1.0
+        },
+        "_colorOffset": {
+         "r": 0.0,
+         "g": 0.0,
+         "b": 0.0,
+         "a": 0.0
+        },
+        "_isStabilizeRotation": 0,
+        "_placeAnchorType": 0,
+        "_placeAnchorAttachType": 0,
+        "_placeAnchorScaleType": 0,
+        "_layerName": "",
+        "_sortLayerName": "",
+        "_sortOffset": 0,
+        "_depthOffset": 0.0,
+        "_stencilRef": 0,
+        "_stencilCompareFunc": -1,
+        "_timeModeType": 0,
+        "_blurValue": {
+         "x": 0.0,
+         "y": 0.0
+        },
+        "_blurQuality": 0,
+        "_blurPrecision": 1,
+        "_positionKeyParamList": [],
+        "_positionOffsetKeyParamList": [],
+        "_rotateKeyParamList": [],
+        "_scaleKeyParamList": [],
+        "_shearKeyParamList": [],
+        "_colorKeyParamList": [],
+        "_colorOffsetKeyParamList": [],
+        "_blurKeyParamList": [],
+        "_collisionType": 0,
+        "_collisionParamList": [],
+        "_flagKeyList": [],
+        "_flagValueList": [],
+        "_uiParameter": {
+         "_uiType": 0,
+         "_parameterKeyList": [],
+         "_parameterValueList": []
+        },
+        "_childMotionID": "",
+        "_motionResetModeType": 0
+       }
+      ],
+      "_planeParamList": [],
+      "_textParamList": []
+     },
+     {
+      "_id": "mc_image_txt_header_title00",
+      "_name": "txt_header_title00",
+      "_labelParamList": [
+       {
+        "_name": "Loop",
+        "_timeRange": {
+         "x": 0.0,
+         "y": 0.033330000936985016
+        },
+        "_nextLabel": "",
+        "_objectControlInfoParamList": []
+       }
+      ],
+      "_objectParamList": [],
+      "_planeParamList": [],
+      "_textParamList": [
+       {
+        "_objectName": "txt_header_title00",
+        "_objectIndex": 0,
+        "_objectType": 3,
+        "_blendModeType": 0,
+        "_timeRange": {
+         "x": 0.0,
+         "y": 0.033330000936985016
+        },
+        "_size": {
+         "x": 547.9500122070312,
+         "y": 50.5
+        },
+        "_position": {
+         "x": 272.95001220703125,
+         "y": 6.75,
+         "z": 0.0
+        },
+        "_positionOffset": {
+         "x": 0.02500000037252903,
+         "y": 0.0,
+         "z": 0.0
+        },
+        "_rotate": {
+         "x": 0.0,
+         "y": 0.0,
+         "z": 0.0
+        },
+        "_scale": {
+         "x": 1.0,
+         "y": 1.0,
+         "z": 1.0
+        },
+        "_shear": {
+         "x": 0.0,
+         "y": 0.0
+        },
+        "_color": {
+         "r": 1.0,
+         "g": 1.0,
+         "b": 1.0,
+         "a": 1.0
+        },
+        "_colorOffset": {
+         "r": 0.0,
+         "g": 0.0,
+         "b": 0.0,
+         "a": 0.0
+        },
+        "_isStabilizeRotation": 0,
+        "_placeAnchorType": 0,
+        "_placeAnchorAttachType": 0,
+        "_placeAnchorScaleType": 0,
+        "_layerName": "",
+        "_sortLayerName": "",
+        "_sortOffset": 0,
+        "_depthOffset": 0.0,
+        "_stencilRef": 0,
+        "_stencilCompareFunc": -1,
+        "_timeModeType": 0,
+        "_blurValue": {
+         "x": 0.0,
+         "y": 0.0
+        },
+        "_blurQuality": 0,
+        "_blurPrecision": 1,
+        "_positionKeyParamList": [],
+        "_positionOffsetKeyParamList": [],
+        "_rotateKeyParamList": [],
+        "_scaleKeyParamList": [],
+        "_shearKeyParamList": [],
+        "_colorKeyParamList": [],
+        "_colorOffsetKeyParamList": [],
+        "_blurKeyParamList": [],
+        "_collisionType": 0,
+        "_collisionParamList": [],
+        "_flagKeyList": [],
+        "_flagValueList": [],
+        "_uiParameter": {
+         "_uiType": 0,
+         "_parameterKeyList": [],
+         "_parameterValueList": []
+        },
+        "_textMeshType": 0,
+        "_text": "チーム編成",
+        "_fontName": "FOT-RodinWanpaku Pro EB",
+        "_fontSize": 36,
+        "_lineSpace": 0.7770000100135803,
+        "_anchor": 0,
+        "_fontStyle": 0,
+        "_alignment": 0,
+        "_useWrap": 0,
+        "_useFit": 0,
+        "_textColor": {
+         "rgba": 4294967295
+        },
+        "_shadowColor": {
+         "rgba": 4278190080
+        },
+        "_shadowOffset": 0.0,
+        "_shadowAngle": 0.0,
+        "_outlineColor": {
+         "rgba": 4286611584
+        },
+        "_outlineQuality": 0,
+        "_outlineOffset": 0.0,
+        "_gradationStartObjectName": "",
+        "_gradationEndObjectName": ""
+       }
+      ]
+     },
+     {
+      "_id": "mc_mc_header_base_pos00",
+      "_name": "mc_header_base_pos00",
+      "_labelParamList": [
+       {
+        "_name": "in",
+        "_timeRange": {
+         "x": 0.0,
+         "y": 0.033330000936985016
+        },
+        "_nextLabel": "",
+        "_objectControlInfoParamList": []
+       },
+       {
+        "_name": "in_min",
+        "_timeRange": {
+         "x": 0.033330000936985016,
+         "y": 0.06666000187397003
+        },
+        "_nextLabel": "",
+        "_objectControlInfoParamList": []
+       },
+       {
+        "_name": "in_max",
+        "_timeRange": {
+         "x": 0.06666000187397003,
+         "y": 0.10000000149011612
+        },
+        "_nextLabel": "",
+        "_objectControlInfoParamList": []
+       }
+      ],
+      "_objectParamList": [],
+      "_planeParamList": [
+       {
+        "_objectName": "object0",
+        "_objectIndex": 0,
+        "_objectType": 2,
+        "_blendModeType": 0,
+        "_timeRange": {
+         "x": 0.0,
+         "y": 0.10000000149011612
+        },
+        "_size": {
+         "x": 142.0,
+         "y": 60.0
+        },
+        "_position": {
+         "x": 0.0,
+         "y": 0.0,
+         "z": 0.0
+        },
+        "_positionOffset": {
+         "x": 71.0,
+         "y": 0.0,
+         "z": 0.0
+        },
+        "_rotate": {
+         "x": 0.0,
+         "y": 0.0,
+         "z": 0.0
+        },
+        "_scale": {
+         "x": 1.0,
+         "y": 1.0,
+         "z": 1.0
+        },
+        "_shear": {
+         "x": 0.0,
+         "y": 0.0
+        },
+        "_color": {
+         "r": 1.0,
+         "g": 1.0,
+         "b": 1.0,
+         "a": 1.0
+        },
+        "_colorOffset": {
+         "r": 0.0,
+         "g": 0.0,
+         "b": 0.0,
+         "a": 0.0
+        },
+        "_isStabilizeRotation": 0,
+        "_placeAnchorType": 0,
+        "_placeAnchorAttachType": 0,
+        "_placeAnchorScaleType": 0,
+        "_layerName": "",
+        "_sortLayerName": "",
+        "_sortOffset": 0,
+        "_depthOffset": 0.0,
+        "_stencilRef": 0,
+        "_stencilCompareFunc": -1,
+        "_timeModeType": 0,
+        "_blurValue": {
+         "x": 0.0,
+         "y": 0.0
+        },
+        "_blurQuality": 0,
+        "_blurPrecision": 1,
+        "_positionKeyParamList": [],
+        "_positionOffsetKeyParamList": [],
+        "_rotateKeyParamList": [],
+        "_scaleKeyParamList": [],
+        "_shearKeyParamList": [],
+        "_colorKeyParamList": [],
+        "_colorOffsetKeyParamList": [],
+        "_blurKeyParamList": [],
+        "_collisionType": 0,
+        "_collisionParamList": [],
+        "_flagKeyList": [],
+        "_flagValueList": [],
+        "_uiParameter": {
+         "_uiType": 0,
+         "_parameterKeyList": [],
+         "_parameterValueList": []
+        },
+        "_textureNameList": [
+         "cmn_title_pattern00"
+        ],
+        "_fullNineSlice": 0,
+        "_vertexColorList": [],
+        "_uvColorList": [],
+        "_uvAlphaList": [],
+        "_textureKeyParam": {
+         "_keyList": []
+        }
+       },
+       {
+        "_objectName": "utx_base_title00",
+        "_objectIndex": 1,
+        "_objectType": 2,
+        "_blendModeType": 0,
+        "_timeRange": {
+         "x": 0.0,
+         "y": 0.10000000149011612
+        },
+        "_size": {
+         "x": 508.0,
+         "y": 60.0
+        },
+        "_position": {
+         "x": -28.0,
+         "y": 0.0,
+         "z": 0.0
+        },
+        "_positionOffset": {
+         "x": 254.0,
+         "y": 0.0,
+         "z": 0.0
+        },
+        "_rotate": {
+         "x": 0.0,
+         "y": 0.0,
+         "z": 0.0
+        },
+        "_scale": {
+         "x": 1.0,
+         "y": 1.0,
+         "z": 1.0
+        },
+        "_shear": {
+         "x": 0.0,
+         "y": 0.0
+        },
+        "_color": {
+         "r": 1.0,
+         "g": 1.0,
+         "b": 1.0,
+         "a": 1.0
+        },
+        "_colorOffset": {
+         "r": 0.0,
+         "g": 0.0,
+         "b": 0.0,
+         "a": 0.0
+        },
+        "_isStabilizeRotation": 0,
+        "_placeAnchorType": 0,
+        "_placeAnchorAttachType": 0,
+        "_placeAnchorScaleType": 0,
+        "_layerName": "",
+        "_sortLayerName": "",
+        "_sortOffset": 0,
+        "_depthOffset": 0.0,
+        "_stencilRef": 0,
+        "_stencilCompareFunc": -1,
+        "_timeModeType": 0,
+        "_blurValue": {
+         "x": 0.0,
+         "y": 0.0
+        },
+        "_blurQuality": 0,
+        "_blurPrecision": 1,
+        "_positionKeyParamList": [
+         {
+          "_keyList": [
+           {
+            "x": 0.0,
+            "y": -28.0
+           },
+           {
+            "x": 0.033320002257823944,
+            "y": -28.0
+           },
+           {
+            "x": 0.03333999961614609,
+            "y": -148.0
+           },
+           {
+            "x": 0.06665000319480896,
+            "y": -148.0
+           },
+           {
+            "x": 0.0666700005531311,
+            "y": 0.0
+           },
+           {
+            "x": 0.10000000149011612,
+            "y": 0.0
+           }
+          ]
+         },
+         {
+          "_keyList": []
+         },
+         {
+          "_keyList": []
+         }
+        ],
+        "_positionOffsetKeyParamList": [],
+        "_rotateKeyParamList": [],
+        "_scaleKeyParamList": [],
+        "_shearKeyParamList": [],
+        "_colorKeyParamList": [],
+        "_colorOffsetKeyParamList": [],
+        "_blurKeyParamList": [],
+        "_collisionType": 0,
+        "_collisionParamList": [],
+        "_flagKeyList": [],
+        "_flagValueList": [],
+        "_uiParameter": {
+         "_uiType": 0,
+         "_parameterKeyList": [],
+         "_parameterValueList": []
+        },
+        "_textureNameList": [
+         "utx_base_title_00"
+        ],
+        "_fullNineSlice": 0,
+        "_vertexColorList": [],
+        "_uvColorList": [],
+        "_uvAlphaList": [],
+        "_textureKeyParam": {
+         "_keyList": []
+        }
+       }
+      ],
+      "_textParamList": []
+     }
+    ]
+   }
+  }
+ },
+ "groups": [
+  {
+   "textureSetName": "tx_uTex_fl_cmn_header_title00_0",
+   "textureSetSize": [
+    512.0,
+    128.0
+   ],
+   "textureSetColorFormat": 0,
+   "textureCombinationType": 3,
+   "elements": [
+    {
+     "name": "cmn_title_pattern00",
+     "fixName": "cmn_title_pattern00",
+     "size": [
+      142.0,
+      60.0
+     ],
+     "offset": [
+      71.0,
+      -30.0
+     ],
+     "uvSize": [
+      0.27734375,
+      0.46875
+     ],
+     "uvOffset": [
+      0.00390625,
+      0.03125
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "utx_base_title_00",
+     "fixName": "utx_base_title_00",
+     "size": [
+      508.0,
+      60.0
+     ],
+     "offset": [
+      254.0,
+      -30.0
+     ],
+     "uvSize": [
+      0.9921875,
+      0.46875
+     ],
+     "uvOffset": [
+      0.00390625,
+      0.515625
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "name": "tx_uTex_fl_cmn_header_title00_0_C",
+   "width": 512,
+   "height": 128,
+   "format": 50,
+   "streamPath": "archive:/CAB-c37f1f9f23781427128ae7336c2a4d96/CAB-c37f1f9f23781427128ae7336c2a4d96.resS",
+   "streamSize": 30272,
+   "streamOffset": 0
+  }
+ ]
+}
