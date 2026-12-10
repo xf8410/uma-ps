@@ -30,7 +30,8 @@
 | F-023 | O | `e=0` 文件为明文 CriWare 容器 | sound 头 `AFS2`、movie 头 `CRID`，与 Generic 路径对应 | — |
 | D-001 | D | `_targetIsStop=1` 表示冻结到 `_targetTime` | 4 例（ramen num）：`_targetLabel=""` + `_targetTime` 交错 0.033/0.067/0.133/0.333；由 F-015+语义推导，未经渲染对照 | — |
 | F-024 | O | master DB 列序与 dump.cs 数据类字段同序同名 | 6 表核对：training 16/16、effect 7/7、chara 45/45、card 14/14、turn 22/22、race 25/25；skill_data 97/104（中段 7 列不一致） | — |
-| D-002 | D | 贴图槽位语义：`_MainTex=_diff`、`_ShadTex=_shad_c`、`_BaseTex=_base`(R=阴影阈值)、`_CtrlTex=_ctrl`(B=rim) | 来源 Yuweisha/UmaViewerBV 的 `UmaShaderBase/Face.shader`（第三方近似重写，非官方源码）；Face 公式：halfLambert 与 base.r 阈值在 diff/shad 间 lerp，ctrl.b 控 rim。官方权重仍为 H-001 | — |
+| D-002 | D | 贴图槽位语义：`_MainTex=_diff`、`_ShadTex=_shad_c`、`_BaseTex=_base`(R=阴影阈值)、`_CtrlTex=_ctrl`(B=rim) | 来源 Yuweisha/UmaViewerBV 的 `UmaShaderFace.shader`（第三方近似重写，非官方源码）；Face 公式：halfLambert 与 base.r 阈值在 diff/shad 间 lerp，ctrl.b 控 rim。官方权重仍为 H-001 | — |
+| F-025 | O | 官方角色 shader 名与属性数（`shader` 包 499 个 Shader 对象） | body=`Gallop/3D/Chara/Toon/TSER`(81)、face=`ToonFace/TSER`(85)、hair=`ToonHair/TSER`(81)、eye=`ToonEye/T`(46)；均 1 SubShader / 8 Passes；光相关属性仅 `_OriginalDirectionalLightDir`、`_LightProbeColor` 等 | — |
 
 ## 已推翻（R）
 
@@ -47,6 +48,7 @@
 | R-009 | 15/30 失败是索引问题 | 顶点未取 `.res` | F-007 |
 | R-010 | meta 368,181 行 / 资产 15.39 GB | 读取器跳过 overflow 行 238 条；15.39 GB 只统计了 e≠0 子集 | F-021（368,419 行 / 58.131 GB） |
 | R-011 | EW 大清单是资源 meta | 解码后为 644 表明文 DB（card_data 等） | F-022 |
+| R-012 | 存在全局参数 `_CharaLightDir/_CharaLightColor/_CharaAmbient` | 499 个 shader 的 PropInfo 与 dump.cs 中均无此名（未证实，可能为他游戏命名） | F-025（以 `_OriginalDirectionalLightDir` 等实际属性为准） |
 
 ## 断言
 
