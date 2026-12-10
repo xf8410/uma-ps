@@ -12,20 +12,23 @@
 | F-005 | O | 公共字符串表 114 条 | 427=m_Name / 840=string / 934=unsigned int / 161=float | — |
 | F-006 | O | Texture2D 像素在 `.resS` 节点 | `m_StreamData{offset,size}` | `F-009a` |
 | F-007 | O | Mesh 顶点在 `.res` 节点（非 `.resS`） | 30/30 场景网格均为 streamed | — |
-| F-008 | O | `m_Channels.dimension` 取 **低 4 位** | 出现 52(0x34)→4；修正后 374/374 法线模长 1.0000 | — |
+| F-008 | O | `m_Channels.dimension` 取 **低 4 位** | 出现 52(0x34)→4（仅 fmt=1）；87/87 网格按 masked 值 offset 闭合；374/374 法线模长 1.0000 | — |
 | F-009 | O | `TextureFormat=50` = ASTC 6×6，`size=ceil(w/6)*ceil(h/6)*16` | 2048×1024 → 935,712 B | `F-009a` |
 | F-010 | O | 角色合并 244 骨骼 / 13,697 顶点 | body 9,554+10,597tris/120 骨;head 4 SMR/124 骨 | — |
 | F-011 | O | 大厅单块 40.1×18.6×50.9 m；main000..014 互为配置 | 全量 416 网格/509,003 顶点/427,450 三角形 | `F-011a` |
 | F-012 | O | 材质色不承载外观（`_MulColor0` 全白） | 20 renderer→5 材质；仅 mirror00 有 `_Color` | — |
 | F-013 | O | AnRoot `_baseScreenSize=(1080,1920)`，帧率 30 | 官方竖屏 | — |
 | F-014 | O | 切片绑定在 `_planeParamList[]._textureNameList` | 90/90 切片被引用，共 108 次 | — |
-| F-015 | O | label = Flash 帧标签；control = tellTarget 跳转 | `_targetName` 是实例路径；时间比较需 EPS=1e-4 | — |
+| F-015 | O | label = Flash 帧标签；control = tellTarget 跳转 | 40 bundle 抽样：906 labels / 147 controls；`_targetName` 是实例路径；时间比较需 EPS=1e-4 | — |
 | F-016 | O | 翻转约定：PNG 管线翻一次，ASTC 直传不翻 | UV v∈[0.447,0.998]；alpha 上半 5.8%/下半 94.2% | — |
 | F-017 | O | `decode_astc` 返回 BGRA；按 RGBA 解释会金→蓝 | R−B：+139 金 / −135 蓝 | — |
 | F-018 | O | Mali-G720/ES3.2 上下文 `astcExt=false`，直传返回 0x501 | 4×4 与 6×6 同 | — |
-| F-019 | O | CDN 路径 `/dl/resources/{平台}/assetbundles/<h[:2]>/<h>` | 平台段大小写敏感；CN 403 / JP 200 | — |
+| F-019 | O | CDN 路径：`e≠0` 走 `{iOS|Android}/assetbundles/<h[:2]>/<h>`；`e=0` 走 `Generic/<h[:2]>/<h>`（无段） | 平台段大小写敏感；CN 403 / JP 200；sound/movie 实测命中 Generic | — |
 | F-020 | O | 清单为 LZ4 frame **linked blocks**，须连续解码 | 14,769,166 → 43.94 MB | — |
-| F-021 | O | meta 368,181 行 / 333,879 行带 key；资产 15.39 GB | keys.bin 333,879×40 B = 12.74 MB | `F-021a` |
+| F-021 | O | meta **368,419 行 / 334,117 行带 key / 总 58.131 GB** | 带 key 子集约 15.44 GB；sound 36.62 GB(e=0)、movie 6.07 GB(e=0)；keys.bin 334,117×40 B | `F-021a` |
+| F-022 | O | 大清单（EW…）解码后是**明文 master DB**，非资源清单 | 644 表 / 636 张与 sqlite_stat1 行数全等 / 共 558,362 行；card_data 276、skill_data 2,236、text_data 99,301 | `F-022a` |
+| F-023 | O | `e=0` 文件为明文 CriWare 容器 | sound 头 `AFS2`、movie 头 `CRID`，与 Generic 路径对应 | — |
+| D-001 | D | `_targetIsStop=1` 表示冻结到 `_targetTime` | 4 例（ramen num）：`_targetLabel=""` + `_targetTime` 交错 0.033/0.067/0.133/0.333；由 F-015+语义推导，未经渲染对照 | — |
 
 ## 已推翻（R）
 
@@ -40,11 +43,13 @@
 | R-007 | 贴图不翻 / 或翻两次 | F-016、F-017 分离变量 | 单管线翻一次 |
 | R-008 | dimension 直接用 | 出现 52 | F-008 |
 | R-009 | 15/30 失败是索引问题 | 顶点未取 `.res` | F-007 |
+| R-010 | meta 368,181 行 / 资产 15.39 GB | 读取器跳过 overflow 行 238 条；15.39 GB 只统计了 e≠0 子集 | F-021（368,419 行 / 58.131 GB） |
+| R-011 | EW 大清单是资源 meta | 解码后为 644 表明文 DB（card_data 等） | F-022 |
 
 ## 断言
 
 ```bash
-node tools/assert_facts.mjs      # F-003a / F-009a / F-011a / F-021a
+node tools/assert_facts.mjs      # F-003a / F-009a / F-011a / F-021a / F-022a
 ```
 
 全绿 = 上述编号结论仍成立；变红 = 结论失效，必须新增 R 条目并修正。
