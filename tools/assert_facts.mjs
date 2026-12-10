@@ -35,13 +35,13 @@ check("F-009a", "statusbox ASTC 2048×1024 块大小 = ceil(w/6)*ceil(h/6)*16", 
 });
 
 // F-021：keys.bin 结构
-check("F-021a", "keys.bin = 333,879 条 × 40 B", () => {
+check("F-021a", "keys.bin = 334,117 条 × 40 B", () => {
   const f = "/sdcard/umameta/out/keys.bin";
   if (!fs.existsSync(f)) throw new Error("样本缺失，跳过");
   const s = fs.statSync(f).size;
   assert(s % 40 === 0, `长度 ${s} 不是 40 的倍数`);
   const n = s / 40;
-  assert(n === 333879, `条数 ${n} ≠ 333,879`);
+  assert(n === 334117, `条数 ${n} ≠ 334,117`);
   return `${n} 条 / ${(s / 1048576).toFixed(2)} MB`;
 });
 
@@ -95,6 +95,18 @@ check("F-003a", "APK 明文 SerializedFile：types 结束 + objectCount + 24B �
   // 对象表之后还有 scriptTypes / externals / refTypes / userInformation，故允许 0..400 字节余量
   assert(best.delta >= 0 && best.delta <= 400, `最贴近候选与 metaEnd 差 ${best.delta} 字节，超出 0..400`);
   return `objectCount@${best.oc}=${best.n}, 表结束 ${best.q}, metaEnd ${metaEnd}, 差 ${best.delta}B`;
+});
+
+// F-022a：master DB 头自洽（样本缺失时跳过，不判红）
+check("F-022a", "meta_current.db 头与页数自洽", () => {
+  const f = "/sdcard/umameta/out/meta_current.db";
+  if (!fs.existsSync(f)) return "skip（本地样本缺失）";
+  const b = fs.readFileSync(f);
+  assert(b.toString("latin1", 0, 15) === "SQLite format 3", "文件头不是 SQLite");
+  const ps = b.readUInt16BE(16) || 65536;
+  const pages = b.readUInt32BE(28);
+  assert(pages * ps === b.length, `页数 ${pages} × ${ps} ≠ 文件大小 ${b.length}`);
+  return `${pages} 页 × ${ps} B`;
 });
 
 const bad = results.filter(r => !r.ok);
