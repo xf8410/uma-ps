@@ -29,6 +29,8 @@
 | F-022 | O | 大清单（EW…）解码后是**明文 master DB**，非资源清单 | 644 表 / 636 张与 sqlite_stat1 行数全等 / 共 558,362 行；card_data 276、skill_data 2,236、text_data 99,301 | `F-022a` |
 | F-023 | O | `e=0` 文件为明文 CriWare 容器 | sound 头 `AFS2`、movie 头 `CRID`，与 Generic 路径对应 | — |
 | D-001 | D | `_targetIsStop=1` 表示冻结到 `_targetTime` | 4 例（ramen num）：`_targetLabel=""` + `_targetTime` 交错 0.033/0.067/0.133/0.333；由 F-015+语义推导，未经渲染对照 | — |
+| F-024 | O | master DB 列序与 dump.cs 数据类字段同序同名 | 6 表核对：training 16/16、effect 7/7、chara 45/45、card 14/14、turn 22/22、race 25/25；skill_data 97/104（中段 7 列不一致） | — |
+| D-002 | D | 贴图槽位语义：`_MainTex=_diff`、`_ShadTex=_shad_c`、`_BaseTex=_base`(R=阴影阈值)、`_CtrlTex=_ctrl`(B=rim) | 来源 Yuweisha/UmaViewerBV 的 `UmaShaderBase/Face.shader`（第三方近似重写，非官方源码）；Face 公式：halfLambert 与 base.r 阈值在 diff/shad 间 lerp，ctrl.b 控 rim。官方权重仍为 H-001 | — |
 
 ## 已推翻（R）
 
