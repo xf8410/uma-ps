@@ -131,6 +131,10 @@ exports/scene/lobby_uv_layout.json    每网格的 stride / uv offset / 格式
 exports/scene/lobby_textured.png      带贴图的验收渲染
 ```
 
+Node 侧同款修复已推到 `uma-il2cpp-dump`（`tools/uma-asset/scene_glb.mjs`）：
+`FMT` 补 `half`、`dimension & 0x0F`、法线截前 3 维、写 glTF 前翻 v。
+两边是独立实现，同一机位渲染**逐像素一致（max diff = 0）**——可以互相兜底。
+
 ## 八、三个实现细节（不写下来一定重踩）
 
 ```
