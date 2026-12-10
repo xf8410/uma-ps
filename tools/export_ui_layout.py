@@ -418,6 +418,7 @@ def main() -> int:
     ap.add_argument("--bundle", required=True, help="UI bundle 资源名")
     ap.add_argument("--out", help="切片表输出（默认 exports/<bundle 末段>.json）")
     ap.add_argument("--motion-tree", help="motion 树输出路径，给了才导")
+    ap.add_argument("--extract-astc", help="把图集原始 ASTC 数据写到这个目录（不转码）")
     args = ap.parse_args()
 
     meta = sqlite3.connect(args.meta)
@@ -429,6 +430,39 @@ def main() -> int:
     n = sum(len(g["elements"]) for g in doc["groups"])
     print(f"{args.bundle}")
     print(f"  图集 {len(doc['groups'])} 组，切片 {n} 个，贴图 {len(doc['textures'])} 张 -> {out}")
+
+    if args.extract_astc:
+        import math
+        import UnityPy
+
+        outdir = Path(args.extract_astc)
+        outdir.mkdir(parents=True, exist_ok=True)
+        raw = None
+        for cand in [args.bundle] + _dep_names(meta, args.bundle):
+            cp = fetch(meta, cand)
+            if cp is None:
+                continue
+            cenv = UnityPy.load(str(cp))
+            cbf = list(cenv.files.values())[0]
+            ress = [v for k, v in cbf.files.items() if k.endswith(".resS")]
+            if ress:
+                raw = bytes(ress[0].bytes)
+                print(f"  resS 来自 {cand.rsplit('/', 1)[-1]}")
+                break
+        if raw is None:
+            print("  没有 .resS，跳过 ASTC 提取")
+        else:
+            for t in doc["textures"]:
+                off, size = t["streamOffset"], t["streamSize"]
+                if off is None or not size:
+                    continue
+                blob = raw[off:off + size]
+                name = f"{t['name']}.astc"
+                (outdir / name).write_bytes(blob)
+                w, h = t["width"], t["height"]
+                expect = math.ceil(w / 6) * math.ceil(h / 6) * 16
+                flag = "OK" if len(blob) == expect else f"MISMATCH expect {expect}"
+                print(f"  ASTC {name} {w}x{h} {len(blob)}B {flag}")
 
     if args.motion_tree:
         tree = export_motion_tree(meta, args.bundle)
