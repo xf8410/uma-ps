@@ -148,8 +148,10 @@ def load_atlas(atlas_doc: dict, astc_path: Path | None, png_path: Path | None) -
         raw = astc_path.read_bytes()
         buf = texture2ddecoder.decode_astc(raw, tex["width"], tex["height"], 6, 6)
         arr = np.frombuffer(buf, dtype=np.uint8).reshape(tex["height"], tex["width"], 4)
-        arr = arr[::-1]  # 垂直翻转
-        return Image.fromarray(arr, "RGBA")
+        # texture2ddecoder 输出 BGRA，必须换成 RGBA，否则金/蓝互换
+        arr = arr[:, :, [2, 1, 0, 3]]
+        arr = arr[::-1]  # 垂直翻转（解码结果是 top-down）
+        return Image.fromarray(np.ascontiguousarray(arr), "RGBA")
     if png_path:
         return Image.open(png_path).convert("RGBA")
     raise SystemExit("需要 --astc 或 --png")
@@ -217,7 +219,7 @@ def collect(motions: dict, motion_id: str, t: float, xf: tuple, out: list, depth
         typ = o.get("type")
 
         if typ == 1:
-            # 容器：只看起点，子 motion 从自己的 0 开始
+            # 容器：从 timeRange.x 激活，子 motion 从自己的 0 开始
             if t < tr[0]:
                 continue
             if not o.get("childMotionID"):
@@ -225,15 +227,20 @@ def collect(motions: dict, motion_id: str, t: float, xf: tuple, out: list, depth
             sub = motions.get(o["childMotionID"])
             if not sub:
                 continue
+            # hold = 静态快照：容器严格按区间，超出就不画（避免多阶段叠加）
+            # strict = 演出播放：容器只看起点，子 motion 播完才停
+            if hold and t > tr[1]:
+                continue
             world = mat_mul(xf, obj_matrix(o, min(t, tr[1])))
-            sub_len = max(
-                [x[1] for x in ([p.get("timeRange") for p in sub["planes"]] +
-                                [q.get("timeRange") for q in sub["objects"]]) if x],
-                default=0.0,
-            )
             st = max(0.0, t - tr[0])
-            if st > sub_len:
-                continue  # 子 motion 已播完，不再绘制
+            if not hold:
+                sub_len = max(
+                    [x[1] for x in ([p.get("timeRange") for p in sub["planes"]] +
+                                    [q.get("timeRange") for q in sub["objects"]]) if x],
+                    default=0.0,
+                )
+                if st > sub_len:
+                    continue  # 子 motion 已播完，不再绘制
             collect(motions, o["childMotionID"], st, world, out, depth + 1, hold)
             continue
 
@@ -281,6 +288,8 @@ def render(motions: dict, atlas: Atlas, motion_id: str, t: float, scale: float =
            hold: bool = False) -> Image.Image:
     ops: list = []
     collect(motions, motion_id, t, (1, 0, 0, 1, 0, 0), ops, hold=hold)
+    # _objectIndex 是 AnRoot 内的全局绘制槽位，值越大越靠下层（先画）
+    ops.sort(key=lambda o: o.get("index") or 0, reverse=True)
 
     # 计算 bbox
     pts = []

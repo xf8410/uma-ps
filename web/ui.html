@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>uma-ps · 官方 UI 渲染</title>
+<style>
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;background:#17121c;color:#e9e2f2;
+    font-family:system-ui,-apple-system,"Noto Sans SC",sans-serif;overflow:hidden}
+  #stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+  canvas{display:block;max-width:100%;max-height:100%;image-rendering:auto}
+  #hud{position:fixed;left:0;right:0;bottom:0;padding:10px 14px;
+    background:linear-gradient(transparent,rgba(0,0,0,.72));font-size:12px}
+  #hud .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  #hud b{font-size:13px;letter-spacing:.4px}
+  #hud .grow{flex:1}
+  #hud button{padding:5px 11px;border-radius:8px;border:1px solid #46385a;
+    background:#241b30;color:#e9e2f2;font-size:12px;cursor:pointer}
+  #hud button:hover{background:#31243f}
+  #hud button.on{background:#e8548f;border-color:#e8548f;color:#fff}
+  #t{width:100%;accent-color:#e8548f}
+  #err{position:fixed;inset:0;display:none;place-items:center;padding:24px;
+    background:#17121c;color:#ff9b9b;font-size:13px;white-space:pre-wrap;line-height:1.6}
+  #tag{position:fixed;top:10px;left:12px;font-size:11px;color:#8a8090}
+</style>
+</head>
+<body>
+<div id="stage"><canvas id="c"></canvas></div>
+<div id="tag">AnRoot · ASTC 直传 · 无 PNG</div>
+<div id="hud">
+  <div class="row">
+    <b id="name">statusbox00</b>
+    <span id="meta" style="color:#9a8fae"></span>
+    <span class="grow"></span>
+    <button id="play" class="on">暂停</button>
+    <button data-m="fl_singlemode_sport_training_statusbox00">整件</button>
+    <button data-m="mc_training_status_box00">状态框</button>
+    <button data-m="mc_training_status_up00">能力提升</button>
+  </div>
+  <div class="row" style="margin-top:6px">
+    <input id="t" type="range" min="0" max="1" step="0.001" value="0">
+    <span id="tv" style="width:64px;text-align:right;color:#9a8fae">0.00s</span>
+  </div>
+</div>
+<div id="err"></div>
+
+<script>
+(() => {
+  "use strict";
+  const ASSET = {
+    atlas:  "uires/singlemode/statusbox00.json",
+    motion: "uires/singlemode/statusbox00.motion.json",
+    astc:   "uires/singlemode/statusbox00.astc",
+  };
+
+  const $ = (id) => document.getElementById(id);
+  const fail = (msg) => {
+    const e = $("err");
+    e.style.display = "grid";
+    e.textContent = msg;
+    throw new Error(msg);
+  };
+
+  // ---------------------------------------------------------------- 2D 仿射
+  const mul = (m, n) => [
+    m[0]*n[0] + m[2]*n[1],
+    m[1]*n[0] + m[3]*n[1],
+    m[0]*n[2] + m[2]*n[3],
+    m[1]*n[2] + m[3]*n[3],
+    m[0]*n[4] + m[2]*n[5] + m[4],
+    m[1]*n[4] + m[3]*n[5] + m[5],
+  ];
+  const apply = (m, x, y) => [m[0]*x + m[2]*y + m[4], m[1]*x + m[3]*y + m[5]];
+
+  // ---------------------------------------------------------------- 曲线
+  function sample(keys, t, dflt) {
+    if (!keys || !keys.length) return dflt;
+    if (t <= keys[0][0]) return keys[0][1];
+    if (t >= keys[keys.length-1][0]) return keys[keys.length-1][1];
+    let lo = 0, hi = keys.length - 1;
+    while (hi - lo > 1) {
+      const mid = (lo + hi) >> 1;
+      if (keys[mid][0] <= t) lo = mid; else hi = mid;
+    }
+    const [t0, v0] = keys[lo], [t1, v1] = keys[hi];
+    return t1 === t0 ? v1 : v0 + (v1 - v0) * (t - t0) / (t1 - t0);
+  }
+  function chan(obj, name, ch, t, dflt) {
+    const g = obj.keys && obj.keys[name];
+    if (!g) return dflt;
+    const k = g[String(ch)];
+    return k ? sample(k, t, dflt) : dflt;
+  }
+  function matOf(o, t) {
+    const p = o.position || [0, 0], po = o.positionOffset || [0, 0];
+    const px = chan(o, "position", 0, t, p[0]) + chan(o, "positionOffset", 0, t, po[0]);
+    const py = chan(o, "position", 1, t, p[1]) + chan(o, "positionOffset", 1, t, po[1]);
+    const s = o.scale || [1, 1];
+    const bx = s[0] || 1, by = s[1] || 1;
+    const sx = chan(o, "scale", 0, t, bx) / bx;
+    const sy = chan(o, "scale", 1, t, by) / by;
+    const r = o.rotate || [0, 0, 0];
+    const deg = chan(o, "rotate", 2, t, r[2] || 0);
+    const rad = deg * Math.PI / 180, c = Math.cos(rad), sn = Math.sin(rad);
+    return [c*sx, sn*sx, -sn*sy, c*sy, px, py];
+  }
+  function alphaOf(o, t) {
+    const base = (o.color || [1,1,1,1])[3];
+    return Math.max(0, Math.min(1, chan(o, "color", 3, t, base)));
+  }
+
+  // ---------------------------------------------------------------- 收集
+  function collect(motions, id, t, xf, out, depth, hold) {
+    const m = motions[id];
+    if (!m || depth > 12) return;
+    const items = [...m.planes, ...m.texts, ...m.objects];
+    items.sort((a, b) => (a.index || 0) - (b.index || 0));
+
+    for (const o of items) {
+      const tr = o.timeRange || [0, 0];
+      const typ = o.type;
+
+      if (typ === 1) {
+        if (t < tr[0] || !o.childMotionID) continue;
+        const sub = motions[o.childMotionID];
+        if (!sub) continue;
+        let len = 0;
+        for (const p of sub.planes) len = Math.max(len, (p.timeRange || [0,0])[1]);
+        for (const q of sub.objects) len = Math.max(len, (q.timeRange || [0,0])[1]);
+        const st = t - tr[0];
+        if (st > len) continue;
+        const world = mul(xf, matOf(o, Math.min(t, tr[1])));
+        collect(motions, o.childMotionID, st, world, out, depth + 1, hold);
+        continue;
+      }
+
+      let lt;
+      if (hold) lt = Math.min(Math.max(t, tr[0]), tr[1]);
+      else {
+        if (t < tr[0] || t > tr[1]) continue;
+        lt = t;
+      }
+      const world = mul(xf, matOf(o, lt));
+      const a = alphaOf(o, lt);
+      if (a <= 0.002) continue;
+
+      if (typ === 2 && o.textures && o.textures.length) {
+        out.push({ tex: o.textures[0], size: o.size || [0,0], xf: world, a, blend: o.blend || 0, index: o.index || 0 });
+      } else if (typ === 3 && o.text) {
+        out.push({ text: o.text, size: o.size || [0,0], xf: world, a, textObj: o, index: o.index || 0 });
+      }
+    }
+  }
+
+  // ---------------------------------------------------------------- WebGL
+  const VERT = `
+attribute vec2 aPos;
+uniform vec2 uCenter, uSize, uScreen;
+uniform float uRot;
+uniform vec4 uUv;
+varying vec2 vUv;
+void main() {
+  vec2 p = aPos * uSize * 0.5;
+  float c = cos(uRot), s = sin(uRot);
+  vec2 r = vec2(p.x * c - p.y * s, p.x * s + p.y * c);
+  vec2 w = uCenter + r;
+  gl_Position = vec4(w.x / uScreen.x, w.y / uScreen.y, 0.0, 1.0);
+  vUv = uUv.xy + (aPos * 0.5 + 0.5) * uUv.zw;
+}`;
+  const FRAG = `
+precision mediump float;
+uniform sampler2D uTex;
+uniform float uAlpha;
+uniform vec3 uTint;
+varying vec2 vUv;
+void main() {
+  vec4 c = texture2D(uTex, vUv);
+  gl_FragColor = vec4(c.rgb * uTint, c.a * uAlpha);
+}`;
+
+  function compile(gl, type, src) {
+    const s = gl.createShader(type);
+    gl.shaderSource(s, src);
+    gl.compileShader(s);
+    if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) fail("shader: " + gl.getShaderInfoLog(s));
+    return s;
+  }
+
+  async function main() {
+    const [atlas, tree, astcBuf] = await Promise.all([
+      fetch(ASSET.atlas).then(r => r.json()),
+      fetch(ASSET.motion).then(r => r.json()),
+      fetch(ASSET.astc).then(r => r.arrayBuffer()),
+    ]);
+
+    const group = atlas.groups[0];
+    const [AW, AH] = group.textureSetSize;
+    const slices = new Map(group.elements.map(e => [e.name, e]));
+    const motions = tree.motions;
+    // motion 的 key 是 _id（export_xxx / mc_mc_xxx），但界面里习惯用 _name
+    const byName = new Map();
+    for (const [id, m] of Object.entries(motions)) byName.set(m.name, id);
+    const resolveId = (x) => (x && motions[x]) ? x : (byName.get(x) || tree.rootMotionID);
+    const screen = tree.screenSize || [1080, 1920];
+    const duration = tree.duration;
+
+    $("name").textContent = tree.bundle.split("/").pop();
+    $("meta").textContent = `${group.elements.length} 切片 · ${tree.motionCount} motion · ${duration.toFixed(2)}s · 图集 ${AW}x${AH}`;
+    $("t").max = String(duration);
+
+    const canvas = $("c");
+    const gl = canvas.getContext("webgl2", { alpha: true, premultipliedAlpha: false })
+            || canvas.getContext("webgl", { alpha: true, premultipliedAlpha: false });
+    if (!gl) fail("这个浏览器没有 WebGL");
+
+    const astc = gl.getExtension("WEBGL_compressed_texture_astc");
+    if (!astc) fail("设备不支持 WEBGL_compressed_texture_astc。\n官方贴图是 ASTC 6x6，本页按设计直传，不降级转 PNG。");
+
+    const fmt = astc.COMPRESSED_RGBA_ASTC_6x6_KHR;
+    const tex = gl.createTexture();
+    gl.bindTexture(gl.TEXTURE_2D, tex);
+    gl.compressedTexImage2D(gl.TEXTURE_2D, 0, fmt, AW, AH, 0, new Uint8Array(astcBuf));
+    const err = gl.getError();
+    if (err) fail(`compressedTexImage2D 失败 0x${err.toString(16)}\n` +
+                  `格式 0x93B7 / ${AW}x${AH} / ${astcBuf.byteLength}B`);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+
+    const prog = gl.createProgram();
+    gl.attachShader(prog, compile(gl, gl.VERTEX_SHADER, VERT));
+    gl.attachShader(prog, compile(gl, gl.FRAGMENT_SHADER, FRAG));
+    gl.linkProgram(prog);
+    if (!gl.getProgramParameter(prog, gl.LINK_STATUS)) fail("link: " + gl.getProgramInfoLog(prog));
+    gl.useProgram(prog);
+
+    const buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+    const aPos = gl.getAttribLocation(prog, "aPos");
+    gl.enableVertexAttribArray(aPos);
+    gl.vertexAttribPointer(aPos, 2, gl.FLOAT, false, 0, 0);
+
+    const U = {};
+    for (const n of ["uCenter","uSize","uScreen","uRot","uUv","uTex","uAlpha","uTint"]) {
+      U[n] = gl.getUniformLocation(prog, n);
+    }
+    gl.uniform2f(U.uScreen, screen[0] / 2, screen[1] / 2);
+    gl.uniform1i(U.uTex, 0);
+    gl.uniform3f(U.uTint, 1, 1, 1);
+    gl.enable(gl.BLEND);
+    gl.clearColor(0, 0, 0, 0);
+
+    // 画布：内部分辨率 = 逻辑像素 * dpr，CSS 尺寸按 1080:1920 等比缩放
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    canvas.width = Math.round(screen[0] * dpr);
+    canvas.height = Math.round(screen[1] * dpr);
+    function fitCanvas() {
+      const vw = window.innerWidth;
+      const vh = window.innerHeight - 92; // 留出底部 HUD
+      const s = Math.min(vw / screen[0], vh / screen[1]);
+      canvas.style.width = Math.round(screen[0] * s) + "px";
+      canvas.style.height = Math.round(screen[1] * s) + "px";
+    }
+    fitCanvas();
+    window.addEventListener("resize", fitCanvas);
+
+    const q = new URLSearchParams(location.search);
+    let current = resolveId(q.get("m"));
+    let hold = q.get("hold") === "1";
+    let playing = q.get("play") !== "0";
+    let time = parseFloat(q.get("t") || "0");
+    let last = performance.now();
+    $("t").value = String(time);
+    $("tv").textContent = time.toFixed(2) + "s";
+    if (!playing) { $("play").textContent = "播放"; $("play").classList.remove("on"); }
+
+    const showTex = q.get("tex") === "1";
+    function draw() {
+      if (showTex) {
+        gl.viewport(0, 0, canvas.width, canvas.height);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.uniform2f(U.uCenter, 0, 0);
+        gl.uniform2f(U.uSize, screen[0], screen[1]);
+        gl.uniform1f(U.uRot, 0);
+        gl.uniform4f(U.uUv, 0, 0, 1, 1);
+        gl.uniform1f(U.uAlpha, 1);
+        gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+        return 1;
+      }
+      const ops = [];
+      collect(motions, current, time, [1,0,0,1,0,0], ops, 0, hold);
+      ops.sort((a, b) => (b.index || 0) - (a.index || 0));
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+
+      for (const op of ops) {
+        if (!op.tex) continue; // 文本暂不画（需要位图字体）
+        const e = slices.get(op.tex);
+        if (!e) continue;
+        const [w, h] = op.size;
+        const m = op.xf;
+        const sx = Math.hypot(m[0], m[1]);
+        const sy = Math.hypot(m[2], m[3]);
+        const rot = Math.atan2(m[1], m[0]);
+
+        gl.uniform2f(U.uCenter, m[4], m[5]);
+        gl.uniform2f(U.uSize, w * sx, h * sy);
+        gl.uniform1f(U.uRot, rot);
+        gl.uniform4f(U.uUv, e.uvOffset[0], e.uvOffset[1], e.uvSize[0], e.uvSize[1]);
+        gl.uniform1f(U.uAlpha, op.a);
+        if (op.blend === 1) gl.blendFunc(gl.ONE, gl.ONE);
+        else gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      }
+      return ops.length;
+    }
+
+    function loop(now) {
+      const dt = Math.min((now - last) / 1000, 0.1);
+      last = now;
+      if (playing) {
+        time += dt;
+        if (time > duration) time = 0;
+        $("t").value = String(time);
+        $("tv").textContent = time.toFixed(2) + "s";
+      }
+      draw();
+      requestAnimationFrame(loop);
+    }
+    requestAnimationFrame(loop);
+
+    $("play").onclick = () => {
+      playing = !playing;
+      $("play").textContent = playing ? "暂停" : "播放";
+      $("play").classList.toggle("on", playing);
+    };
+    $("t").oninput = (e) => {
+      time = parseFloat(e.target.value);
+      $("tv").textContent = time.toFixed(2) + "s";
+      playing = false;
+      $("play").textContent = "播放";
+      $("play").classList.remove("on");
+      draw();
+    };
+    const markActive = () => document.querySelectorAll("[data-m]").forEach(b =>
+      b.classList.toggle("on", resolveId(b.dataset.m) === current));
+    markActive();
+    document.querySelectorAll("[data-m]").forEach(btn => {
+      btn.onclick = () => {
+        current = resolveId(btn.dataset.m);
+        time = 0;
+        $("t").value = "0";
+        $("tv").textContent = "0.00s";
+        markActive();
+        draw();
+      };
+    });
+  }
+
+  main().catch(e => {
+    if ($("err").style.display !== "grid") fail(String(e && e.stack || e));
+  });
+})();
+</script>
+</body>
+</html>
