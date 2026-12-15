@@ -1,0 +1,431 @@
+{
+ "geometry": {
+  "file": "exports/scene/lobby_main000_uv.glb",
+  "meshes": 20,
+  "meshes_with_uv": 20,
+  "vertices": 30649,
+  "triangles": 25777,
+  "uv_range": [
+   0.0006,
+   0.999
+  ],
+  "uv_out_of_range_total": 0,
+  "nan_total": 0,
+  "rows": [
+   {
+    "name": "pfb_env_home10001_main000_000:library_comp",
+    "vertices": 4665,
+    "triangles": 3088,
+    "has_uv": true,
+    "uv_min": [
+     0.4802,
+     0.1123
+    ],
+    "uv_max": [
+     0.9966,
+     0.886
+    ],
+    "uv_out_of_range": 0,
+    "nan_pos": 0,
+    "nan_uv": 0,
+    "degenerate": 0
+   },
+   {
+    "name": "pfb_env_home10001_main000_000:front_comp",
+    "vertices": 302,
+    "triangles": 344,
+    "has_uv": true,
+    "uv_min": [
+     0.0039,
+     0.0068
+    ],
+    "uv_max": [
+     0.9932,
+     0.4756
+    ],
+    "uv_out_of_range": 0,
+    "nan_pos": 0,
+    "nan_uv": 0,
+    "degenerate": 0
+   },
+   {
+    "name": "pfb_env_home10001_main000_000:classroom_comp",
+    "vertices": 2827,
+    "triangles": 2802,
+    "has_uv": true,
+    "uv_min": [
+     0.0029,
+     0.001
+    ],
+    "uv_max": [
+     0.9976,
+     0.9975
+    ],
+    "uv_out_of_range": 0,
+    "nan_pos": 0,
+    "nan_uv": 0,
+    "degenerate": 0
+   },
+   {
+    "name": "pfb_env_home10001_main000_000:right_comp",
+    "vertices": 2750,
+    "triangles": 2189,
+    "has_uv": true,
+    "uv_min": [
+     0.0017,
+     0.0034
+    ],
+    "uv_max": [
+     0.9629,
+     0.9982
+    ],
+    "uv_out_of_range": 0,
+    "nan_pos": 0,
+    "nan_uv": 0,
+    "degenerate": 0
+   },
+   {
+    "name": "pfb_env_home10001_main000_000:baseprop04",
+    "vertices": 2475,
+    "triangles": 2725,
+    "has_uv": true,
+    "uv_min": [
+     0.3892,
+     0.0493
+    ],
+    "uv_max": [
+     0.8428,
+     0.1729
+    ],
+    "uv_out_of_range": 0,
+    "nan_pos": 0,
+    "nan_uv": 0,
+    "degenerate": 0
+   },
+   {
+    "name": "pfb_env_home10001_main000_000:baseprop03",
+    "vertices": 826,
+    "triangles": 667,
+    "has_uv": true,
+    "uv_min": [
+     0.0015,
+     0.0015
+    ],
+    "uv_max": [
+     0.998,
+     0.3491
+    ],
+    "uv_out_of_range": 0,
+    "nan_pos": 0,
+    "nan_uv": 0,
+    "degenerate": 0
+   },
+   {
+    "name": "pfb_env_home10001_main000_000:left_m_comp",
+    "vertices": 2703,
+    "triangles": 2136,
+    "has_uv": true,
+    "uv_min": [
+     0.0006,
+     0.0034
+    ],
+    "uv_max": [
+     0.998,
+     0.9985
+    ],
+    "uv_out_of_range": 0,
+    "nan_pos": 0,
+    "nan_uv": 0,
+    "degenerate": 0
+   },
+   {
+    "name": "pfb_env_home10001_main000_000:baseprop02",
+    "vertices": 488,
+    "triangles": 282,
+    "has_uv": true,
+    "uv_min": [
+     0.2195,
+     0.0015
+    ],
+    "uv_max": [
+     0.9448,
+     0.4658
+    ],
+    "uv_out_of_range": 0,
+    "nan_pos": 0,
+    "nan_uv": 0,
+    "degenerate": 0
+   },
+   {
+    "name": "pfb_env_home10001_main000_000:floor",
+    "vertices": 1489,
+    "triangles": 1059,
+    "has_uv": true,
+    "uv_min": [
+     0.0019,
+     0.0039
+    ],
+    "uv_max": [
+     0.3962,
+     0.3164
+    ],
+    "uv_out_of_range": 0,
+    "nan_pos": 0,
+    "nan_uv": 0,
+    "degenerate": 0
+   },
+   {
+    "name": "pfb_env_home10001_main000_000:right_m_comp",
+    "vertices": 2753,
+    "triangles": 2138,
+    "has_uv": true,
+    "uv_min": [
+     0.0006,
+     0.002
+    ],
+    "uv_max": [
+     0.998,
+     0.9985
+    ],
+    "uv_out_of_range": 0,
+    "nan_pos": 0,
+    "nan_uv": 0,
+    "degenerate": 0
+   },
+   {
+    "name": "pfb_env_home10001_main000_000:left_comp",
+    "vertices": 350,
+    "triangles": 216,
+    "has_uv": true,
+    "uv_min": [
+     0.0034,
+     0.0044
+    ],
+    "uv_max": [
+     0.9946,
+     0.9957
+    ],
+    "uv_out_of_range": 0,
+    "nan_pos": 0,
+    "nan_uv": 0,
+    "degenerate": 0
+   },
+   {
+    "name": "pfb_env_home10001_main000_000:baseprop05",
+    "vertices": 1288,
+    "triangles": 1538,
+    "has_uv": true,
+    "uv_min": [
+     0.1076,
+     0.0493
+    ],
+    "uv_max": [
+     0.8428,
+     0.6189
+    ],
+    "uv_out_of_range": 0,
+    "nan_pos": 0,
+    "nan_uv": 0,
+    "degenerate": 0
+   },
+   {
+    "name": "pfb_env_home10001_main000_000:left_comp",
+    "vertices": 2245,
+    "triangles": 1725,
+    "has_uv": true,
+    "uv_min": [
+     0.0017,
+     0.0034
+    ],
+    "uv_max": [
+     0.9629,
+     0.9982
+    ],
+    "uv_out_of_range": 0,
+    "nan_pos": 0,
+    "nan_uv": 0,
+    "degenerate": 0
+   },
+   {
+    "name": "pfb_env_home10001_main000_000:baseprop01",
+    "vertices": 870,
+    "triangles": 843,
+    "has_uv": true,
+    "uv_min": [
+     0.0035,
+     0.043
+    ],
+    "uv_max": [
+     0.8594,
+     0.9973
+    ],
+    "uv_out_of_range": 0,
+    "nan_pos": 0,
+    "nan_uv": 0,
+    "degenerate": 0
+   },
+   {
+    "name": "pfb_env_home10001_main000_000:shop_comp",
+    "vertices": 1809,
+    "triangles": 1307,
+    "has_uv": true,
+    "uv_min": [
+     0.3423,
+     0.0708
+    ],
+    "uv_max": [
+     0.999,
+     0.9989
+    ],
+    "uv_out_of_range": 0,
+    "nan_pos": 0,
+    "nan_uv": 0,
+    "degenerate": 0
+   },
+   {
+    "name": "pfb_env_home10001_main000_000:right_comp",
+    "vertices": 248,
+    "triangles": 156,
+    "has_uv": true,
+    "uv_min": [
+     0.0034,
+     0.0042
+    ],
+    "uv_max": [
+     0.9947,
+     0.9957
+    ],
+    "uv_out_of_range": 0,
+    "nan_pos": 0,
+    "nan_uv": 0,
+    "degenerate": 0
+   },
+   {
+    "name": "pfb_env_home10001_main000_000:window_comp",
+    "vertices": 1242,
+    "triangles": 1230,
+    "has_uv": true,
+    "uv_min": [
+     0.0023,
+     0.4531
+    ],
+    "uv_max": [
+     0.3994,
+     0.9975
+    ],
+    "uv_out_of_range": 0,
+    "nan_pos": 0,
+    "nan_uv": 0,
+    "degenerate": 0
+   },
+   {
+    "name": "pfb_env_home10001_main000_000:mirror_comp",
+    "vertices": 169,
+    "triangles": 263,
+    "has_uv": true,
+    "uv_min": [
+     0.2069,
+     0.011
+    ],
+    "uv_max": [
+     0.6841,
+     0.9916
+    ],
+    "uv_out_of_range": 0,
+    "nan_pos": 0,
+    "nan_uv": 0,
+    "degenerate": 0
+   },
+   {
+    "name": "pfb_env_home10001_main000_000:right2_comp",
+    "vertices": 70,
+    "triangles": 44,
+    "has_uv": true,
+    "uv_min": [
+     0.6743,
+     0.0011
+    ],
+    "uv_max": [
+     0.8732,
+     0.2308
+    ],
+    "uv_out_of_range": 0,
+    "nan_pos": 0,
+    "nan_uv": 0,
+    "degenerate": 0
+   },
+   {
+    "name": "pfb_env_home10001_main000_000:classroom2_comp",
+    "vertices": 1080,
+    "triangles": 1025,
+    "has_uv": true,
+    "uv_min": [
+     0.0029,
+     0.002
+    ],
+    "uv_max": [
+     0.9976,
+     0.9975
+    ],
+    "uv_out_of_range": 0,
+    "nan_pos": 0,
+    "nan_uv": 0,
+    "degenerate": 0
+   }
+  ]
+ },
+ "texture": {
+  "file": "exports/scene/lobbytex/tex_env_home10001_main000_000_base00.astc",
+  "size": [
+   2048,
+   2048
+  ],
+  "opaque_px": 4194304,
+  "mean_bgra": [
+   110.0,
+   122.7,
+   130.6,
+   255.0
+  ],
+  "R_minus_B": 20.6,
+  "alpha_top_share": 0.5,
+  "alpha_bottom_share": 0.5,
+  "content_rows": [
+   0,
+   2047
+  ],
+  "verdict_channel": "BGRA（按 RGBA 用会 B/R 互换）",
+  "verdict_rows": "n/a（全不透明，alpha 分布无法判行序；按 decode 约定 bottom-up，PNG 需 arr[::-1]）"
+ },
+ "camera": {
+  "eye": [
+   -0.6,
+   2.2,
+   36.0
+  ],
+  "target": [
+   -0.6,
+   2.0,
+   8.0
+  ],
+  "distance": 28.0,
+  "fov_deg": 55.0,
+  "bbox_min": [
+   -20.64,
+   -0.0,
+   -6.0
+  ],
+  "bbox_max": [
+   19.46,
+   18.09,
+   44.91
+  ],
+  "bbox_size": [
+   40.1,
+   18.09,
+   50.91
+  ],
+  "camera_inside_bbox": true,
+  "horizontal_extent_at_target": 29.2
+ }
+}

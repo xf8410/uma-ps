@@ -23,6 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+import math
 import numpy as np
 import texture2ddecoder
 import UnityPy
@@ -150,10 +151,81 @@ def load_astc(path: str, w: int, h: int) -> np.ndarray:
 
 
 def sample(tex: np.ndarray, u: np.ndarray, v: np.ndarray) -> np.ndarray:
+    """tex 是 top-down RGBA（已 arr[::-1] 过），双线性采样。
+
+    这里的 v 来自 glTF 的 TEXCOORD_0，按 glTF 规范 v=0 在图片顶部，
+    所以直接 row = v*h。再乘一次 (1-v) 就是翻了两遍——图会上下镜像，
+    但砖缝依然是直的，肉眼很难发现，只有门/灯/墙裙这类有上下特征的才露馅。
+    """
     h, w = tex.shape[:2]
-    x = np.clip((u * (w - 1)).astype(np.int32), 0, w - 1)
-    y = np.clip(((1.0 - v) * (h - 1)).astype(np.int32), 0, h - 1)
-    return tex[y, x]
+    fx = np.clip(u, 0.0, 1.0) * (w - 1)
+    fy = np.clip(v, 0.0, 1.0) * (h - 1)
+    x0 = np.floor(fx).astype(np.int32)
+    y0 = np.floor(fy).astype(np.int32)
+    x1 = np.minimum(x0 + 1, w - 1)
+    y1 = np.minimum(y0 + 1, h - 1)
+    tx = (fx - x0)[..., None].astype(np.float32)
+    ty = (fy - y0)[..., None].astype(np.float32)
+    a = tex[y0, x0].astype(np.float32)
+    b = tex[y0, x1].astype(np.float32)
+    c = tex[y1, x0].astype(np.float32)
+    d = tex[y1, x1].astype(np.float32)
+    out = (a * (1 - tx) + b * tx) * (1 - ty) + (c * (1 - tx) + d * tx) * ty
+    return out.astype(np.uint8)
+
+
+def sample_lod(mips: list, u, v, uv3, p0, p1, p2) -> np.ndarray:
+    """按屏幕空间 UV 导数选 mip 层级，再双线性采样。
+
+    UV 是逐三角形仿射的，所以导数在三角形内是常数 —— 一个三角形一个层级就够，
+    不需要逐像素。层级 = log2(max(|du/dx|, |dv/dy|) 换算到纹素/像素)。
+    """
+    h, w = mips[0].shape[:2]
+    (x0, y0), (x1, y1), (x2, y2) = p0, p1, p2
+    det = (x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0)
+    if abs(det) < 1e-12:
+        return sample(mips[0], u, v)[..., :3].astype(np.float32) / 255.0
+
+    def deriv(a0, a1, a2):
+        da_dx = ((a1 - a0) * (y2 - y0) - (a2 - a0) * (y1 - y0)) / det
+        da_dy = ((a2 - a0) * (x1 - x0) - (a1 - a0) * (x2 - x0)) / det
+        return da_dx, da_dy
+
+    du_dx, du_dy = deriv(uv3[0, 0], uv3[1, 0], uv3[2, 0])
+    dv_dx, dv_dy = deriv(uv3[0, 1], uv3[1, 1], uv3[2, 1])
+    len_x = math.hypot(du_dx * w, dv_dx * h)
+    len_y = math.hypot(du_dy * w, dv_dy * h)
+    lod = int(np.clip(math.floor(math.log2(max(len_x, len_y, 1e-9))), 0, len(mips) - 1))
+    global _last_lod
+    _last_lod = (lod, round(len_x, 4), round(len_y, 4), len(mips))
+    return sample(mips[lod], u, v)[..., :3].astype(np.float32) / 255.0
+
+
+def build_mips(tex: np.ndarray, levels: int = 12) -> list:
+    """2x2 盒式下采样金字塔。没有 mip 时，20 米外的墙会走样成一片细条纹。"""
+    mips = [tex]
+    for _ in range(levels):
+        p = mips[-1]
+        h, w = p.shape[:2]
+        if h < 2 or w < 2:
+            break
+        h2, w2 = h // 2, w // 2
+        q = p[: h2 * 2, : w2 * 2].astype(np.float32).reshape(h2, 2, w2, 2, 4).mean((1, 3))
+        mips.append(np.ascontiguousarray(q.astype(np.uint8)))
+    return mips
+
+
+def pick_mip(mips: list, uv, sx, sy, i0: int, i1: int, i2: int) -> int:
+    """一个三角形在贴图上占多少像素、在屏幕上占多少像素，比值开方取 log2 就是层级。"""
+    h, w = mips[0].shape[:2]
+    e1 = uv[i1] - uv[i0]
+    e2 = uv[i2] - uv[i0]
+    tex_area = abs(float(e1[0] * e2[1] - e2[0] * e1[1])) * w * h
+    s1x, s1y = sx[i1] - sx[i0], sy[i1] - sy[i0]
+    s2x, s2y = sx[i2] - sx[i0], sy[i2] - sy[i0]
+    scr_area = abs(float(s1x * s2y - s2x * s1y)) + 1e-9
+    ratio = max(tex_area / scr_area, 1e-9)
+    return int(np.clip(np.floor(0.5 * np.log2(ratio)), 0, len(mips) - 1))
 
 
 # ------------------------------------------------------------- 相机 ----
@@ -198,6 +270,7 @@ def main():
     meta = sqlite3.connect(META)
 
     base = load_astc(args.atlas, 2048, 2048)
+    base_mips = build_mips(base)
     alpha_tex = load_astc(args.alpha, 512, 512)
 
     meta_cache: dict[str, dict] = {}
@@ -312,7 +385,10 @@ def main():
             c = (w0[..., None] * cols[i0] + w1[..., None] * cols[i1] + w2[..., None] * cols[i2])
 
             if tex_id == 0:
-                tex = sample(base, u, v)[..., :3].astype(np.float32) / 255.0
+                tex = sample_lod(base_mips, u, v, uv[[i0, i1, i2]], (x0, y0), (x1, y1), (x2, y2))
+                if __import__("os").environ.get("DBG"):
+                    print("DBG", label, "lod", _last_lod, "uv", uv[[i0, i1, i2]].round(4).tolist(),
+                          "texmean", tex.reshape(-1, 3).mean(0).round(1).tolist())
             elif tex_id == 1:
                 a = sample(alpha_tex, u, v)[..., :1].astype(np.float32) / 255.0
                 tex = np.concatenate([np.full_like(a, 0.62), np.full_like(a, 0.78),
