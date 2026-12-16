@@ -1,0 +1,192 @@
+{
+ "bundle": "uianimation/flash/home/pf_fl_home_jukebox_btn_nice00",
+ "deps": [],
+ "root": {
+  "name": "",
+  "ignoreMargin": 0,
+  "isWriteAlphaChannel": 0,
+  "parameter": {
+   "_baseFrameRate": 30.0,
+   "_baseScreenSize": {
+    "x": 1080.0,
+    "y": 1920.0
+   },
+   "_baseScreenFixSize": {
+    "x": 1080.0,
+    "y": 1920.0
+   },
+   "_baseCameraSize": 1.0,
+   "_fitScreen": 1,
+   "_screenCastType": 1,
+   "_screenReferenceSize": {
+    "x": 0.0,
+    "y": 0.0
+   },
+   "_baseNullSize": 10.0
+  }
+ },
+ "groups": [
+  {
+   "textureSetName": "tx_uTex_fl_home_jukebox_btn_nice00_0",
+   "textureSetSize": [
+    256.0,
+    256.0
+   ],
+   "textureSetColorFormat": 0,
+   "textureCombinationType": 3,
+   "elements": [
+    {
+     "name": "tx_ring",
+     "fixName": "tx_ring",
+     "size": [
+      39.0,
+      39.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "uvSize": [
+      0.15234375,
+      0.15234375
+     ],
+     "uvOffset": [
+      0.34375,
+      0.18359375
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "tx_white",
+     "fixName": "tx_white",
+     "size": [
+      189.0,
+      71.0
+     ],
+     "offset": [
+      -0.02500000037252903,
+      0.0
+     ],
+     "uvSize": [
+      0.73828125,
+      0.27734375
+     ],
+     "uvOffset": [
+      0.0078125,
+      0.34375
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "tx_whiteglow",
+     "fixName": "tx_whiteglow",
+     "size": [
+      33.0,
+      33.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "uvSize": [
+      0.12890625,
+      0.12890625
+     ],
+     "uvOffset": [
+      0.34375,
+      0.046875
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "ui_good_eff",
+     "fixName": "ui_good_eff",
+     "size": [
+      221.0,
+      93.0
+     ],
+     "offset": [
+      110.5,
+      -46.5
+     ],
+     "uvSize": [
+      0.86328125,
+      0.36328125
+     ],
+     "uvOffset": [
+      0.0078125,
+      0.62890625
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "utx_ico_nice_00",
+     "fixName": "utx_ico_nice_00",
+     "size": [
+      84.0,
+      84.0
+     ],
+     "offset": [
+      42.0,
+      -42.0
+     ],
+     "uvSize": [
+      0.328125,
+      0.328125
+     ],
+     "uvOffset": [
+      0.0078125,
+      0.0078125
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "name": "tx_uTex_fl_home_jukebox_btn_nice00_0_C",
+   "width": 256,
+   "height": 256,
+   "format": 50,
+   "streamPath": "archive:/CAB-b85ca1a80fa1a62ade763d05d5e00880/CAB-b85ca1a80fa1a62ade763d05d5e00880.resS",
+   "streamSize": 29584,
+   "streamOffset": 0
+  }
+ ]
+}

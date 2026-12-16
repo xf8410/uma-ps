@@ -1,0 +1,117 @@
+{
+ "width": 1080,
+ "height": 1920,
+ "background": "lobby_bg.png",
+ "atlases": {
+  "tx_uTex_fl_home_header00_0_C": {
+   "file": "atlas/tx_uTex_fl_home_header00_0_C.astc",
+   "width": 1024,
+   "height": 512
+  },
+  "tx_uTex_fl_home_ribbon_specialshop_btn00_0_C": {
+   "file": "atlas/tx_uTex_fl_home_ribbon_specialshop_btn00_0_C.astc",
+   "width": 256,
+   "height": 128
+  },
+  "tx_uTex_fl_home_jukebox_btn_nice00_0_C": {
+   "file": "atlas/tx_uTex_fl_home_jukebox_btn_nice00_0_C.astc",
+   "width": 256,
+   "height": 256
+  },
+  "tx_uTex_fl_footer_btn00_0_C": {
+   "file": "atlas/tx_uTex_fl_footer_btn00_0_C.astc",
+   "width": 1024,
+   "height": 1024
+  }
+ },
+ "widgets": [
+  {
+   "id": "header",
+   "motion": "motion/pf_fl_home_header00.motion.json",
+   "atlas": "slices/pf_fl_home_header00.json",
+   "atlasName": "tx_uTex_fl_home_header00_0_C",
+   "ox": 10.5,
+   "oy": 46.0,
+   "entry": "in",
+   "refTime": 0.55,
+   "interactive": false
+  },
+  {
+   "id": "ribbon",
+   "motion": "motion/pf_fl_home_ribbon_specialshop_btn00.motion.json",
+   "atlas": "slices/pf_fl_home_ribbon_specialshop_btn00.json",
+   "atlasName": "tx_uTex_fl_home_ribbon_specialshop_btn00_0_C",
+   "ox": 981.0,
+   "oy": 150.0,
+   "entry": "in",
+   "refTime": 0.15,
+   "interactive": true
+  },
+  {
+   "id": "jukebox",
+   "motion": "motion/pf_fl_home_jukebox_btn_nice00.motion.json",
+   "atlas": "slices/pf_fl_home_jukebox_btn_nice00.json",
+   "atlasName": "tx_uTex_fl_home_jukebox_btn_nice00_0_C",
+   "ox": 1020.95,
+   "oy": 252.05,
+   "entry": "in",
+   "refTime": 0.2,
+   "interactive": true
+  },
+  {
+   "id": "footer_home",
+   "motion": "motion/pf_fl_footer_btn_home00.motion.json",
+   "atlas": "slices/pf_fl_footer_btn_home00.json",
+   "atlasName": "tx_uTex_fl_footer_btn00_0_C",
+   "ox": 180,
+   "oy": 1864,
+   "entry": "in",
+   "refTime": 0.25,
+   "interactive": true
+  },
+  {
+   "id": "footer_umamusume",
+   "motion": "motion/pf_fl_footer_btn_umamusume00.motion.json",
+   "atlas": "slices/pf_fl_footer_btn_umamusume00.json",
+   "atlasName": "tx_uTex_fl_footer_btn00_0_C",
+   "ox": 426,
+   "oy": 1864,
+   "entry": "out",
+   "refTime": 0.42,
+   "interactive": true
+  },
+  {
+   "id": "footer_race",
+   "motion": "motion/pf_fl_footer_btn_race00.motion.json",
+   "atlas": "slices/pf_fl_footer_btn_race00.json",
+   "atlasName": "tx_uTex_fl_footer_btn00_0_C",
+   "ox": 606,
+   "oy": 1864,
+   "entry": "out",
+   "refTime": 0.42,
+   "interactive": true
+  },
+  {
+   "id": "footer_story",
+   "motion": "motion/pf_fl_footer_btn_story00.motion.json",
+   "atlas": "slices/pf_fl_footer_btn_story00.json",
+   "atlasName": "tx_uTex_fl_footer_btn00_0_C",
+   "ox": 786,
+   "oy": 1864,
+   "entry": "out",
+   "refTime": 0.42,
+   "interactive": true
+  },
+  {
+   "id": "footer_gacha",
+   "motion": "motion/pf_fl_footer_btn_gacha00.motion.json",
+   "atlas": "slices/pf_fl_footer_btn_gacha00.json",
+   "atlasName": "tx_uTex_fl_footer_btn00_0_C",
+   "ox": 966,
+   "oy": 1864,
+   "entry": "out",
+   "refTime": 0.42,
+   "interactive": true
+  }
+ ]
+}

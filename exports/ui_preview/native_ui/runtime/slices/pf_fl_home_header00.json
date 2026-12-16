@@ -1,0 +1,192 @@
+{
+ "bundle": "uianimation/flash/home/pf_fl_home_header00",
+ "deps": [],
+ "root": {
+  "name": "",
+  "ignoreMargin": 0,
+  "isWriteAlphaChannel": 0,
+  "parameter": {
+   "_baseFrameRate": 30.0,
+   "_baseScreenSize": {
+    "x": 1080.0,
+    "y": 1920.0
+   },
+   "_baseScreenFixSize": {
+    "x": 1080.0,
+    "y": 1920.0
+   },
+   "_baseCameraSize": 1.0,
+   "_fitScreen": 1,
+   "_screenCastType": 1,
+   "_screenReferenceSize": {
+    "x": 0.0,
+    "y": 0.0
+   },
+   "_baseNullSize": 10.0
+  }
+ },
+ "groups": [
+  {
+   "textureSetName": "tx_uTex_fl_home_header00_0",
+   "textureSetSize": [
+    1024.0,
+    512.0
+   ],
+   "textureSetColorFormat": 0,
+   "textureCombinationType": 3,
+   "elements": [
+    {
+     "name": "gacha_max",
+     "fixName": "gacha_max",
+     "size": [
+      585.0,
+      89.0
+     ],
+     "offset": [
+      292.5,
+      -44.5
+     ],
+     "uvSize": [
+      0.5712890625,
+      0.173828125
+     ],
+     "uvOffset": [
+      0.001953125,
+      0.822265625
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "race_max",
+     "fixName": "race_max",
+     "size": [
+      585.0,
+      89.0
+     ],
+     "offset": [
+      292.5,
+      -44.5
+     ],
+     "uvSize": [
+      0.5712890625,
+      0.173828125
+     ],
+     "uvOffset": [
+      0.001953125,
+      0.64453125
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "story_max",
+     "fixName": "story_max",
+     "size": [
+      585.0,
+      89.0
+     ],
+     "offset": [
+      292.5,
+      -44.5
+     ],
+     "uvSize": [
+      0.5712890625,
+      0.173828125
+     ],
+     "uvOffset": [
+      0.001953125,
+      0.466796875
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "uma_max",
+     "fixName": "uma_max",
+     "size": [
+      585.0,
+      89.0
+     ],
+     "offset": [
+      292.5,
+      -44.5
+     ],
+     "uvSize": [
+      0.5712890625,
+      0.173828125
+     ],
+     "uvOffset": [
+      0.001953125,
+      0.2890625
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "utx_horseshoes00",
+     "fixName": "utx_horseshoes00",
+     "size": [
+      63.0,
+      63.0
+     ],
+     "offset": [
+      31.5,
+      -31.5
+     ],
+     "uvSize": [
+      0.0615234375,
+      0.123046875
+     ],
+     "uvOffset": [
+      0.5751953125,
+      0.873046875
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "name": "tx_uTex_fl_home_header00_0_C",
+   "width": 1024,
+   "height": 512,
+   "format": 50,
+   "streamPath": "archive:/CAB-573e39d95c602d99b047ea4f0176c995/CAB-573e39d95c602d99b047ea4f0176c995.resS",
+   "streamSize": 235296,
+   "streamOffset": 0
+  }
+ ]
+}

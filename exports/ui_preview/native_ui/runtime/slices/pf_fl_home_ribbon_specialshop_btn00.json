@@ -1,0 +1,139 @@
+{
+ "bundle": "uianimation/flash/home/pf_fl_home_ribbon_specialshop_btn00",
+ "deps": [
+  "sourceresources/flash/home/fl_home_ribbon_specialshop_btn00/meshparameter/as_umeshparam_fl_home_ribbon_specialshop_btn00",
+  "sourceresources/flash/home/fl_home_ribbon_specialshop_btn00/parameter/as_uparam_fl_home_ribbon_specialshop_btn00"
+ ],
+ "root": {
+  "name": "",
+  "ignoreMargin": 0,
+  "isWriteAlphaChannel": 0,
+  "parameter": {
+   "_baseFrameRate": 30.0,
+   "_baseScreenSize": {
+    "x": 1080.0,
+    "y": 1920.0
+   },
+   "_baseScreenFixSize": {
+    "x": 1080.0,
+    "y": 1920.0
+   },
+   "_baseCameraSize": 1.0,
+   "_fitScreen": 1,
+   "_screenCastType": 1,
+   "_screenReferenceSize": {
+    "x": 0.0,
+    "y": 0.0
+   },
+   "_baseNullSize": 10.0
+  }
+ },
+ "groups": [
+  {
+   "textureSetName": "tx_uTex_fl_home_ribbon_specialshop_btn00_0",
+   "textureSetSize": [
+    256.0,
+    128.0
+   ],
+   "textureSetColorFormat": 0,
+   "textureCombinationType": 3,
+   "elements": [
+    {
+     "name": "dum_image_plane00",
+     "fixName": "dum_image_plane00",
+     "size": [
+      32.0,
+      32.0
+     ],
+     "offset": [
+      0.0,
+      0.0
+     ],
+     "uvSize": [
+      0.125,
+      0.25
+     ],
+     "uvOffset": [
+      0.0078125,
+      0.4375
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "uieff_tx_yellow_glitter01",
+     "fixName": "uieff_tx_yellow_glitter01",
+     "size": [
+      64.0,
+      64.0
+     ],
+     "offset": [
+      32.0,
+      -32.0
+     ],
+     "uvSize": [
+      0.25,
+      0.5
+     ],
+     "uvOffset": [
+      0.59375,
+      0.484375
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "name": "utx_frm_campaign_ribbon_00_sl",
+     "fixName": "utx_frm_campaign_ribbon_00_sl",
+     "size": [
+      148.0,
+      36.0
+     ],
+     "offset": [
+      74.0,
+      -18.0
+     ],
+     "uvSize": [
+      0.578125,
+      0.28125
+     ],
+     "uvOffset": [
+      0.0078125,
+      0.703125
+     ],
+     "rotated": false,
+     "meshType": 0,
+     "sliceRange": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ]
+  }
+ ],
+ "textures": [
+  {
+   "name": "tx_uTex_fl_home_ribbon_specialshop_btn00_0_C",
+   "width": 256,
+   "height": 128,
+   "format": 50,
+   "streamPath": "archive:/CAB-37a07ef319623ba988e4737e3979a6f7/CAB-37a07ef319623ba988e4737e3979a6f7.resS",
+   "streamSize": 15136,
+   "streamOffset": 0
+  }
+ ]
+}
