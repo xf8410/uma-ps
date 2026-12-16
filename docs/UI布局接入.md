@@ -61,3 +61,21 @@
 2. 叠 `training_statusbox00` 到育成页，跑通 label 状态机与数字；
 3. 原生 `engine/` 复用同一套 motion JSON 布局，把 `drawLobbyBackground()` 的色块矩形替换成官方图集切片；
 4. 资源进 APK：ASTC 图集 + motion/atlas JSON 放 `assets/ui/`，按需解码（Android 主线用 ETC2 直传，ASTC 走 CPU 兜底）。
+
+---
+
+## 5. 拼装验收（2026-12-16）
+
+已用 `tools/compose_home_ui.py` 把官方切片按上表锚点拼到 1080×1920 画布，产物：
+
+- `exports/ui_preview/home_ui_composite.png`（大厅室内渲染背景 + 官方顶栏 + 右侧缎带/点歌 + 底部 5 键）
+- `exports/ui_preview/home_ui_composite_dark.png`（纯色背景，便于核对位置）
+- `exports/ui_preview/statusbox_preview.png`（育成状态框放在左上 (18,148)）
+
+实测修正：
+
+- 顶栏 `pf_fl_home_header00` 根坐标原点在控件中心，稳态（label `in`）bbox 为 x≈-10..574、y≈-43..46；按 bbox 左上角贴屏幕 (0,0) 即占 x≈0..585、y≈0..89。粉红底条是官方 `uma_max` 切片（按主页签变色），不是色块 bug。
+- 底部按钮根节点不是 bbox 中心：以 `base_home_off00` 底边（本地 y=-56）贴屏幕底 y=1920 时，根节点 y=1864；中心 x=180/426/606/786/966（home 选中态宽 312，其余 180，左右各留 24）。
+- 底部 5 个彩色标签（蓝/粉/绿/橙/紫）就是官方切片 `base_*_on00` / `*_bg_off` 的原色；选中态用 label `in`，未选中态用 label `out`（t≈0.42）。
+- 已补齐的官方图集（ASTC 原始块，来自 iOS bundle 的 `.resS`，与 Android 同源内容）：`exports/ui_atlas/` 下 header/footer/ribbon/jukebox/statusbox 5 张。
+- **仍缺文本层**：`txt_header_title00` 是 `AnObjectType=3` 的文本对象，需要官方 SDF 字体（`Dynamic01 SDF Atlas` / `FOT-RodinWanpaku Pro EB`）才能画出「トレセン学園」等文字；当前拼装图只有图形切片，标题位置留空是预期，不是切片缺失。
