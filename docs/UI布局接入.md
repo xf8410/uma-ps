@@ -79,3 +79,15 @@
 - 底部 5 个彩色标签（蓝/粉/绿/橙/紫）就是官方切片 `base_*_on00` / `*_bg_off` 的原色；选中态用 label `in`，未选中态用 label `out`（t≈0.42）。
 - 已补齐的官方图集（ASTC 原始块，来自 iOS bundle 的 `.resS`，与 Android 同源内容）：`exports/ui_atlas/` 下 header/footer/ribbon/jukebox/statusbox 5 张。
 - **仍缺文本层**：`txt_header_title00` 是 `AnObjectType=3` 的文本对象，需要官方 SDF 字体（`Dynamic01 SDF Atlas` / `FOT-RodinWanpaku Pro EB`）才能画出「トレセン学園」等文字；当前拼装图只有图形切片，标题位置留空是预期，不是切片缺失。
+
+
+## 6. 原生 GLES 接入（2026-12-16）
+
+已把同一套拼装结果展平为原生显示列表，接进 `uma-offline/engine`（`UiOverlay.kt`），**不经过 WebView**：
+
+- 导出：`python3 tools/export_ui_display_list.py` → `exports/ui_preview/native_ui/`
+  - `display_list.json`（87 个 quad，1080×1920，含图集 UV/位置/alpha/旋转）
+  - `atlas/*.astc`（4 张官方原始 ASTC 6×6 图集）
+  - `lobby_bg.png`（官方大厅场景的 1080×1920 竖屏离线渲染，暂代实时 3D）
+- 引擎：`engine/src/main/assets/ui/` 打包上述资源；`UiOverlay.load()` 启动时用 `AstcDecoder` 解码上传 RGBA8，`SpriteRenderer` 按设计坐标绘制；`RendererImpl.onDrawFrame` 在 3D 场景之后（或无包首屏）叠画 UI。
+- 说明：当前是静态稳态显示列表（header + footer 5 键 + 缎带 + 点歌），用于验证原生 GLES 能正确显示官方切片；下一步把 `render_ui_state.py` 的 label 状态机/嵌套 motion 求值移植到 Kotlin，才能做点击切换与入场动画。
