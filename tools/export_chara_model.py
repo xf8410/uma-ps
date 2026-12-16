@@ -608,8 +608,10 @@ def export(meta, chara_id: int, outfit: str, motion_type: str, out: Path, animat
     mesh_primitives = []
     total_verts = total_tris = 0
     skipped_names = {"M_Cheek", "M_Tear_L", "M_Tear_R", "M_Line00"}
-    for tag, prefab, X in (("body", body, np.eye(4)), ("head", head, X_head)):
-        R = X[:3, :3]
+    # 顶点保持各自 prefab 源空间（头部顶点不预乘 X_head）：头部关节的 IBM 已含
+    # inv(W_merged) @ X_head，蒙皮时正好把头部从 prefab 空间抬到合并骨架的 Neck 处；
+    # 若这里再乘一次 X_head，头会被抬两次（实测悬空约 1.3 m，即“身体和头分家”）。
+    for tag, prefab in (("body", body), ("head", head)):
         for smr in prefab.smrs:
             name = smr["go"]
             if name in skipped_names:
@@ -620,8 +622,6 @@ def export(meta, chara_id: int, outfit: str, motion_type: str, out: Path, animat
             UV = np.array(h.m_UV0, dtype=np.float64)
             WI = np.array(h.m_BoneWeights, dtype=np.float32)
             BI = np.array(h.m_BoneIndices, dtype=np.int64)
-            V = V @ R.T + X[:3, 3]
-            N = N @ R.T
             joint_map = np.array([joint_of_node[rig.tpid[(tag, b)]] for b in smr["bones"]], dtype=np.int64)
             joints = joint_map[np.clip(BI, 0, len(joint_map) - 1)]
             # 同一顶点重复骨骼索引时合并权重
